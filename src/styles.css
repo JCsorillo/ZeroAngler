@@ -344,3 +344,14 @@ nav[aria-label="Main navigation"] button:not(.home-nav){position:relative;z-inde
 .community-profile-setup form button[disabled]{opacity:.7;cursor:wait}
 .community-profile-setup #communityMsg{min-height:1.3em;margin:0;overflow-wrap:anywhere}
 .community-profile-setup>.community-profile-signout{margin-top:10px}
+/* Chrome and Android textarea sizing: prevent intrinsic controls from escaping cards. */
+#view form,#view form label{box-sizing:border-box;min-width:0;max-width:100%}
+#view form input:not([type="file"]),
+#view form select,
+#view form textarea{box-sizing:border-box;display:block;width:100%;min-width:0;max-width:100%}
+#view form textarea{resize:vertical;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+#tripForm>label{display:block;width:100%;min-width:0}
+#tripForm>label textarea{inline-size:100%;max-inline-size:100%;min-inline-size:0}
+#tripForm>label input[type="file"]{max-width:100%;min-width:0}
+#gearForm .row{min-width:0}
+#gearForm .row>label{min-width:0;max-width:100%}
