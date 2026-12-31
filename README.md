@@ -15,7 +15,7 @@ ZeroAngler is an installable, local-first fishing web app. It combines weather, 
 - Curated affiliate products from trusted stores are part of the public-launch scope, subject to merchant-program rules and commercial data licensing.
 - Forecast scores are planning aids, never catch probabilities or safety guarantees.
 
-## Current prototype (v1.0.0)
+## Current prototype (v1.2.0)
 
 The supplied prototype includes:
 - Current-location detection, town/city search, map pin and saved spots.
@@ -23,7 +23,8 @@ The supplied prototype includes:
 - Modeled marine tide curve and user-entered high/low tide observations.
 - Moon phase, sunrise/sunset and calculated solunar periods.
 - A basic spinning jig-head suggestion.
-- Local trip journal, photo compression, catch-pattern summaries and JSON backup/restore.
+- Local trip journal, photo compression, sample-aware personal fishing intelligence, catch/zero-catch comparisons and JSON backup/restore.
+- Content-shaped skeleton loading for forecast and trip journal views.
 - Installable PWA shell and service-worker caching.
 
 ## Quick start
@@ -53,7 +54,7 @@ build.py      Generates the production build and icons
 
 1. **v1.1.0 Foundation:** preserve v1.0.0 behavior, improve reliability, location handling, cache/freshness states, tide-observation confidence, migrations and mobile QA.
 2. **v1.2.0 Fishing methods:** introduce technique/approach-aware profiles for spinning, baitcasting, lure fishing and bait-and-wait.
-3. **v1.3.0 Intelligence:** trip planning, zero-catch analysis, spot history, species reference data and gear performance.
+3. **v1.3.0 Intelligence expansion:** deeper spot history, species reference data, gear performance and technique-specific comparisons.
 4. **v1.4.0 Public launch:** curated affiliate shop, legal pages, provider licensing, privacy/security review and production deployment.
 5. **Later:** optional accounts, cloud sync, controlled public spot sharing and international data sources.
 
