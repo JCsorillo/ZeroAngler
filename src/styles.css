@@ -355,3 +355,8 @@ nav[aria-label="Main navigation"] button:not(.home-nav){position:relative;z-inde
 #tripForm>label input[type="file"]{max-width:100%;min-width:0}
 #gearForm .row{min-width:0}
 #gearForm .row>label{min-width:0;max-width:100%}
+
+/* Gear examples are placeholders only; keep all editable fields empty until entered. */
+#gearForm input::placeholder{color:var(--soft);opacity:.72}
+#gearForm select:invalid{color:var(--soft)}
+#gearForm input:focus::placeholder{opacity:.45}
