@@ -16,7 +16,7 @@ with sync_playwright() as p:
     pg = c.new_page()
     pg.on('pageerror', lambda e: errors.append(str(e)))
     pg.route('**/*', lambda r: r.fulfill(json=fixture(r.request.url), headers={'access-control-allow-origin':'*'}) if 'open-meteo' in r.request.url else (r.continue_() if r.request.url.startswith('file:') else r.abort()))
-    pg.goto((root/'dist/index.html').as_uri()); pg.wait_for_selector('.score')
+    pg.goto((root/'dist/index.html').as_uri()); pg.wait_for_selector('.score'); assert pg.locator('#installApp').is_visible(); pg.click('#installApp'); pg.wait_for_selector('#installDlg[open]'); assert 'Add to Home Screen' in pg.locator('#installDlg').inner_text(); pg.click('[data-act=closeInstall]')
     shots = root/'shots'; shots.mkdir(exist_ok=True)
     pg.screenshot(path=shots/'1-forecast.png')
     pg.locator('h2:text("Tide")').scroll_into_view_if_needed(); pg.evaluate("scrollBy(0,500)"); pg.screenshot(path=shots/'x-tide.png')
