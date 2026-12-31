@@ -1,5 +1,9 @@
 name: ZeroAngler CI
 
+concurrency:
+  group: zeroangler-pages-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches: [main]
