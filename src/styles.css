@@ -673,3 +673,10 @@ nav[aria-label="Main navigation"] button:not(.home-nav){position:relative;z-inde
 #gearForm .gear-fields .gear-notes{grid-column:1/-1}
 header .brand-row #themeToggle svg{display:block;width:22px;height:22px}
 @media(max-width:560px){#gearForm .gear-fields{grid-template-columns:minmax(0,1fr);gap:12px}}
+
+/* Footer actions stay on one line: information left, install right. */
+.footer-inner>.footer-links{display:flex;flex:1 1 auto;align-items:center;justify-content:space-between;gap:16px;min-width:min(100%,280px)}
+.footer-inner>.footer-brand{flex:1 1 100%}
+.footer-inner>.copyright{flex:1 1 100%}
+.auth-reset{display:inline-flex;min-height:32px;padding:2px 0;border:0;background:transparent;color:var(--water);text-decoration:underline;text-underline-offset:3px;align-self:flex-start}
+@media(max-width:420px){.footer-inner>.footer-links{gap:8px}.footer-links button{font-size:.78rem}}
