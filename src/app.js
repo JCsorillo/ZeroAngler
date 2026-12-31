@@ -1,7 +1,7 @@
 /* ZeroAngler UI */
 (function () {
   'use strict';
-  const Z = window.ZA, VERSION = '1.0.0';
+  const Z = window.ZA, VERSION = '1.1.0';
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -182,18 +182,40 @@
     if (!data) return null;
     const md = model(), h = md.hours.find(h => t >= h.t && t < h.t + Z.HOUR);
     if (!h) return null;
-    return { stage: md.hasTide ? Z.stage(md.exts, t, offset()) : null, wind: h.wind, moon: Z.moonInfo(t).name };
+    const day = dayData(md, dayKey(t));
+    const scored = day && day.hours.find(x => x.t === h.t);
+    return {
+      stage: md.hasTide ? Z.stage(md.exts, t, offset()) : null,
+      wind: Number.isFinite(h.wind) ? h.wind : null,
+      gust: Number.isFinite(h.gust) ? h.gust : null,
+      temp: Number.isFinite(h.temp) ? h.temp : null,
+      rain: Number.isFinite(h.rain) ? h.rain : null,
+      wave: Number.isFinite(h.wave) ? h.wave : null,
+      weather: sky(h.code),
+      moon: Z.moonInfo(t).name,
+      planningScore: scored ? scored.score : null,
+      capturedAt: data.fetched
+    };
   }
   async function tripsView() {
     const trips = await allTrips(), p = Z.patterns(trips);
-    const row = g => g.map(x => `<tr><th>${esc(x.key)}</th><td>${x.withFish} of ${x.trips} trips had fish</td><td>${x.fish} fish</td></tr>`).join('');
-    return `<section><h2>Log a trip at ${esc(place.name)}</h2><p class="muted">Log the empty ones too. They are how the pattern shows.</p>
+    const insight = (title, items) => {
+      const useful = items.filter(x => x.trips >= 2).slice(0, 4);
+      if (!useful.length) return `<div class="insight"><h3>${esc(title)}</h3><p class="muted">Need at least two comparable trips in a group.</p></div>`;
+      return `<div class="insight"><h3>${esc(title)}</h3>${useful.map(x => `<div class="insight-row"><div class="insight-label"><b>${esc(x.key)}</b><span>${x.rate}% trips with fish · ${x.trips} trips</span></div><div class="insight-track"><i style="width:${x.rate}%"></i></div><small>${x.fish} fish total · ${x.average} average per trip · ${x.zero} zero-catch</small></div>`).join('')}</div>`;
+    };
+    const conditionsNote = p.n
+      ? `<p class="muted">${p.n} trip${p.n === 1 ? '' : 's'} with saved conditions · ${p.withFish} with fish · ${p.zero} zero-catch · ${p.fish} fish recorded.</p>`
+      : '<p class="muted">Condition comparisons appear as you save trips while forecast data is available. Trips without conditions are still kept in your journal.</p>';
+    return `<section><h2>Log a trip at ${esc(place.name)}</h2><p class="muted">Zero-catch sessions matter just as much. Record what you tried so your own history can become useful.</p>
       <form id="tripForm"><div class="row"><label>When<input type="datetime-local" name="when" required value="${localInput(Date.now())}"></label><label>Fish caught<input type="number" name="count" min="0" max="999" step="1" value="0" required></label></div>
-      <div class="row"><label>Species<input name="species" maxlength="60"></label><label>Lure or bait<input name="lure" maxlength="60"></label></div>
-      <label>Notes<textarea name="notes" rows="2" maxlength="500"></textarea></label><label>Photo (optional)<input type="file" name="photo" accept="image/*"></label>
+      <div class="row"><label>Fishing method<select name="method"><option value="spinning">Spinning</option><option value="baitcasting">Baitcasting</option><option value="other">Other</option></select></label><label>Approach<select name="approach"><option value="lure">Lure fishing</option><option value="bait-and-wait">Bait and wait</option><option value="other">Other</option></select></label></div>
+      <div class="row"><label>Species<input name="species" maxlength="60" placeholder="e.g. snapper"></label><label>Lure or bait<input name="lure" maxlength="60" placeholder="Name or type"></label></div>
+      <label>Notes<textarea name="notes" rows="2" maxlength="500" placeholder="Retrieve, rig, depth, structure, what changed…"></textarea></label><label>Photo (optional)<input type="file" name="photo" accept="image/*"></label>
       <button class="primary">Save trip</button><p id="tripMsg" class="muted" role="status"></p></form></section>
-      <section><h2>Your pattern</h2>${p.n < 5 ? `<p>Log ${5 - p.n} more trip${5 - p.n > 1 ? 's' : ''} with conditions to see your pattern. You have ${p.n}.</p>` : `<p class="muted">From ${p.n} trips. Small numbers can mislead.</p><h3>Tide</h3><table>${row(p.tide)}</table><h3>Wind</h3><table>${row(p.wind)}</table><h3>Moon</h3><table>${row(p.moon)}</table>`}</section>
-      <section><h2>Trips</h2>${trips.length ? `<ul class="list">${trips.map(t => `<li>${/^data:image\/jpeg;base64,/.test(t.photo || '') ? `<img src="${esc(t.photo)}" alt="Catch photo">` : ''}<div><b>${t.count} fish${t.species ? ', ' + esc(t.species) : ''}</b><div class="muted">${esc(t.spot)}, ${new Date(t.t).toLocaleString('en-PH', { dateStyle: 'medium', timeStyle: 'short' })}</div><div class="muted">${[t.lure, t.cond && t.cond.stage && t.cond.stage + ' tide', !t.cond && 'no conditions saved', t.notes].filter(Boolean).map(esc).join(', ')}</div></div><button data-del="${esc(t.id)}">Delete</button></li>`).join('')}</ul>` : '<p>No trips yet. Save your first one above.</p>'}</section>`;
+      <section class="intelligence"><h2>Your fishing intelligence</h2>${conditionsNote}<p class="muted">These are patterns in your own logged sessions, not proof that a condition or lure caused a catch. Groups with fewer than two trips are hidden; small samples can be misleading.</p>
+      ${p.n < 3 ? `<p>Log ${3 - p.n} more trip${3 - p.n > 1 ? 's' : ''} with forecast conditions to unlock the first comparisons.</p>` : `<div class="insight-grid">${insight('Tide stage', p.tide)}${insight('Wind', p.wind)}${insight('Moon phase', p.moon)}${insight('Weather', p.weather)}${insight('Fishing approach', p.approach)}${insight('Method', p.method)}${insight('Lure or bait', p.lure)}${insight('Saved spot', p.spot)}</div>`}</section>
+      <section><h2>Trips</h2>${trips.length ? `<ul class="list">${trips.map(t => `<li>${/^data:image\/jpeg;base64,/.test(t.photo || '') ? `<img src="${esc(t.photo)}" alt="Catch photo">` : ''}<div><b>${t.count} fish${t.species ? ', ' + esc(t.species) : ''}</b><div class="muted">${esc(t.spot)}, ${new Date(t.t).toLocaleString('en-PH', { dateStyle: 'medium', timeStyle: 'short' })}</div><div class="muted">${[t.method, t.approach, t.lure, t.cond && t.cond.stage && t.cond.stage + ' tide', !t.cond && 'no conditions saved', t.notes].filter(Boolean).map(esc).join(', ')}</div></div><button data-del="${esc(t.id)}">Delete</button></li>`).join('')}</ul>` : '<p>No trips yet. Save your first one above.</p>'}</section>`;
   }
   const shrink = file => new Promise((res, rej) => {
     const url = URL.createObjectURL(file), img = new Image();
@@ -334,7 +356,7 @@
       const btn = f.querySelector('button'); btn.disabled = true;
       try {
         const photo = v.photo && v.photo.size ? await shrink(v.photo) : '';
-        await putTrip({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), t, count, species: v.species.trim(), lure: v.lure.trim(), notes: v.notes.trim(), photo, spot: place.name, lat: place.lat, lon: place.lon, cond: conditions(t) });
+        await putTrip({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), t, count, species: v.species.trim(), lure: v.lure.trim(), method: v.method || 'spinning', approach: v.approach || 'lure', notes: v.notes.trim(), photo, spot: place.name, lat: place.lat, lon: place.lon, cond: conditions(t) });
         render();
       } catch { say('Could not save. Try a different photo or free up storage.'); btn.disabled = false; }
     }
