@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.4.2 - 2026-12-31
+- Reworked desktop and tablet layouts into responsive, resizable bento grids across Community, Trips, Gear, About and Admin.
+- Split the desktop Community sign-in panel into a balanced introduction and sign-in area instead of leaving a large unused half-card.
+- Balanced trip journal and fishing intelligence cards, and added a compact gear-type reference panel.
+- Preserved the mobile single-column layout and existing app navigation.
+
+
 ## v1.4.1 - 2026-12-31
 - Removed sample-looking prefilled gear values for new users; examples now appear as placeholders and are not saved data.
 - Added fly, centerpin/float and handline/hand-spool options alongside spinning, baitcasting, conventional/overhead and spincast.
