@@ -12,7 +12,7 @@
     set(k, v) { mem[k] = v; try { localStorage.setItem('za.' + k, JSON.stringify(v)); } catch { /* storage blocked or full: keep in memory */ } }
   };
   let themeMode = store.get('theme', 'system');
-  const themeLabel = () => themeMode === 'system' ? '◐ Auto' : themeMode === 'light' ? '☀ Light' : '☾ Dark';
+  const themeLabel = () => themeMode === 'system' ? '◐' : themeMode === 'light' ? '☀' : '☾';
   function applyTheme() {
     if (themeMode === 'system') document.documentElement.removeAttribute('data-theme');
     else document.documentElement.dataset.theme = themeMode;
