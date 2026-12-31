@@ -1,7 +1,7 @@
 /* ZeroAngler UI */
 (function () {
   'use strict';
-  const Z = window.ZA, VERSION = '1.3.3';
+  const Z = window.ZA, VERSION = '1.3.4';
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -32,6 +32,39 @@
     wave.addEventListener('animationend', () => wave.classList.remove('run'), { once: true });
   }
   let db = null, memTrips = [];
+  /* ---------- app installation ---------- */
+  let deferredInstallPrompt = null;
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault(); deferredInstallPrompt = event;
+  });
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    const link = document.getElementById('footerInstall');
+    if (link) { link.textContent = 'ZeroAngler installed'; link.disabled = true; }
+    const help = document.getElementById('installHelp');
+    if (help) help.textContent = 'ZeroAngler is installed on this device.';
+  });
+  function isInstalled() { return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; }
+  function openInstallDialog() {
+    const dlg = $('#installDlg'), title = $('#installTitle'), help = $('#installHelp'), confirm = $('#installConfirm');
+    if (!dlg || !title || !help || !confirm) return;
+    if (isInstalled()) { title.textContent = 'ZeroAngler is already installed'; help.textContent = 'Open ZeroAngler from your home screen or app list.'; confirm.hidden = true; }
+    else { title.textContent = 'Install ZeroAngler'; confirm.hidden = false; help.textContent = deferredInstallPrompt ? 'Your browser supports a direct install prompt on this device.' : 'If the install button is unavailable, use your browser menu to add ZeroAngler to your home screen.'; }
+    if (!dlg.open) dlg.showModal();
+  }
+  async function requestInstall() {
+    const help = $('#installHelp');
+    if (isInstalled()) { help.textContent = 'ZeroAngler is already installed on this device.'; return; }
+    if (!deferredInstallPrompt) {
+      const ua = navigator.userAgent || '';
+      help.textContent = /iphone|ipad|ipod/i.test(ua) ? 'On iPhone or iPad: open this page in Safari, tap Share, then choose Add to Home Screen.' : /android/i.test(ua) ? 'On Android: open your browser menu and choose Install app or Add to Home screen.' : 'On desktop: open your browser menu or address-bar install control and choose Install ZeroAngler.';
+      return;
+    }
+    const promptEvent = deferredInstallPrompt; deferredInstallPrompt = null;
+    try { await promptEvent.prompt(); const choice = await promptEvent.userChoice; help.textContent = choice?.outcome === 'accepted' ? 'Installation accepted. Follow your browser to finish adding ZeroAngler.' : 'No problem. You can install ZeroAngler later from this footer link.'; }
+    catch { help.textContent = 'Your browser could not open the install prompt. Use the browser menu to add ZeroAngler to your home screen.'; }
+  }
+
   const openDb = () => new Promise(res => {
     try {
       const r = indexedDB.open('zeroangler', 1);
@@ -354,6 +387,9 @@
     else if (d.act === 'map') showMap();
     else if (d.act === 'mapCenter') centerMapOnUser();
     else if (d.act === 'mapClose') $('#mapDlg').close();
+    else if (d.act === 'install') openInstallDialog();
+    else if (d.act === 'installClose') $('#installDlg').close();
+    else if (d.act === 'installConfirm') await requestInstall();
     else if (d.auth === 'signin' || d.auth === 'signup') communityAuth(d.auth);
     else if (d.community === 'signout') {if(communityClient)await communityClient.auth.signOut();communityUser=null;communityProfile=null;render();}
     else if (d.moderate) moderateCommunity(d.moderate,d.id,d.status);

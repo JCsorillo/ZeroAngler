@@ -44,7 +44,7 @@ python3 -m http.server -d dist 8080
 node tests/core.test.js
 ```
 
-The `main` branch deploy workflow builds and publishes `dist/` to GitHub Pages after validation. On supported browsers, use **Install ZeroAngler** in the header. If the browser does not expose an install prompt, the button shows platform-specific instructions. On iOS, use Safari's Share → Add to Home Screen. No cookie banner is used: the prototype does not set advertising or analytics cookies; it stores app settings and fishing records locally in the browser. Deploy the contents of `dist/` to another HTTPS static host if using a different host. HTTPS is required for geolocation and normal PWA installation. Do not edit generated `dist/index.html` directly; edit `src/` and rebuild.
+The `main` branch deploy workflow builds and publishes `dist/` to GitHub Pages after validation. Use **Install ZeroAngler** in the footer to open the installation dialog; supported browsers can then show their native install prompt. If the browser does not expose an install prompt, the button shows platform-specific instructions. On iOS, use Safari's Share → Add to Home Screen. No cookie banner is used: the prototype does not set advertising or analytics cookies; it stores app settings and fishing records locally in the browser. Deploy the contents of `dist/` to another HTTPS static host if using a different host. HTTPS is required for geolocation and normal PWA installation. Do not edit generated `dist/index.html` directly; edit `src/` and rebuild.
 
 ## Repository layout
 

@@ -256,3 +256,25 @@ nav[aria-label="Main navigation"] #adminNav{grid-column:5}
 /* Give the dark/navy fish mark a bright, clean contrast surface in the header. */
 header .brand-row h1{display:flex;align-items:center;background:rgba(234,244,245,.94);padding:4px 10px;border-radius:13px;box-shadow:0 5px 18px rgba(0,20,35,.12)}
 header .brand-row .brand-logo{display:block}
+
+
+/* Footer install link and accessible installation dialog */
+.site-footer{padding-top:24px;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px}
+.footer-brand b,.footer-brand small{display:block}
+.footer-brand b{font:700 1.25rem "Barlow Condensed",sans-serif;color:var(--ink);letter-spacing:.02em}
+.footer-brand small,.copyright{font-size:.8rem;color:var(--soft)}
+.footer-links{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.footer-links button{border:0;background:none;min-height:36px;padding:4px 0;font-size:.88rem;color:var(--soft)}
+.footer-links button:hover{transform:none;color:var(--water)}
+.footer-links .footer-install-link{color:var(--water);font-weight:700;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--sun) 75%,transparent);text-underline-offset:4px}
+.footer-links .footer-install-link:disabled{opacity:.65;text-decoration:none}
+.install-dialog{width:min(460px,calc(100vw - 28px));padding:22px}
+.install-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.install-dialog-head h2{margin:0}
+.install-dialog-head>button{width:40px;min-width:40px;height:40px;padding:0;border-radius:50%;font-size:1.4rem}
+.install-actions{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 12px}
+.install-actions button{flex:1 1 140px}
+.install-dialog #installHelp{padding:12px;border-radius:12px;background:var(--wash);color:var(--ink)}
+.community-hero .community-actions button:not(.primary){color:var(--deep);background:#f1fbfc;border-color:#f1fbfc;font-weight:700}
+@media(max-width:560px){.site-footer{padding-bottom:calc(88px + env(safe-area-inset-bottom))}.footer-inner{align-items:flex-start;flex-direction:column;gap:10px}.footer-links{gap:18px}.install-dialog{padding:18px}}

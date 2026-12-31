@@ -23,7 +23,7 @@ def svg_doc(view, children, label):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{view}" role="img" aria-label="{label}">{children}</svg>'
 
 square_children = '<defs><linearGradient id="sea" x2="1" y2="1"><stop stop-color="#052c43"/><stop offset="1" stop-color="#087b83"/></linearGradient></defs><rect width="512" height="512" rx="92" fill="url(#sea)"/><g transform="translate(58 198) scale(.36)">'
-circle_children = '<defs><linearGradient id="sea" x2="1" y2="1"><stop stop-color="#052c43"/><stop offset="1" stop-color="#087b83"/></linearGradient></defs><circle cx="256" cy="256" r="250" fill="url(#sea)"/><circle cx="256" cy="256" r="242" fill="none" stroke="#8bd8d6" stroke-opacity=".45" stroke-width="3"/><g transform="translate(52 197) scale(.371)">'
+circle_children = '<defs><linearGradient id="seaIcon" x2="1" y2="1"><stop stop-color="#f7ffff"/><stop offset="1" stop-color="#b8e5e2"/></linearGradient></defs><rect width="512" height="512" fill="#eaf4f5"/><circle cx="256" cy="256" r="247" fill="url(#seaIcon)" stroke="#f1b33e" stroke-width="12"/><circle cx="256" cy="256" r="233" fill="none" stroke="#073b52" stroke-opacity=".22" stroke-width="3"/><g transform="translate(52 197) scale(.371)">'
 for child in list(logo_root):
     if child.tag != ns+'title':
         fragment = ET.tostring(child, encoding='unicode')
@@ -51,7 +51,7 @@ def gradient_canvas(size, top=(245,250,250), bottom=(204,233,235)):
 square_svg = (dist/'logo-square.svg').read_text()
 circle_svg = (dist/'logo-circle.svg').read_text()
 for size in (192,512):
-    svg_png(square_svg,size,size).convert('RGB').save(dist/f'icon-{size}.png', optimize=True)
+    svg_png(circle_svg,size,size).convert('RGB').save(dist/f'icon-{size}.png', optimize=True)
 svg_png(circle_svg,512,512).save(dist/'icon-circle-512.png', optimize=True)
 
 # Landscape preview leaves wide crop-safe margins around the complete fish logo.
