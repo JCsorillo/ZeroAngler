@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.3.9 - 2026-12-31
+- Fix the community profile setup form, which previously had no submit handler.
+- Validate username and display name, show actionable save errors, and confirm profile persistence.
+- Improve mobile profile setup autofill hints and align Save profile and Sign out actions to the card width.
+- Refresh the service-worker cache so installed PWAs receive the fix.
+
+
 ## v1.3.8 - 2026-12-31
 - Add canonical SEO metadata, descriptive page title and search description.
 - Add Open Graph/Twitter previews and WebApplication structured data.
