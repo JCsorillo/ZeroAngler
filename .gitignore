@@ -10,3 +10,5 @@ dist/shots/
 .env.*
 !.env.example
 zeroangler-backup.json
+shots/
+out/
