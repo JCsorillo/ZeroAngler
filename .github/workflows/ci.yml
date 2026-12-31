@@ -1,7 +1,7 @@
 name: ZeroAngler CI
 
 concurrency:
-  group: zeroangler-checks-${{ github.ref }}
+  group: zeroangler-checks-v2-${{ github.ref }}
   cancel-in-progress: true
 
 on:
