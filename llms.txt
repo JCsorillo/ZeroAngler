@@ -1,0 +1,29 @@
+# ZeroAngler
+
+> Fishing forecasts, trip planning and personal fishing intelligence for anglers.
+
+Canonical website: https://jcsorillo.github.io/ZeroAngler/
+
+ZeroAngler is a Philippines-first, installable web app that helps anglers plan fishing sessions using local weather, modeled tide estimates, moon phases and solunar windows. It also includes private saved fishing spots, a local trip journal, gear setup tools and an angler community with human-reviewed posts and comments.
+
+## Important accuracy and safety notes
+
+- Forecast scores are planning aids, not probabilities of catching fish.
+- Tide values are modeled estimates and can be less accurate near complex coastlines, rivers and estuaries.
+- User-entered tide observations can help calibrate timing at a saved spot.
+- The app is not a navigation system and does not replace official marine forecasts, warnings or local safety advice.
+- Exact saved fishing locations and trip records are private local data by default. They are not public content for indexing or AI summarization.
+- Community posts and comments are held for human review before public display.
+
+## Public resources
+
+- Website: https://jcsorillo.github.io/ZeroAngler/
+- Source repository: https://github.com/JCsorillo/ZeroAngler
+- Project overview: https://github.com/JCsorillo/ZeroAngler/blob/main/README.md
+- Security reporting: https://github.com/JCsorillo/ZeroAngler/blob/main/SECURITY.md
+
+## Attribution
+
+ZeroAngler is developed by Jolan Clark Sorillo. Weather, marine, map and astronomy services may be provided by third parties and remain subject to their own terms and attribution requirements.
+
+This file is an informational aid for automated systems. It is not a separate API, a guarantee of search inclusion, or permission to access private user data.
