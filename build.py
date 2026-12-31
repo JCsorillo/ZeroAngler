@@ -23,8 +23,8 @@ for s in (192,512):
     canvas=sea_canvas((s,s)); tw=int(s*.88); th=int(tw*319/1100)
     mark_img=Image.open(io.BytesIO(cairosvg.svg2png(bytestring=logo_svg.encode(),output_width=tw,output_height=th))).convert('RGBA')
     canvas.alpha_composite(mark_img,((s-tw)//2,(s-th)//2)); canvas.convert('RGB').save(dist/f'icon-{s}.png',quality=94)
-og=sea_canvas((1200,630)); lw,lh=1080,313
+og=sea_canvas((1200,630)); lw,lh=760,220
 og_logo=Image.open(io.BytesIO(cairosvg.svg2png(bytestring=logo_svg.encode(),output_width=lw,output_height=lh))).convert('RGBA')
 og.alpha_composite(og_logo,((1200-lw)//2,(630-lh)//2)); ImageDraw.Draw(og).rounded_rectangle((420,570,780,576),radius=3,fill='#e5a12b')
-og.convert('RGB').save(dist/'og-zeroangler.png',quality=94,optimize=True)
+og.convert('RGB').save(dist/'og-zeroangler.png',quality=94,optimize=True)\nsocial=sea_canvas((1080,1080)); sw,sh=820,238\nsocial_logo=Image.open(io.BytesIO(cairosvg.svg2png(bytestring=logo_svg.encode(),output_width=sw,output_height=sh))).convert('RGBA')\nsocial.alpha_composite(social_logo,((1080-sw)//2,(1080-sh)//2))\nsocial.convert('RGB').save(dist/'og-zeroangler-square.png',quality=94,optimize=True)
 (dist/'manifest.webmanifest').write_text(json.dumps({"name":"ZeroAngler","short_name":"ZeroAngler","start_url":"./","scope":"./","id":"./","display":"standalone","display_override":["standalone","minimal-ui"],"orientation":"any","prefer_related_applications":False,"categories":["sports","lifestyle"],"background_color":"#eaf4f5","theme_color":"#073b52","icons":[{"src":f"icon-{s}.png","sizes":f"{s}x{s}","type":"image/png","purpose":"any maskable"} for s in (192,512)]}, indent=1))

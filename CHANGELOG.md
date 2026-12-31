@@ -35,3 +35,10 @@
 - Center location dialogs and improve mobile layout and form alignment.
 - Open the detailed OpenStreetMap view in a large modal with current-location centering.
 - Add a Supabase-backed community with pending posts/comments, reports and admin moderation using RLS and private media.
+
+## v1.3.1 - 2026-12-31
+- Add a share-preview image with a centered logo sized for social cards that crop wide images.
+- Generate a square social-preview alternative from the original vector wordmark.
+- Strengthen mobile dialog centering, safe viewport sizing and Leaflet map control styling.
+- Keep the detailed OpenStreetMap layer and improve the full-screen map layout.
+- Improve browser-test diagnostics so startup failures include console errors and failed requests.

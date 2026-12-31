@@ -75,7 +75,7 @@ See [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md), [docs/FISH_ACTIVITY_RESEARCH.m
 
 - Work directly on `main`; no feature branches or pull requests.
 - Preserve user data and existing working behavior.
-- Run core tests, build checks and browser tests where available before committing.
+- Run core tests, build checks and browser tests where available before committing.\n- Save each coherent, verified change as a small commit directly on `main`; report its commit SHA and the exact remaining work before continuing. Never leave a long uncommitted batch of changes.
 - Never commit API secrets, private fishing coordinates, trip backups or personal catch photographs.
 - Increment the service-worker cache name whenever cached assets change.
 - Keep third-party license notices intact.
