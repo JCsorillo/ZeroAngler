@@ -11,6 +11,18 @@
     get(k, d) { try { const v = localStorage.getItem('za.' + k); return v ? JSON.parse(v) : (mem[k] ?? d); } catch { return mem[k] ?? d; } },
     set(k, v) { mem[k] = v; try { localStorage.setItem('za.' + k, JSON.stringify(v)); } catch { /* storage blocked or full: keep in memory */ } }
   };
+  let themeMode = store.get('theme', 'system');
+  const themeLabel = () => themeMode === 'system' ? '◐ Auto' : themeMode === 'light' ? '☀ Light' : '☾ Dark';
+  function applyTheme() {
+    if (themeMode === 'system') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.dataset.theme = themeMode;
+    const toggle = document.getElementById('themeToggle');
+    if (toggle) {
+      toggle.textContent = themeLabel();
+      toggle.setAttribute('aria-label', 'Color theme: ' + themeMode + '. Tap to change.');
+    }
+  }
+  applyTheme();
   let db = null, memTrips = [];
   const openDb = () => new Promise(res => {
     try {
@@ -268,6 +280,10 @@
   document.addEventListener('click', async e => {
     const b = e.target.closest('button'); if (!b) return;
     const d = b.dataset;
+    if (b.id === 'themeToggle') {
+      themeMode = themeMode === 'system' ? 'light' : themeMode === 'light' ? 'dark' : 'system';
+      store.set('theme', themeMode); applyTheme(); return;
+    }
     if (d.tab) { tab = d.tab; render(); scrollTo(0, 0); }
     else if (d.day !== undefined) { dayIx = +d.day; render(); }
     else if (d.obs) {
