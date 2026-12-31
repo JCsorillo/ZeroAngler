@@ -66,13 +66,12 @@ with sync_playwright() as p:
     pg.click('[data-act=mapClose]')
     pg.click('[data-tab=trips]')
     pg.fill('[name=notes]', 'Keep these notes while saving a spot')
-    pg.click('[data-tab=forecast]')
-    pg.click('[data-act=loc]')
+    pg.click('header [data-act=loc]')
     pg.fill('#spotName', 'QA Saved Spot')
-    pg.click('[data-act=save]')
+    pg.click('#locDlg [data-act=save]')
     assert pg.locator('#locMsg').inner_text().startswith('Spot saved')
-    pg.click('[data-act=close]')
-    pg.click('[data-tab=trips]')
+    assert pg.locator('[name=notes]').input_value() == 'Keep these notes while saving a spot'
+    pg.click('#locDlg [data-act=close]')
     assert pg.locator('[name=notes]').input_value() == 'Keep these notes while saving a spot'
     pg.click('[data-tab=gear]')
     pg.wait_for_selector('#gearForm select[name=reelType]')
