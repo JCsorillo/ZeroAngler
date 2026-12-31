@@ -5,6 +5,8 @@ import cairosvg, xml.etree.ElementTree as ET
 root = pathlib.Path(__file__).parent
 src, dist = root/'src', root/'dist'
 dist.mkdir(exist_ok=True)
+for public_file in ('robots.txt', 'sitemap.xml', 'llms.txt'):
+    shutil.copy(root/public_file, dist/public_file)
 html = (src/'template.html').read_text()
 for tag, name in [('/*CSS*/','styles.css'),('/*SUNCALC*/','suncalc.js'),('/*CORE*/','core.js'),('/*APP*/','app.js')]:
     html = html.replace(tag, (src/name).read_text())
