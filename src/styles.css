@@ -111,3 +111,11 @@ header .place button[data-act="loc"]{padding:7px 10px}
 .compare-list li span{color:var(--soft);font-size:.86rem}
 @media(prefers-reduced-motion:reduce){.sk-heading:after,.sk-line:after,.sk-score i:after,.sk-days i:after,.sk-chart i:after,.sk-map:after{animation:none;transform:none;opacity:.25}}
 @media(max-width:560px){.sk-card{min-height:132px}.intel-summary{gap:6px}.intel-summary>div{padding:10px 8px}}
+
+/* Keep the loading canvas on the same bento rails as its finished dashboard. */
+#view:has(>.sk-days){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch;padding-top:14px;padding-bottom:18px}
+#view:has(>.sk-days)>.sk-days,#view:has(>.sk-days)>.sr-only{grid-column:1/-1}
+#view:has(>.sk-days)>.sk-card{margin:0;height:100%;min-width:0}
+#view:has(>.sk-days)>.sk-card.sk-wide{grid-column:1/-1}
+@media(min-width:900px){#view:has(>.sk-days){grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}#view:has(>.sk-days)>.sk-card{grid-column:span 4}#view:has(>.sk-days)>.sk-card.sk-wide{grid-column:span 8}}
+@media(max-width:560px){#view:has(>.sk-days){grid-template-columns:minmax(0,1fr);gap:10px;padding-top:10px}#view:has(>.sk-days)>.sk-card{grid-column:1/-1!important}}
