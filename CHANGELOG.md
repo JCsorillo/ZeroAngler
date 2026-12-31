@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.3.7 - 2026-12-31
+- Align gear setup fields with consistent spacing and full-width controls.
+- Use a single-column gear setup on narrow screens to prevent uneven label wrapping.
+- Make the Save setup action span the full content width.
+
+
 ## v1.0.0 - 2026-12-31
 - Location: auto-detect, town search, map pin, saved spots
 - 7-day forecast: planning score, best windows, tide curve, hourly weather, moon periods
