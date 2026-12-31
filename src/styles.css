@@ -333,3 +333,14 @@ nav[aria-label="Main navigation"] button:not(.home-nav){position:relative;z-inde
   #gearForm .row>label input,
   #gearForm .row>label select{min-height:50px}
 }
+
+/* Community profile setup: align actions to the card content and make save feedback visible. */
+.community-profile-setup form{display:grid;gap:14px;max-width:760px}
+.community-profile-setup form label{display:grid;gap:7px;margin:0;min-width:0}
+.community-profile-setup form label small{color:var(--soft);font-size:.82rem;line-height:1.4}
+.community-profile-setup form input{box-sizing:border-box;width:100%;min-width:0;min-height:52px}
+.community-profile-setup form button[type="submit"],
+.community-profile-setup>.community-profile-signout{display:block;width:100%;min-height:52px;margin:0}
+.community-profile-setup form button[disabled]{opacity:.7;cursor:wait}
+.community-profile-setup #communityMsg{min-height:1.3em;margin:0;overflow-wrap:anywhere}
+.community-profile-setup>.community-profile-signout{margin-top:10px}
