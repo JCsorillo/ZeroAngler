@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.4.1 - 2026-12-31
+- Removed sample-looking prefilled gear values for new users; examples now appear as placeholders and are not saved data.
+- Added fly, centerpin/float and handline/hand-spool options alongside spinning, baitcasting, conventional/overhead and spincast.
+- Kept existing saved gear profiles intact when upgrading.
+
+
 ## v1.4.0 - 2026-12-31
 - Added selectable reel types: spinning, baitcasting, conventional/overhead, spincast and other.
 - Kept existing saved reel sizes and gear settings compatible.
