@@ -84,3 +84,8 @@ header .place button[data-act="loc"]{padding:7px 10px}
 @media(min-width:561px) and (max-width:899px){
 #view:has(>.days)>.panel-tide,#view:has(>.days)>.panel-weather,#view:has(>.days)>.panel-outlook,#view:has(>.days)>.panel-map{grid-column:1/-1}
 }
+
+/* Give the bento canvas room to breathe on desktop while retaining compact phone gutters. */
+.wrap{max-width:1320px;padding-left:clamp(14px,2vw,28px);padding-right:clamp(14px,2vw,28px)}
+#view:has(>.days){grid-auto-flow:dense}
+@media(max-width:560px){.wrap{padding-left:13px;padding-right:13px}}
