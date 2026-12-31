@@ -309,3 +309,11 @@ nav[aria-label="Main navigation"]{position:fixed;z-index:100;overflow:visible;is
 nav[aria-label="Main navigation"] .home-nav{position:relative;z-index:2;overflow:visible;clip-path:none;transform:translateY(-13px)}
 nav[aria-label="Main navigation"] .home-nav svg{display:block;overflow:visible}
 nav[aria-label="Main navigation"] button:not(.home-nav){position:relative;z-index:1}
+
+
+/* Footer link row must override the generic footer div grid rule. */
+.footer-inner>.footer-links{display:flex!important;flex-direction:row!important;align-items:center;justify-content:space-between;width:100%;gap:12px;flex-wrap:nowrap}
+.footer-inner>.footer-links>button{width:auto!important;min-width:0;flex:0 0 auto;margin:0}
+.footer-inner>.footer-links>[data-tab="about"]{margin-right:auto;text-align:left}
+.footer-inner>.footer-links>.footer-install-link{margin-left:auto;text-align:right}
+@media(max-width:390px){.footer-inner>.footer-links{gap:6px}.footer-inner>.footer-links>button{font-size:.7rem}}
