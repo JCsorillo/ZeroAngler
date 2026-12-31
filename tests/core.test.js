@@ -1,0 +1,46 @@
+require('../src/suncalc.js'); if (!globalThis.SunCalc) globalThis.SunCalc = require('../src/suncalc.js');
+require('../src/core.js');
+const Z = globalThis.ZA, assert = require('assert');
+const t0 = Date.UTC(2026, 11, 30, 16), H = Z.HOUR;               // 00:00 Manila, Dec 31
+const times = Array.from({ length: 72 }, (_, i) => t0 + i * H);
+const hs = times.map((_, i) => Math.cos(2 * Math.PI * (i - 3) / 12.4));
+const ex = Z.extremes(times, hs);
+assert(Math.abs(ex[0].t - (t0 + 3 * H)) < 10 * 60e3 && ex[0].type === 'high');
+const o = Z.observe(ex, 'high', ex[0].t + 50 * 60e3); assert.strictEqual(o.diffMin, 50);
+assert.strictEqual(Z.observe(ex, 'high', ex[0].t + 5 * H), null);
+assert.strictEqual(Z.offsetOf([{ diffMin: 40 }, { diffMin: 50 }, { diffMin: 200 }]), 50);
+assert.strictEqual(Z.offsetOf([]), 0);
+assert(Math.abs(Z.heightAt(times, hs, t0 + 4 * H, 60) - hs[3]) < 1e-9);
+assert.strictEqual(Z.heightAt(times, hs, t0 - H), null);
+assert.strictEqual(Z.stage(ex, ex[0].t), 'turning');
+assert.strictEqual(Z.stage(ex, ex[0].t + 2 * H), 'falling');
+const p = Z.solunar(t0, t0 + 24 * H, 10.7, 122.56);
+assert(p.length >= 3 && p.length <= 5, 'periods ' + p.length);
+assert(p.every(x => x.t >= t0 && x.t <= t0 + 24 * H));
+const hours = times.slice(0, 24).map((t, i) => ({ t, wind: 8, gust: 12, code: i === 6 ? 95 : 1 }));
+const sc = Z.scoreHours(hours, { periods: p, sun: [t0 + 6 * H], height: t => Z.heightAt(times, hs, t) });
+assert(sc.every(h => h.score >= 0 && h.score <= 100) && sc[6].score <= 10);
+assert(Z.bestWindows(sc).every(w => w.start !== t0 + 6 * H && w.start !== t0 + 5 * H));
+const r = Z.rigTip({ depth: 'deep', wind: 30, gust: 45, moving: true, rodMax: 12, lureG: 3 });
+assert(r.total <= 12 && r.capped && r.windy);
+assert(Z.rigTip({ depth: 'shallow', wind: 0, gust: 0, rodMax: 3, lureG: 5 }).over);
+assert.strictEqual(Z.patterns([{ count: 0, cond: { stage: 'rising', wind: 5, moon: 'Full moon' } }, { count: 2 }]).n, 1);
+console.log('core tests passed');
+
+const sessions = [
+  { count: 2, cond: { stage: 'rising', depth: 'shallow', wind: 7, moon: 'Full moon', weather: 'Clear' }, approach: 'lure', method: 'spinning', lure: 'Paddle tail', spot: 'Carles' },
+  { count: 0, cond: { stage: 'rising', depth: 'shallow', wind: 8, moon: 'Full moon', weather: 'Clear' }, approach: 'lure', method: 'spinning', lure: 'Paddle tail', spot: 'Carles' },
+  { count: 1, cond: { stage: 'rising', depth: 'shallow', wind: 6, moon: 'Full moon', weather: 'Clear' }, approach: 'lure', method: 'spinning', lure: 'Paddle tail', spot: 'Carles' },
+  { count: 0, cond: { stage: 'falling', depth: 'deep', wind: 26, moon: 'New moon', weather: 'Rain' }, approach: 'bait-and-wait', method: 'other', lure: 'Shrimp', spot: 'Iloilo' }
+];
+const intel = Z.patterns(sessions);
+assert.strictEqual(intel.n, 4);
+assert.strictEqual(intel.withFish, 2);
+assert.strictEqual(intel.zero, 2);
+assert.strictEqual(intel.successRate, 50);
+assert.strictEqual(intel.averageFish, .8);
+assert(intel.tide.some(x => x.key === 'rising' && x.trips === 3 && x.evidence === 'Small sample'));
+assert(intel.comparisons.some(x => x.dimension === 'tide' && x.key === 'rising'));
+assert(intel.depth.some(x => x.key === 'shallow' && x.trips === 3));
+assert.strictEqual(Z.patterns([{ count: 5 }]).n, 0, 'sessions without saved conditions are excluded from condition comparisons');
+console.log('personal intelligence tests passed');
