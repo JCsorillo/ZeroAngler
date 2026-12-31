@@ -128,23 +128,34 @@
     return { jig, total, why, capped: jig < wanted, over: total > rodMax, windy: wind >= 30 || gust >= 40 };
   }
 
-  /* Catch patterns across trips that have saved conditions. */
+  /* Sample-aware, descriptive patterns. These are observations, not causal predictions. */
   function patterns(trips) {
-    const usable = trips.filter(t => t.cond);
+    const usable = trips.filter(t => t && t.cond && Number.isFinite(t.count));
     const group = key => {
       const g = {};
       for (const t of usable) {
-        const k = key(t.cond); if (!k) continue;
-        g[k] = g[k] || { key: k, trips: 0, withFish: 0, fish: 0 };
-        g[k].trips++; g[k].fish += t.count; if (t.count > 0) g[k].withFish++;
+        const k = key(t); if (!k) continue;
+        g[k] = g[k] || { key: k, trips: 0, withFish: 0, fish: 0, zero: 0 };
+        g[k].trips++; g[k].fish += t.count;
+        if (t.count > 0) g[k].withFish++; else g[k].zero++;
       }
-      return Object.values(g).sort((a, b) => b.withFish / b.trips - a.withFish / a.trips);
+      return Object.values(g).map(x => ({ ...x, rate: Math.round(100 * x.withFish / x.trips), average: Math.round(10 * x.fish / x.trips) / 10 }))
+        .sort((a, b) => b.rate - a.rate || b.trips - a.trips);
     };
+    const windBand = c => c == null ? null : c < 10 ? 'Calm (<10 km/h)' : c < 20 ? 'Light (10–19 km/h)' : c < 30 ? 'Moderate (20–29 km/h)' : 'Strong (30+ km/h)';
     return {
       n: usable.length,
-      tide: group(c => c.stage),
-      wind: group(c => c.wind == null ? null : c.wind < 14 ? 'light' : c.wind < 25 ? 'moderate' : 'strong'),
-      moon: group(c => c.moon)
+      fish: usable.reduce((n, t) => n + t.count, 0),
+      zero: usable.filter(t => t.count === 0).length,
+      withFish: usable.filter(t => t.count > 0).length,
+      tide: group(t => t.cond.stage),
+      wind: group(t => windBand(t.cond.wind)),
+      moon: group(t => t.cond.moon),
+      approach: group(t => t.approach || t.cond.approach),
+      method: group(t => t.method || t.cond.method),
+      lure: group(t => t.lure && t.lure.trim()),
+      spot: group(t => t.spot),
+      weather: group(t => t.cond.weather)
     };
   }
 
