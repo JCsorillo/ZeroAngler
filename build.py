@@ -89,4 +89,4 @@ manifest = {
     {'src':'icon-circle-512.png','sizes':'512x512','type':'image/png','purpose':'any'}
   ]
 }
-(dist/'manifest.webmanifest').write_text(json.dumps(manifest,indent=2)+'\\n')
+(dist/'manifest.webmanifest').write_text(json.dumps(manifest,indent=2))
