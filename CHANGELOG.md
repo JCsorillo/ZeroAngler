@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.3.8 - 2026-12-31
+- Add canonical SEO metadata, descriptive page title and search description.
+- Add Open Graph/Twitter previews and WebApplication structured data.
+- Add crawlable HTML introduction, robots.txt, sitemap.xml and llms.txt.
+- Copy crawler discovery files into the generated production build.
+- Document security boundaries, responsible disclosure and remaining production hardening checks.
+
+
 ## v1.3.7 - 2026-12-31
 - Align gear setup fields with consistent spacing and full-width controls.
 - Use a single-column gear setup on narrow screens to prevent uneven label wrapping.
