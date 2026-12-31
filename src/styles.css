@@ -278,3 +278,34 @@ header .brand-row .brand-logo{display:block}
 .install-dialog #installHelp{padding:12px;border-radius:12px;background:var(--wash);color:var(--ink)}
 .community-hero .community-actions button:not(.primary){color:var(--deep);background:#f1fbfc;border-color:#f1fbfc;font-weight:700}
 @media(max-width:560px){.site-footer{padding-bottom:calc(88px + env(safe-area-inset-bottom))}.footer-inner{align-items:flex-start;flex-direction:column;gap:10px}.footer-links{gap:18px}.install-dialog{padding:18px}}
+
+
+/* Header wordmark floats directly on the sea gradient; no boxed logo tile. */
+header .brand-row{align-items:center;gap:14px}
+header .brand-row h1{background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important;margin:0;flex:1 1 auto;min-width:0;max-width:min(100%,560px)}
+header .brand-row .brand-logo{width:100%;max-width:100%;height:auto;filter:drop-shadow(0 0 2px rgba(226,250,249,.78)) drop-shadow(0 2px 8px rgba(0,20,35,.35))}
+header .brand-row #themeToggle{flex:0 0 auto}
+
+/* Footer: concise two-sided link row, useful description, no oversized blank tail. */
+.site-footer{padding-top:16px!important;padding-bottom:14px!important;margin-top:8px!important}
+.footer-inner{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:12px;padding-top:16px}
+.footer-brand{display:grid;gap:4px}
+.footer-brand b{font-size:1.2rem}
+.footer-brand small{font-size:.84rem}
+.footer-brand p{margin:5px 0 0;max-width:64ch;color:var(--soft);font-size:.84rem;line-height:1.55}
+.footer-links{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap}
+.footer-links button{padding:4px 0;min-height:34px;font-size:clamp(.74rem,2.9vw,.88rem);white-space:nowrap}
+.footer-links button[data-tab="about"]{text-align:left;color:var(--soft)}
+.footer-links .footer-install-link{text-align:right;color:var(--water)}
+.copyright{flex-basis:auto;margin:0;padding-top:4px;font-size:.76rem}
+@media(max-width:390px){
+  .footer-links{gap:8px}
+  .footer-links button{font-size:.72rem;letter-spacing:-.02em}
+}
+@media(prefers-reduced-motion:reduce){header .brand-row .brand-logo{filter:none}}
+
+/* Keep the raised center Home control fully visible above the dock surface. */
+nav[aria-label="Main navigation"]{position:fixed;z-index:100;overflow:visible;isolation:isolate;min-height:76px}
+nav[aria-label="Main navigation"] .home-nav{position:relative;z-index:2;overflow:visible;clip-path:none;transform:translateY(-13px)}
+nav[aria-label="Main navigation"] .home-nav svg{display:block;overflow:visible}
+nav[aria-label="Main navigation"] button:not(.home-nav){position:relative;z-index:1}
