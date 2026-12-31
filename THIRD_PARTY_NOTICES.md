@@ -1,6 +1,6 @@
 # Third-party notices
 
-ZeroAngler contains or loads third-party software and services. Their licenses and terms remain separate from the MIT license covering original ZeroAngler code.
+ZeroAngler contains or loads third-party software and services. Their licenses and terms remain separate from the copyright notice covering original ZeroAngler code.
 
 ## SunCalc
 
@@ -19,4 +19,4 @@ The bundled `src/suncalc.js` is SunCalc by Vladimir Agafonkin ([@mourner](https:
 
 ## Content and merchant links
 
-Fish photographs, species reference material, product images, product descriptions, merchant names and affiliate links must be used only with appropriate permissions and according to their respective terms. The ZeroAngler MIT license does not sublicense those assets or data.
+Fish photographs, species reference material, product images, product descriptions, merchant names and affiliate links must be used only with appropriate permissions and according to their respective terms. The ZeroAngler copyright notice does not cover or sublicense those assets or data.
