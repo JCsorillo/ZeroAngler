@@ -6,7 +6,7 @@ for tag, name in [('/*CSS*/','styles.css'),('/*SUNCALC*/','suncalc.js'),('/*CORE
     html = html.replace(tag, (src/name).read_text())
 (dist/'index.html').write_text(html)
 shutil.copy(src/'sw.js', dist/'sw.js')
-shutil.copy(root/'assets'/'zeroangler-logo.png', dist/'zeroangler-logo.png')
+shutil.copy(root/'assets'/'zeroangler-logo.svg', dist/'zeroangler-logo.svg')
 for s in (192, 512):
     im = Image.new('RGB', (s, s), '#073b52'); d = ImageDraw.Draw(im)
     import math
