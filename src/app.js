@@ -326,7 +326,8 @@
       themeMode = themeMode === 'system' ? 'light' : themeMode === 'light' ? 'dark' : 'system';
       store.set('theme', themeMode); applyTheme(); animateThemeWave(); return;
     }
-    if (d.home) { tab = 'forecast'; render(); scrollTo(0, 0); }\n    else if (d.tab) { tab = d.tab; render(); scrollTo(0, 0); }
+    if (d.home) { tab = 'forecast'; render(); scrollTo(0, 0); }
+    else if (d.tab) { tab = d.tab; render(); scrollTo(0, 0); }
     else if (d.day !== undefined) { dayIx = +d.day; render(); }
     else if (d.obs) {
       const t = new Date($('#obsTime').value).getTime(), md = model();
