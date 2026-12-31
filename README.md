@@ -15,7 +15,7 @@ ZeroAngler is an installable, local-first fishing web app. It combines weather, 
 - Curated affiliate products from trusted stores are part of the public-launch scope, subject to merchant-program rules and commercial data licensing.
 - Forecast scores are planning aids, never catch probabilities or safety guarantees.
 
-## Current prototype (v1.2.1)
+## Current prototype (v1.2.2)
 
 The supplied prototype includes:
 - Current-location detection, town/city search, map pin and saved spots.
@@ -26,7 +26,7 @@ The supplied prototype includes:
 - Local trip journal, photo compression, sample-aware personal fishing intelligence, catch/zero-catch comparisons and JSON backup/restore.
 - Content-shaped skeleton loading for forecast and trip journal views, matched to the responsive dashboard grid.
 - Branded fish-wordmark header and compact mobile controls for smaller screens.
-- Installable PWA shell and service-worker caching.
+- Installable PWA shell with an in-app install button, Android/iOS/desktop install instructions, app icons, and service-worker caching.
 
 ## Quick start
 
@@ -39,7 +39,7 @@ python3 -m http.server -d dist 8080
 node tests/core.test.js
 ```
 
-The `main` branch deploy workflow builds and publishes `dist/` to GitHub Pages after validation. Deploy the contents of `dist/` to another HTTPS static host if using a different host. HTTPS is required for geolocation and normal PWA installation. Do not edit generated `dist/index.html` directly; edit `src/` and rebuild.
+The `main` branch deploy workflow builds and publishes `dist/` to GitHub Pages after validation. On supported browsers, use **Install ZeroAngler** in the header. If the browser does not expose an install prompt, the button shows platform-specific instructions. On iOS, use Safari's Share → Add to Home Screen. No cookie banner is used: the prototype does not set advertising or analytics cookies; it stores app settings and fishing records locally in the browser. Deploy the contents of `dist/` to another HTTPS static host if using a different host. HTTPS is required for geolocation and normal PWA installation. Do not edit generated `dist/index.html` directly; edit `src/` and rebuild.
 
 ## Repository layout
 
