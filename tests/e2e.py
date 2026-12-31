@@ -15,16 +15,15 @@ with sync_playwright() as p:
     c = b.new_context(viewport={'width':390,'height':844}, timezone_id='Asia/Manila', geolocation={'latitude':10.69,'longitude':122.58}, permissions=['geolocation'])
     pg = c.new_page()
     pg.on('pageerror', lambda e: errors.append(str(e)))
-    pg.on('console', lambda m: errors.append('console: '+m.text) if m.type == 'error' else None)
     pg.on('requestfailed', lambda r: failed_requests.append(r.url + ' :: ' + (r.failure or 'unknown')))
     pg.route('**/*', lambda r: r.fulfill(json=fixture(r.request.url), headers={'access-control-allow-origin':'*'}) if 'open-meteo' in r.request.url else (r.continue_() if r.request.url.startswith('file:') or 'cdn.jsdelivr.net' in r.request.url or 'nvtlofdxzqrhzhvuetlr.supabase.co' in r.request.url else r.abort()))
+    shots = root/'shots'; shots.mkdir(exist_ok=True)
     pg.goto((root/'dist/index.html').as_uri());
     try: pg.wait_for_selector('.score', timeout=45000)
     except Exception as ex:
         pg.screenshot(path=root/'shots'/'forecast-startup-failure.png', full_page=True)
         raise AssertionError('Forecast startup failed. view='+pg.locator('#view').inner_text()+'; errors='+repr(errors)+'; failed_requests='+repr(failed_requests)) from ex
     assert pg.locator('.brand-row #themeToggle').is_visible(); assert pg.locator('.place #themeToggle').count() == 0; pg.click('#themeToggle'); pg.wait_for_function("document.documentElement.dataset.theme === 'light'"); assert pg.locator('#themeWave').count() == 1; assert pg.locator('#installApp').is_visible(); pg.click('#installApp'); pg.wait_for_selector('#installDlg[open]'); assert 'Add to Home Screen' in pg.locator('#installDlg').inner_text(); pg.click('[data-act=closeInstall]')
-    shots = root/'shots'; shots.mkdir(exist_ok=True)
     pg.click('[data-act=loc]'); pg.wait_for_selector('#locDlg[open]'); box=pg.locator('#locDlg').bounding_box(); assert abs((box['y']+box['height']/2)-422) < 80; pg.click('[data-act=close]'); pg.locator('[data-act=map]').scroll_into_view_if_needed(); pg.click('[data-act=map]'); pg.wait_for_selector('#mapDlg[open]'); assert pg.locator('[data-act=mapCenter]').is_visible(); pg.click('[data-act=mapClose]'); pg.click('[data-tab=community]'); pg.wait_for_selector('.community-hero'); assert 'Good catches' in pg.locator('.community-hero').inner_text(); pg.click('[data-tab=forecast]'); pg.wait_for_selector('.score'); pg.screenshot(path=shots/'1-forecast.png')
     pg.locator('h2:text("Tide")').scroll_into_view_if_needed(); pg.evaluate("scrollBy(0,500)"); pg.screenshot(path=shots/'x-tide.png')
     pg.screenshot(path=shots/'x-full.png', full_page=True)
