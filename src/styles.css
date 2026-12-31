@@ -119,3 +119,34 @@ header .place button[data-act="loc"]{padding:7px 10px}
 #view:has(>.sk-days)>.sk-card.sk-wide{grid-column:1/-1}
 @media(min-width:900px){#view:has(>.sk-days){grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}#view:has(>.sk-days)>.sk-card{grid-column:span 4}#view:has(>.sk-days)>.sk-card.sk-wide{grid-column:span 8}}
 @media(max-width:560px){#view:has(>.sk-days){grid-template-columns:minmax(0,1fr);gap:10px;padding-top:10px}#view:has(>.sk-days)>.sk-card{grid-column:1/-1!important}}
+
+/* Compact mobile header and first-screen forecast layout */
+@media(max-width:760px){
+  header{padding:10px 0 12px}
+  header h1 .brand-logo{width:min(230px,54vw);max-height:66px}
+  .place{margin-top:7px;gap:7px;flex-wrap:nowrap;align-items:center}
+  .place>div{flex:1 1 auto;min-width:0}
+  .place b{font-size:1rem}
+  .place small{font-size:.78rem}
+  header .place button{min-height:40px;padding:7px 10px;font-size:.88rem}
+  header .place #themeToggle{width:36px;height:36px;min-width:36px;min-height:36px;flex:0 0 36px;padding:0}
+  #view:has(>.days){grid-template-columns:minmax(0,1fr);gap:10px;padding-top:9px}
+  #view:has(>.days)>*{grid-column:1/-1!important}
+  #view:has(>.days)>section{padding:14px;margin:0;border-radius:15px}
+  #view:has(>.days)>.panel-score{min-height:0}
+  .score{align-items:center;gap:10px}
+  .score .num{font-size:3.6rem}
+  .score strong{font-size:1.12rem}
+  .windows li{padding:7px 0;font-size:.94rem}
+  .days{padding:8px 0 3px}
+  .days button{min-width:64px;min-height:54px;padding:7px 8px}
+  .warn{padding:10px 12px;margin:9px 0;font-size:.92rem}
+  nav button{min-height:48px;font-size:.92rem}
+  body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+}
+@media(max-width:420px){
+  header h1 .brand-logo{width:min(205px,58vw);max-height:59px}
+  .place{gap:5px}
+  header .place button[data-act="loc"]{padding:6px 8px;font-size:.82rem}
+  .score .num{font-size:3.25rem}
+}
