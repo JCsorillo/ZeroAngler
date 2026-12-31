@@ -15,7 +15,7 @@ ZeroAngler is an installable, local-first fishing web app. It combines weather, 
 - Curated affiliate products from trusted stores are part of the public-launch scope, subject to merchant-program rules and commercial data licensing.
 - Forecast scores are planning aids, never catch probabilities or safety guarantees.
 
-## Current prototype (v1.2.3)
+## Current prototype (v1.3.0)
 
 The supplied prototype includes:
 - Current-location detection, town/city search, map pin and saved spots.
@@ -26,7 +26,8 @@ The supplied prototype includes:
 - Local trip journal, photo compression, sample-aware personal fishing intelligence, catch/zero-catch comparisons and JSON backup/restore.
 - Content-shaped skeleton loading for forecast and trip journal views, matched to the responsive dashboard grid.
 - Branded fish-wordmark header and compact mobile controls for smaller screens.
-- Installable PWA shell with an in-app install button, Android/iOS/desktop install instructions, app icons, and service-worker caching.
+- Installable PWA shell with generated square app icons and a 1200×630 share-preview image built from the full fish wordmark.
+- Supabase-backed community with user profiles, pending posts/comments, reporting and admin moderation. Content is not public until approved.
 
 ## Quick start
 
@@ -82,3 +83,10 @@ See [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md), [docs/FISH_ACTIVITY_RESEARCH.m
 ## License
 
 Copyright (c) 2026 Jolan Clark Sorillo (xLarck). All rights reserved; see [LICENSE](LICENSE). Third-party components keep their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+
+## Community setup
+
+The community uses a dedicated Supabase project in Singapore. Its browser key is publishable only; all exposed tables use Row Level Security and uploaded media is private. Posts and comments are held as pending until a moderator approves them. Automated sexual-image classification is not enabled, so human review is required.
+
+To enable the admin console: create and confirm your account in Community, then use the Supabase SQL Editor to find your user ID (`select id,email from auth.users where email='YOUR_EMAIL';`) and set trusted app metadata (`update auth.users set raw_app_meta_data=coalesce(raw_app_meta_data,'{}'::jsonb)||'{\"role\":\"admin\"}'::jsonb where id='YOUR_USER_UUID';`). Sign out and back in. Never set roles in user-editable metadata or expose a service-role key.

@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#073b52">
 <meta name="description" content="Tide, weather and moon planner for anglers, with tide times you can correct for your own spot.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ZeroAngler"><meta property="og:title" content="ZeroAngler — Fish smarter, respect the water"><meta property="og:description" content="Weather, tide, fishing windows, trip journal and a community for anglers."><meta property="og:image" content="https://jcsorillo.github.io/ZeroAngler/og-zeroangler.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://jcsorillo.github.io/ZeroAngler/og-zeroangler.png">
 <title>ZeroAngler</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -14,8 +15,8 @@
 <style>/*CSS*/</style>
 </head>
 <body>
-<header><div class="wrap"><h1><img class="brand-logo" src="zeroangler-logo.svg" alt="ZeroAngler"></h1>
-<div class="place"><div><b id="placeName"></b><small id="placeSub"></small></div><button id="themeToggle" type="button" aria-label="Change color theme">◐</button><button data-act="loc">Change location</button></div><div class="install-row"><button id="installApp" class="install-button" type="button" data-act="install">↓ Install ZeroAngler</button></div></div></header>
+<header><div class="wrap"><div class="brand-row"><h1><img class="brand-logo" src="zeroangler-logo.svg" alt="ZeroAngler"></h1><button id="themeToggle" type="button" aria-label="Change color theme">◐</button></div>
+<div class="place"><div><b id="placeName"></b><small id="placeSub"></small></div><button data-act="loc">Change location</button></div><div class="install-row"><button id="installApp" class="install-button" type="button" data-act="install">↓ Install ZeroAngler</button></div></div></header>
 <main class="wrap" id="view"></main>
 <dialog id="locDlg" aria-label="Choose location">
   <div class="row"><button class="primary" data-act="detect">Use my location</button><button data-act="close">Close</button></div>
@@ -25,12 +26,15 @@
   <label>Save current location as<input id="spotName" maxlength="60"></label><button data-act="save">Save spot</button>
   <p id="locMsg" class="muted" role="status"></p>
 </dialog>
+<dialog id="mapDlg" class="map-dialog" aria-label="Interactive fishing spot map"><div class="map-dialog-head"><div><b>Explore fishing spots</b><small>Tap anywhere to place a pin.</small></div><button type="button" data-act="mapClose" aria-label="Close map">×</button></div><div class="map-toolbar"><button type="button" data-act="mapCenter">◎ Center on my location</button><span id="mapStatus" class="muted" role="status"></span></div><div id="map"></div><div class="map-dialog-foot"><span class="muted">© OpenStreetMap contributors</span><button id="usePin" class="primary" hidden>Use this pin</button></div></dialog>
 <dialog id="installDlg" class="install-dialog" aria-labelledby="installTitle"><h2 id="installTitle">Install ZeroAngler</h2><p id="installHelp" class="muted">Add ZeroAngler to your home screen for an app-like experience.</p><ol><li><b>Android:</b> Open your browser menu (⋮), then choose <b>Install app</b> or <b>Add to Home screen</b>.</li><li><b>iPhone/iPad:</b> Open this page in Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.</li><li><b>Desktop:</b> Use the install icon in the address bar, or the browser menu and choose <b>Install ZeroAngler</b>.</li></ol><p class="muted">The option shown depends on your browser. You can keep using the website if installation is unavailable.</p><button type="button" data-act="closeInstall">Close</button></dialog>
 <div id="themeWave" class="theme-wave" aria-hidden="true"></div>
-<nav aria-label="Sections"><button data-tab="forecast">Forecast</button><button data-tab="trips">Trips</button><button data-tab="gear">Gear</button><button data-tab="about">About</button></nav>
+<nav aria-label="Sections"><button data-tab="forecast">Forecast</button><button data-tab="trips">Trips</button><button data-tab="community">Community</button><button data-tab="gear">Gear</button><button data-tab="about">About</button><button id="adminNav" data-tab="admin" hidden>Admin</button></nav>
 <noscript><p>ZeroAngler needs JavaScript.</p></noscript>
 <script>/*SUNCALC*/</script>
 <script>/*CORE*/</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/dist/umd/supabase.min.js" defer></script>
+<script>window.ZEROANGLER_SUPABASE={url:"https://nvtlofdxzqrhzhvuetlr.supabase.co",key:"sb_publishable_gQ8ZzEEWsqwLYCDz8DHhkg_vNDFJn7j"};</script>
 <script>/*APP*/</script>
 </body>
 </html>

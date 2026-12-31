@@ -28,3 +28,10 @@
 - Keep location details and location action on their own clean row.
 - Add a short, organic water-ripple transition when switching color themes.
 - Respect reduced-motion preferences and bump the service-worker cache.
+
+## v1.3.0 - 2026-12-31
+- Generate square app icons and a 1200x630 share-preview image from the full fish wordmark.
+- Add Open Graph and Twitter metadata for uncropped Messenger/social previews.
+- Center location dialogs and improve mobile layout and form alignment.
+- Open the detailed OpenStreetMap view in a large modal with current-location centering.
+- Add a Supabase-backed community with pending posts/comments, reports and admin moderation using RLS and private media.

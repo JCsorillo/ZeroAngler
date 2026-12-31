@@ -1,7 +1,7 @@
 /* ZeroAngler UI */
 (function () {
   'use strict';
-  const Z = window.ZA, VERSION = '1.2.3';
+  const Z = window.ZA, VERSION = '1.3.0';
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -186,7 +186,7 @@
     out += `<section class="panel-activity"><h2>Activity by hour</h2><div class="bars">${d.hours.map(h => `<i class="${h.rough ? 'bad' : h.score >= 55 ? 'hi' : ''}" style="height:${h.score}%" title="${clock(h.t)}: ${h.score}"></i>`).join('')}</div><div class="axis"><span>12 am</span><span>6 am</span><span>12 pm</span><span>6 pm</span><span>12 am</span></div>
       <h3>Moon and sun</h3><p>${moon.name}, ${moon.lit}% lit. Sunrise ${d.sun[0] ? clock(d.sun[0]) : 'none'}, sunset ${d.sun[1] ? clock(d.sun[1]) : 'none'}.</p>
       <table>${d.periods.map(p => `<tr><th>${p.kind === 'major' ? 'Major' : 'Minor'}</th><td>${clock(p.start)} to ${clock(p.end)}</td><td>${p.why}</td></tr>`).join('')}</table></section>`;
-    out += '<section class="panel-map"><h2>Fishing spot map</h2><p class="muted">Explore the selected area, then tap the map to choose a more precise fishing location. Your exact spot stays saved on this device.</p><div class="map-actions"><button class="primary" data-act="map">Open interactive map</button><button data-act="loc">Change area</button></div><div id="map" hidden></div><button class="primary" id="usePin" hidden>Use this pin</button></section>';
+    out += '<section class="panel-map"><h2>Fishing spot map</h2><p class="muted">Explore the selected area, then tap the map to choose a more precise fishing location. Your exact spot stays saved on this device.</p><div class="map-actions"><button class="primary" data-act="map">Open interactive map</button><button data-act="loc">Change area</button></div><div class="map-preview-note">◎ <span>Map centered on ' + esc(place.name) + '</span></div></section>';
     out += `<section class="panel-weather"><h2>Hourly weather</h2><div class="scroll"><table><tr><th>Time</th><th>Sky</th><th>Temp</th><th>Rain</th><th>Wind km/h</th><th>Gust</th><th>Wave</th></tr>${d.hours.filter(h => !isToday || h.t + Z.HOUR > Date.now()).map(h => `<tr><td>${fmt(h.t, { hour: 'numeric' })}</td><td>${sky(h.code)}</td><td>${Math.round(h.temp)}°</td><td>${h.rain ?? '–'}%</td><td>${Math.round(h.wind)} ${compass(h.dir)}</td><td>${Math.round(h.gust)}</td><td>${h.wave == null ? '–' : h.wave.toFixed(1) + ' m'}</td></tr>`).join('')}</table></div></section>`;
     out += `<section class="panel-outlook"><h2>Next days</h2><table>${keys.map((k, i) => { const x = dayData(md, k); return `<tr><th>${i === 0 && k === today ? 'Today' : fmt(x.start, { weekday: 'short', day: 'numeric' })}</th><td>${x.score} ${Z.verdict(x.score)}</td><td>${x.windows[0] ? 'Best ' + clock(x.windows[0].start) : 'No safe window'}</td></tr>`; }).join('')}</table></section>`;
     return out;
@@ -253,18 +253,30 @@
     <section><h2>Your data</h2><div class="row"><button data-act="export">Download backup</button><label>Restore from backup<input type="file" id="import" accept="application/json"></label></div><p id="dataMsg" class="muted" role="status"></p><button data-act="reset">Delete all my data</button></section>
     <section><h2>Credits</h2><p class="muted">Weather and marine data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0), free for non-commercial use. Map © OpenStreetMap contributors. Sun and moon math: SunCalc by Vladimir Agafonkin (BSD-2-Clause).</p><p class="muted">ZeroAngler v${VERSION}. © 2026 Jolan Clark Sorillo (xLarck). All rights reserved.</p></section>`;
 
+
+  const COMMUNITY_URL='https://nvtlofdxzqrhzhvuetlr.supabase.co', COMMUNITY_KEY='sb_publishable_gQ8ZzEEWsqwLYCDz8DHhkg_vNDFJn7j';
+  let communityClient=null,communityUser=null,communityProfile=null;
+  function communityDb(){if(!communityClient&&window.supabase?.createClient){communityClient=window.supabase.createClient(COMMUNITY_URL,COMMUNITY_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});communityClient.auth.onAuthStateChange((_e,s)=>{communityUser=s?.user||null;});}return communityClient;}
+  async function communityAuth(mode){const c=communityDb(),email=($('#communityEmail').value||'').trim(),password=$('#communityPassword').value||'';if(!c){$('#communityMsg').textContent='Community service is loading. Refresh and try again.';return;}if(!email||password.length<8){$('#communityMsg').textContent='Enter an email and a password of at least 8 characters.';return;}$('#communityMsg').textContent='Please wait…';const r=mode==='signup'?await c.auth.signUp({email,password}):await c.auth.signInWithPassword({email,password});if(r.error){$('#communityMsg').textContent=r.error.message;return;}communityUser=r.data.user||r.data.session?.user||null;if(mode==='signup'&&r.data.session&&communityUser){const username=($('#communityUsername').value||'').trim(),display=($('#communityDisplay').value||'').trim();if(username.length>=3&&display.length){const p=await c.from('community_profiles').insert({user_id:communityUser.id,username,display_name:display});if(p.error){$('#communityMsg').textContent=p.error.message;return;}}}if(mode==='signup'&&!r.data.session){$('#communityMsg').textContent='Check your email to confirm your account, then sign in.';return;}render();}
+  async function communityView(){const c=communityDb();if(!c)return '<section><h2>ZeroAngler Community</h2><p>Community service is loading…</p></section>';const s=await c.auth.getSession();communityUser=s.data.session?.user||null;if(!communityUser)return '<section class="community-hero"><p class="eyebrow">ZEROANGLER COMMUNITY</p><h2>Good catches. Better company.</h2><p class="muted">Share catches, compare gear and learn from anglers. New posts and comments stay private until approved.</p><div class="community-auth"><label>Email<input id="communityEmail" type="email" autocomplete="email"></label><label>Password<input id="communityPassword" type="password" minlength="8" autocomplete="current-password"></label><label>Username for new accounts<input id="communityUsername" maxlength="24" placeholder="e.g. LarckAngler"></label><label>Display name for new accounts<input id="communityDisplay" maxlength="48"></label><div class="community-actions"><button class="primary" type="button" data-auth="signin">Sign in</button><button type="button" data-auth="signup">Create account</button></div><p id="communityMsg" class="muted" role="status">Browsing is public. Sign in to post, comment or report.</p></div></section>'+await communityFeed(c,null);const pr=await c.from('community_profiles').select('*').eq('user_id',communityUser.id).maybeSingle();communityProfile=pr.data||null;if(!communityProfile)return '<section><h2>Finish your angler profile</h2><form id="communityProfileForm"><label>Username<input name="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" required></label><label>Display name<input name="display_name" maxlength="48" required></label><button class="primary">Save profile</button></form><p id="communityMsg" class="muted"></p><button data-community="signout">Sign out</button></section>'+await communityFeed(c,communityUser);return '<section class="community-hero"><div class="community-top"><div><p class="eyebrow">THE ANGLER COMMUNITY</p><h2>Share the water.</h2><p class="muted">Catch reports, tackle setups, techniques and questions.</p></div><button data-community="signout">Sign out</button></div><div class="community-userline">Signed in as <b>'+esc(communityProfile.display_name)+'</b> · @'+esc(communityProfile.username)+'</div></section><section class="community-compose"><h2>Share an update</h2><form id="communityPostForm"><label>Post type<select name="category"><option value="catch">Catch report</option><option value="gear">Gear & equipment</option><option value="technique">Technique</option><option value="spot">Fishing spot</option><option value="question">Question</option></select></label><label>Title<input name="title" maxlength="120" minlength="4" required></label><label>Your story<textarea name="body" maxlength="4000" rows="4" required></textarea></label><label>Photo (optional, JPG/PNG/WebP, max 5 MB)<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label><button class="primary">Submit for review</button><p id="communityMsg" class="muted" role="status">Posts are held for human review before publication.</p></form></section>'+await communityFeed(c,communityUser);}
+  async function communityFeed(c,user){let q=c.from('community_posts').select('*').order('created_at',{ascending:false}).limit(30);q=user?q.or('status.eq.approved,author_id.eq.'+user.id):q.eq('status','approved');const r=await q;if(r.error)return '<section><h2>Community feed</h2><p class="muted">'+esc(r.error.message)+'</p></section>';if(!r.data?.length)return '<section class="community-empty"><h2>First cast, first story.</h2><p class="muted">No approved posts yet. Be the first to share a catch, gear setup or question.</p></section>';const ids=[...new Set(r.data.map(p=>p.author_id))],pr=await c.from('community_profiles').select('user_id,username,display_name').in('user_id',ids),profiles=Object.fromEntries((pr.data||[]).map(p=>[p.user_id,p]));let html='<section class="community-feed"><h2>Latest from anglers</h2>';for(const p of r.data){const who=profiles[p.author_id]||{display_name:'Angler',username:'angler'};let img='';if(p.image_path){const s=await c.storage.from('community-media').createSignedUrl(p.image_path,600);if(s.data?.signedUrl)img='<img class="community-photo" src="'+esc(s.data.signedUrl)+'" alt="Community catch or gear photo" loading="lazy">';}const cr=await c.from('community_comments').select('*').eq('post_id',p.id).order('created_at').limit(25),comments=(cr.data||[]).filter(x=>x.status==='approved'||(user&&x.author_id===user.id)),cp=comments.length?await c.from('community_profiles').select('user_id,display_name').in('user_id',[...new Set(comments.map(x=>x.author_id))]):{data:[]},cn=Object.fromEntries((cp.data||[]).map(x=>[x.user_id,x.display_name]));html+='<article class="community-post"><div class="community-post-meta"><div class="avatar-dot">'+esc(who.display_name.slice(0,1).toUpperCase())+'</div><div><b>'+esc(who.display_name)+'</b><small>@'+esc(who.username)+' · '+new Date(p.created_at).toLocaleDateString('en-PH')+'</small></div><span class="community-category">'+esc(p.category)+'</span></div><h3>'+esc(p.title)+'</h3><p class="community-body">'+esc(p.body).replace(/\n/g,'<br>')+'</p>'+img+(p.status==='pending'?'<span class="community-pending">Awaiting review</span>':'');if(user&&p.status==='approved')html+='<details class="community-report"><summary>Report post</summary><form class="community-report-form" data-post="'+p.id+'"><select name="reason"><option value="nudity">Nudity / sexual content</option><option value="violence">Violence</option><option value="harassment">Harassment</option><option value="spam">Spam</option><option value="dangerous_content">Dangerous content</option><option value="other">Other</option></select><input name="details" maxlength="1000" placeholder="Optional details"><button>Send report</button></form></details>';html+='<div class="community-comments"><b>Comments ('+comments.length+')</b>';for(const x of comments)html+='<p><strong>'+esc(cn[x.author_id]||'Angler')+':</strong> '+esc(x.body)+(x.status==='pending'?' <small>· awaiting review</small>':'')+'</p>';if(user&&p.status==='approved')html+='<form class="community-comment-form" data-post="'+p.id+'"><input name="body" maxlength="1500" placeholder="Add a comment…" required><button>Send</button></form>';html+='</div></article>';}return html+'</section>';}
+  async function communityAdminView(){const c=communityDb(),s=c?await c.auth.getSession():{data:{session:null}};communityUser=s.data.session?.user||null;if(!communityUser||communityUser.app_metadata?.role!=='admin')return '<section><h2>Admin access required</h2><p class="muted">Only accounts with server-managed admin metadata can open this queue.</p></section>';const [p,cm,r]=await Promise.all([c.from('community_posts').select('*').eq('status','pending').order('created_at'),c.from('community_comments').select('*').eq('status','pending').order('created_at'),c.from('community_reports').select('*').eq('status','open').order('created_at')]);let h='<section class="community-hero"><p class="eyebrow">PRIVATE MODERATION</p><h2>Community review desk</h2><p class="muted">Review posts, comments and user reports before publication.</p></section><section><h2>Pending posts ('+(p.data||[]).length+')</h2>';for(const x of p.data||[])h+='<article class="admin-item"><b>'+esc(x.title)+'</b><p>'+esc(x.body)+'</p><div class="community-actions"><button class="primary" data-moderate="post" data-id="'+x.id+'" data-status="approved">Approve</button><button data-moderate="post" data-id="'+x.id+'" data-status="rejected">Reject</button></div></article>';h+='</section><section><h2>Pending comments ('+(cm.data||[]).length+')</h2>';for(const x of cm.data||[])h+='<article class="admin-item"><p>'+esc(x.body)+'</p><div class="community-actions"><button class="primary" data-moderate="comment" data-id="'+x.id+'" data-status="approved">Approve</button><button data-moderate="comment" data-id="'+x.id+'" data-status="rejected">Reject</button></div></article>';h+='</section><section><h2>Open reports ('+(r.data||[]).length+')</h2>';for(const x of r.data||[])h+='<article class="admin-item"><b>'+esc(x.reason)+'</b><p>'+esc(x.details||'No extra details')+'</p><button data-moderate="report" data-id="'+x.id+'" data-status="dismissed">Dismiss report</button></article>';return h+'</section>';}
+  async function moderateCommunity(type,id,status){if(!communityUser||communityUser.app_metadata?.role!=='admin')return;const c=communityDb(),table=type==='post'?'community_posts':type==='comment'?'community_comments':'community_reports',r=await c.from(table).update({status,reviewed_at:new Date().toISOString(),reviewed_by:communityUser.id}).eq('id',id);if(r.error){alert(r.error.message);return;}await c.from('community_moderation_log').insert({moderator_id:communityUser.id,target_type:type,target_id:id,action:type==='report'?'dismiss_report':status==='approved'?'approve':'reject'});render();}
+  async function createCommunityPost(form){const c=communityDb(),fd=new FormData(form),file=fd.get('photo'),title=String(fd.get('title')||'').trim(),body=String(fd.get('body')||'').trim();if(title.length<4||title.length>120||!body||body.length>4000)throw new Error('Check the title and post text.');let image_path=null;if(file&&file.size){if(file.size>5*1024*1024||!['image/jpeg','image/png','image/webp'].includes(file.type))throw new Error('Choose JPG, PNG or WebP up to 5 MB.');const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';image_path=communityUser.id+'/'+crypto.randomUUID()+'.'+ext;const u=await c.storage.from('community-media').upload(image_path,file,{contentType:file.type,upsert:false});if(u.error)throw u.error;}const r=await c.from('community_posts').insert({author_id:communityUser.id,title,body,category:fd.get('category'),image_path,status:'pending'});if(r.error)throw r.error;render();}
+
   /* ---------- render ---------- */
   let tab = 'forecast', renderSeq = 0;
   async function render() {
     const seq = ++renderSeq, t = tab;
     if (t === 'forecast' && loadingForecast) $('#view').innerHTML = forecastSkeleton();
     else if (t === 'trips') $('#view').innerHTML = tripsSkeleton();
-    const html = t === 'forecast' ? forecastView() : t === 'trips' ? await tripsView() : t === 'gear' ? gearView() : aboutView();
+    const html = t === 'forecast' ? forecastView() : t === 'trips' ? await tripsView() : t === 'community' ? await communityView() : t === 'admin' ? await communityAdminView() : t === 'gear' ? gearView() : aboutView();
     if (seq !== renderSeq) return;
     $('#view').innerHTML = html;
     $('#placeName').textContent = place.name;
     $('#placeSub').textContent = place.lat.toFixed(3) + ', ' + place.lon.toFixed(3) + (spotNear(place) ? ' · saved' : '');
     document.querySelectorAll('nav button').forEach(b => b.dataset.tab === t ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+    const adminNav = $('#adminNav'); if (adminNav) adminNav.hidden = !(communityUser && communityUser.app_metadata && communityUser.app_metadata.role === 'admin');
   }
 
   /* ---------- location ---------- */
@@ -294,29 +306,17 @@
       list.innerHTML = found.map(x => `<li><button class="pick" data-lat="${+x.latitude}" data-lon="${+x.longitude}" data-name="${esc(x.name)}">${esc([x.name, x.admin2, x.admin1, x.country].filter(Boolean).join(', '))}</button></li>`).join('') || '<li>Nothing found. Try the town name, or pin it on the map.</li>';
     } catch { list.innerHTML = '<li>Search failed. Check your connection and try again.</li>'; }
   }
-  let map = null, pin = null;
+  let map = null, pin = null, userLocationMarker = null;
   const addTag = (tag, attrs) => new Promise((res, rej) => { const e = Object.assign(document.createElement(tag), attrs, { onload: res, onerror: () => { e.remove(); rej(); } }); document.head.appendChild(e); });
   async function showMap() {
-    $('#map').hidden = false;
+    $('#mapDlg').showModal(); $('#mapStatus').textContent='Loading detailed map…';
     try {
-      if (!window.L) {
-        const base = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/';
-        await addTag('link', { rel: 'stylesheet', href: base + 'leaflet.min.css' });
-        await addTag('script', { src: base + 'leaflet.min.js' });
-      }
-      if (!map) {
-        map = L.map('map');
-        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap contributors' }).addTo(map);
-        map.on('click', e => {
-          const p = e.latlng.wrap();
-          if (pin) pin.remove();
-          pin = L.circleMarker(p, { radius: 9, color: '#e46b36', fillColor: '#f6bf4b', fillOpacity: .9 }).addTo(map);
-          $('#usePin').hidden = false; $('#usePin').onclick = () => setPlace({ name: 'Pinned spot', lat: p.lat, lon: p.lng });
-        });
-      }
-      map.setView([place.lat, place.lon], 12); setTimeout(() => map.invalidateSize(), 50);
-    } catch { $('#map').hidden = true; $('#locMsg').textContent = 'The map needs a connection. Try again when online.'; }
+      if(!window.L){const base='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/';await addTag('link',{rel:'stylesheet',href:base+'leaflet.min.css'});await addTag('script',{src:base+'leaflet.min.js'});}
+      if(!map){map=L.map('map',{zoomControl:true,preferCanvas:true});L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);map.on('click',e=>{const p=e.latlng.wrap();if(pin)pin.remove();pin=L.circleMarker(p,{radius:9,color:'#e46b36',weight:3,fillColor:'#f6bf4b',fillOpacity:.95}).addTo(map);$('#usePin').hidden=false;$('#usePin').onclick=()=>{$('#mapDlg').close();setPlace({name:'Pinned spot',lat:p.lat,lon:p.lng});};});}
+      map.setView([place.lat,place.lon],12);setTimeout(()=>map.invalidateSize(),120);$('#mapStatus').textContent=place.name+' · Zoom and tap to drop a pin';
+    }catch{$('#mapStatus').textContent='The map needs a connection. Try again when online.';}
   }
+  function centerMapOnUser(){const status=$('#mapStatus');if(!navigator.geolocation){status.textContent='Location is not available in this browser.';return;}status.textContent='Finding your location…';navigator.geolocation.getCurrentPosition(p=>{const ll=[p.coords.latitude,p.coords.longitude];map.setView(ll,15,{animate:true});if(userLocationMarker)userLocationMarker.remove();userLocationMarker=L.circleMarker(ll,{radius:8,color:'#fff',weight:3,fillColor:'#168b9a',fillOpacity:1}).addTo(map).bindPopup('Your current location');status.textContent='Centered on your current location.';},()=>{status.textContent='Location not shared. Showing the selected area instead.';},{enableHighAccuracy:true,timeout:12000,maximumAge:30000});}
 
   /* ---------- installable app ---------- */
   let installPrompt = null;
@@ -360,11 +360,26 @@
       s.obs = [...(s.obs || []), o].slice(-20); store.set('spots', spots); render();
     }
     else if (d.act === 'undoObs') { const s = spotNear(place); s.obs.pop(); store.set('spots', spots); render(); }
-    else if (d.act === 'retry') load();\n    else if (d.act === 'install') {\n      if (isInstalled()) { syncInstallButton(); return; }\n      if (installPrompt) {\n        installPrompt.prompt();\n        const choice = await installPrompt.userChoice;\n        installPrompt = null;\n        if (choice && choice.outcome === 'accepted') syncInstallButton();\n      } else $('#installDlg').showModal();\n    }\n    else if (d.act === 'closeInstall') $('#installDlg').close();
+    else if (d.act === 'retry') load();
+    else if (d.act === 'install') {
+      if (isInstalled()) { syncInstallButton(); return; }
+      if (installPrompt) {
+        installPrompt.prompt();
+        const choice = await installPrompt.userChoice;
+        installPrompt = null;
+        if (choice && choice.outcome === 'accepted') syncInstallButton();
+      } else $('#installDlg').showModal();
+    }
+    else if (d.act === 'closeInstall') $('#installDlg').close();
     else if (d.act === 'loc') { drawSpots(); $('#results').innerHTML = ''; $('#locMsg').textContent = ''; $('#map').hidden = true; $('#usePin').hidden = true; dlg().showModal(); }
     else if (d.act === 'close') dlg().close();
     else if (d.act === 'detect') detect();
     else if (d.act === 'map') showMap();
+    else if (d.act === 'mapCenter') centerMapOnUser();
+    else if (d.act === 'mapClose') $('#mapDlg').close();
+    else if (d.auth === 'signin' || d.auth === 'signup') communityAuth(d.auth);
+    else if (d.community === 'signout') {if(communityClient)await communityClient.auth.signOut();communityUser=null;communityProfile=null;render();}
+    else if (d.moderate) moderateCommunity(d.moderate,d.id,d.status);
     else if (d.act === 'save') {
       const name = $('#spotName').value.trim(); if (!name) return;
       const s = spotNear(place); if (s) s.name = name.slice(0, 60); else spots.push({ ...place, name: name.slice(0, 60), obs: [] });
