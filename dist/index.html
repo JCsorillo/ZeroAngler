@@ -680,9 +680,9 @@ nav[aria-label="Main navigation"] button:not(.home-nav){position:relative;z-inde
   #view:has(#gearForm) #gearForm > #gearMsg { grid-column:1/-1; }
   #view:has(#gearForm) #gearForm > .row:last-of-type { grid-column:1/-1; }
   #view:has(#gearForm) #gearForm > .row:last-of-type > label { max-width:calc(50% - 8px); }
-  #view:has(>section:has(#import)) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; padding-top:24px; }
-  #view:has(>section:has(#import)) > section { margin:0; min-width:0; }
-  #view:has(>section:has(#import)) > section:last-child { grid-column:1/-1; }
+  #view:has(#import) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; padding-top:24px; }
+  #view:has(#import) > section { margin:0; min-width:0; }
+  #view:has(#import) > section:last-child { grid-column:1/-1; }
 }
 @media (min-width: 1280px) {
   #view:has(>.days) { gap:18px; }
