@@ -2,7 +2,7 @@
 
 **Fishing forecasts, trip planning and personal fishing intelligence.**
 
-ZeroAngler is an installable, local-first fishing web app. It combines weather, marine conditions, modeled tides, solunar windows, saved fishing spots, trip records and gear guidance. The product is Philippines-first, designed for public use, with international expansion planned.
+ZeroAngler is an installable, local-first fishing web app with a compact bottom navigation dock and a dedicated footer for product information. It combines weather, marine conditions, modeled tides, solunar windows, saved fishing spots, trip records and gear guidance. The product is Philippines-first, designed for public use, with international expansion planned.
 
 ## Product principles
 

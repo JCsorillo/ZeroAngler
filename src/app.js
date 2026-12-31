@@ -1,7 +1,7 @@
 /* ZeroAngler UI */
 (function () {
   'use strict';
-  const Z = window.ZA, VERSION = '1.3.1';
+  const Z = window.ZA, VERSION = '1.3.2';
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -275,7 +275,7 @@
     $('#view').innerHTML = html;
     $('#placeName').textContent = place.name;
     $('#placeSub').textContent = place.lat.toFixed(3) + ', ' + place.lon.toFixed(3) + (spotNear(place) ? ' · saved' : '');
-    document.querySelectorAll('nav button').forEach(b => b.dataset.tab === t ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+    document.querySelectorAll('nav button').forEach(b => (b.hasAttribute('data-home') ? t === 'forecast' : b.dataset.tab === t) ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
     const adminNav = $('#adminNav'); if (adminNav) adminNav.hidden = !(communityUser && communityUser.app_metadata && communityUser.app_metadata.role === 'admin');
   }
 
@@ -326,7 +326,7 @@
       themeMode = themeMode === 'system' ? 'light' : themeMode === 'light' ? 'dark' : 'system';
       store.set('theme', themeMode); applyTheme(); animateThemeWave(); return;
     }
-    if (d.tab) { tab = d.tab; render(); scrollTo(0, 0); }
+    if (d.home) { tab = 'forecast'; render(); scrollTo(0, 0); }\n    else if (d.tab) { tab = d.tab; render(); scrollTo(0, 0); }
     else if (d.day !== undefined) { dayIx = +d.day; render(); }
     else if (d.obs) {
       const t = new Date($('#obsTime').value).getTime(), md = model();

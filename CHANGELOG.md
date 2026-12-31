@@ -42,3 +42,10 @@
 - Strengthen mobile dialog centering, safe viewport sizing and Leaflet map control styling.
 - Keep the detailed OpenStreetMap layer and improve the full-screen map layout.
 - Improve browser-test diagnostics so startup failures include console errors and failed requests.
+
+## v1.3.2 - 2026-12-31
+- Replace the bottom navigation with a five-destination dock and a raised, icon-only circular Home control.
+- Move About, privacy, safety and copyright information into a dedicated footer.
+- Fix the low-contrast Create account button and form-label contrast in the community sign-in panel.
+- Add mobile browser regression checks for navigation, footer and community action visibility.
+- Rotate the service-worker cache to v1.3.2.
