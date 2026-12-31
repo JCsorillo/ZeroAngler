@@ -537,3 +537,125 @@ nav[aria-label="Main navigation"] button:not(.home-nav){position:relative;z-inde
   #view.view-about > *, #view.view-admin > * { margin:12px 0; }
   #view.view-community > .community-auth-panel, #view.view-community > .community-feed { display:block; }
 }
+
+
+/* Desktop and tablet responsive system — preserve the compact mobile composition. */
+@media (min-width: 761px) {
+  body { padding-bottom: 108px; }
+  header { padding: clamp(18px,2.4vw,34px) 0 clamp(18px,2vw,28px); }
+  header .wrap { max-width: 1440px; }
+  header .brand-row .brand-logo { width: clamp(300px,34vw,520px); max-height: 124px; }
+  .place { margin-top: 18px; }
+  .place b { font-size: clamp(1.15rem,1.5vw,1.45rem); }
+  main.wrap { max-width: 1440px; padding-left: clamp(22px,3vw,48px); padding-right: clamp(22px,3vw,48px); }
+  #view > section { padding: clamp(20px,2vw,30px); border-radius: 20px; }
+  #view > section h2 { font-size: clamp(1.55rem,2vw,2rem); }
+  #view > section p { max-width: 78ch; }
+  #view form { max-width: 100%; }
+  #view form .row { gap: 16px; }
+  #view form label { min-width: 0; }
+  #view form input, #view form select, #view form textarea { min-height: 48px; }
+  #view .seo-intro { max-width: 920px; margin: 26px auto; }
+  nav[aria-label="Main navigation"] {
+    left: 50%; right: auto; bottom: 18px; top: auto;
+    width: min(760px, calc(100vw - 48px)); min-height: 76px;
+    transform: translateX(-50%); border: 1px solid var(--line);
+    border-radius: 24px; padding: 8px 14px;
+    box-shadow: 0 14px 42px rgba(0,30,45,.18);
+    background: color-mix(in srgb,var(--raise) 96%,transparent);
+  }
+  nav[aria-label="Main navigation"] button { min-height: 58px; font-size: .82rem; }
+  nav[aria-label="Main navigation"] .home-nav { width: 66px; height: 66px; min-height: 66px; transform: translateY(-10px); }
+  nav[aria-label="Main navigation"] .home-nav:hover { transform: translateY(-12px) scale(1.035); }
+  .site-footer { max-width: 1360px; padding-bottom: 26px !important; }
+}
+@media (min-width: 900px) {
+  /* Trips: input, personal intelligence and journal become separate bento tiles. */
+  #view:has(#tripForm) {
+    display: grid; grid-template-columns: repeat(12,minmax(0,1fr));
+    gap: 16px; align-items: stretch; padding-top: 24px; padding-bottom: 24px;
+  }
+  #view:has(#tripForm) > section { margin: 0; min-width: 0; height: 100%; }
+  #view:has(#tripForm) > section:has(#tripForm) { grid-column: span 5; }
+  #view:has(#tripForm) > .intelligence { grid-column: span 7; }
+  #view:has(#tripForm) > section:last-child { grid-column: 1 / -1; }
+  #view:has(#tripForm) .insight-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  #view:has(#tripForm) .insight { min-width:0; padding:12px; border:1px solid var(--line); border-radius:14px; background:color-mix(in srgb,var(--wash) 34%,transparent); }
+  #view:has(#tripForm) .list li { gap:16px; padding:14px 4px; }
+  #view:has(#tripForm) .list li > div { flex:1; }
+  /* Community: compact sign-in panel and feed share the available canvas. */
+  #view:has(.community-hero) {
+    display:grid; grid-template-columns:repeat(12,minmax(0,1fr));
+    gap:16px; align-items:start; padding-top:24px; padding-bottom:24px;
+  }
+  #view:has(.community-hero) > section { margin:0; min-width:0; height:100%; }
+  #view:has(.community-hero) > .community-hero { grid-column:1/-1; height:auto; }
+  #view:has(.community-hero) > .community-compose { grid-column:span 5; }
+  #view:has(.community-hero) > .community-feed,
+  #view:has(.community-hero) > .community-empty { grid-column:span 7; }
+  #view:has(.community-hero) > .community-profile-setup { grid-column:span 6; }
+  #view:has(.community-hero) > .community-profile-setup + .community-feed,
+  #view:has(.community-hero) > .community-profile-setup + .community-empty { grid-column:span 6; }
+  #view:has(.community-hero) .community-hero:has(#communityEmail) {
+    display:grid; grid-template-columns:minmax(0,.9fr) minmax(320px,1.1fr);
+    column-gap:clamp(24px,4vw,64px); align-items:center;
+  }
+  #view:has(.community-hero) .community-hero:has(#communityEmail) > .eyebrow,
+  #view:has(.community-hero) .community-hero:has(#communityEmail) > h2,
+  #view:has(.community-hero) .community-hero:has(#communityEmail) > p.muted { grid-column:1; }
+  #view:has(.community-hero) .community-hero:has(#communityEmail) > .community-auth {
+    grid-column:2; grid-row:1 / span 3; width:100%; max-width:620px;
+    margin:0; justify-self:end; padding:20px;
+    border:1px solid #ffffff2c; border-radius:18px;
+    background:rgba(0,25,40,.15);
+  }
+  #view:has(.community-hero) .community-auth label { margin:0 0 10px; }
+  #view:has(.community-hero) .community-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #view:has(.community-hero) .community-actions > * { min-width:0; }
+  #view:has(.community-hero) .community-post { padding:18px 4px; }
+  #view:has(.community-hero) .community-feed { max-height:none; }
+  /* Gear and About are intentionally narrower than the full dashboard canvas. */
+  #view:has(#gearForm) { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:16px; padding-top:24px; }
+  #view:has(#gearForm) > section:has(#gearForm) { grid-column:2 / span 10; width:100%; margin:0 auto; }
+  #view:has(#gearForm) #gearForm { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 22px; }
+  #view:has(#gearForm) #gearForm > .row { grid-column:span 1; grid-template-columns:minmax(0,1fr); gap:12px; }
+  #view:has(#gearForm) #gearForm > button,
+  #view:has(#gearForm) #gearForm > #gearMsg { grid-column:1/-1; }
+  #view:has(#gearForm) #gearForm > .row:last-of-type { grid-column:1/-1; }
+  #view:has(#gearForm) #gearForm > .row:last-of-type > label { max-width:calc(50% - 8px); }
+  #view:has(>section:has(#import)) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; padding-top:24px; }
+  #view:has(>section:has(#import)) > section { margin:0; min-width:0; }
+  #view:has(>section:has(#import)) > section:last-child { grid-column:1/-1; }
+}
+@media (min-width: 1280px) {
+  #view:has(>.days) { gap:18px; }
+  #view:has(#tripForm), #view:has(.community-hero) { gap:18px; }
+  #view:has(#tripForm) > section:has(#tripForm) { grid-column:span 5; }
+  #view:has(#tripForm) > .intelligence { grid-column:span 7; }
+  #view:has(.community-hero) > .community-compose { grid-column:span 4; }
+  #view:has(.community-hero) > .community-feed,
+  #view:has(.community-hero) > .community-empty { grid-column:span 8; }
+}
+@media (min-width: 761px) and (max-width: 899px) {
+  #view:has(#tripForm), #view:has(.community-hero) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+  #view:has(#tripForm) > section, #view:has(.community-hero) > section { margin:0; min-width:0; }
+  #view:has(#tripForm) > .intelligence, #view:has(#tripForm) > section:last-child,
+  #view:has(.community-hero) > .community-hero, #view:has(.community-hero) > .community-feed,
+  #view:has(.community-hero) > .community-empty { grid-column:1/-1; }
+  #view:has(.community-hero) .community-hero:has(#communityEmail) { display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:center; }
+  #view:has(.community-hero) .community-hero:has(#communityEmail) > .community-auth { grid-column:2; grid-row:1/span 3; width:100%; margin:0; }
+  #view:has(.community-hero) .community-hero:has(#communityEmail) > .eyebrow,
+  #view:has(.community-hero) .community-hero:has(#communityEmail) > h2,
+  #view:has(.community-hero) .community-hero:has(#communityEmail) > p.muted { grid-column:1; }
+  #view:has(#gearForm) > section:has(#gearForm) { max-width:850px; margin:0 auto; }
+}
+@media (min-width: 761px) and (max-width: 1050px) {
+  #view:has(>.days) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #view:has(>.days) > .panel-score { grid-column:span 1; }
+  #view:has(>.days) > .panel-tide { grid-column:span 1; }
+  #view:has(>.days) > .panel-rig { grid-column:span 1; }
+  #view:has(>.days) > .panel-activity { grid-column:span 1; }
+  #view:has(>.days) > .panel-map,
+  #view:has(>.days) > .panel-weather,
+  #view:has(>.days) > .panel-outlook { grid-column:1/-1; }
+}
