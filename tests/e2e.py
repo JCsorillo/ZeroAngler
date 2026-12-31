@@ -56,6 +56,36 @@ with sync_playwright() as p:
     pg.click('[data-tab=forecast]'); pg.reload(); pg.wait_for_selector('text=No connection'); 
     # dark
     pg.emulate_media(color_scheme='dark'); pg.screenshot(path=shots/'2-dark.png')
+    # Desktop responsive layout: community auth split, trip bento and gear guide.
+    desktop = b.new_context(viewport={'width':1440,'height':1000}, timezone_id='Asia/Manila')
+    dp = desktop.new_page()
+    desktop_errors = []
+    dp.on('pageerror', lambda e: desktop_errors.append(str(e)))
+    dp.route('**/*', lambda r: r.fulfill(json=fixture(r.request.url), headers={'access-control-allow-origin':'*'}) if 'open-meteo' in r.request.url else (r.continue_() if r.request.url.startswith('file:') or 'cdn.jsdelivr.net' in r.request.url or 'nvtlofdxzqrhzhvuetlr.supabase.co' in r.request.url else r.abort()))
+    dp.goto((root/'dist/index.html').as_uri())
+    dp.wait_for_selector('.score', timeout=45000)
+    dp.click('[data-tab=community]')
+    dp.wait_for_selector('#view.view-community .community-auth-panel')
+    panel = dp.locator('.community-auth-panel')
+    auth = dp.locator('.community-auth-panel .community-auth')
+    assert panel.evaluate('(e)=>getComputedStyle(e).display') == 'grid'
+    assert auth.bounding_box()['x'] > panel.bounding_box()['x'] + panel.bounding_box()['width'] * .25
+    assert dp.evaluate('document.documentElement.scrollWidth') <= 1440, 'desktop community horizontal overflow'
+    dp.screenshot(path=shots/'desktop-community.png', full_page=True)
+    dp.click('[data-tab=trips]')
+    dp.wait_for_selector('#tripForm')
+    trip_form = dp.locator('#tripForm').locator('xpath=ancestor::section[1]')
+    intelligence = dp.locator('.intelligence')
+    assert abs(trip_form.bounding_box()['y'] - intelligence.bounding_box()['y']) < 12, 'trip and intelligence cards should align on desktop'
+    assert trip_form.bounding_box()['x'] + trip_form.bounding_box()['width'] <= intelligence.bounding_box()['x'] + 20, 'trip and intelligence cards should not overlap'
+    dp.click('[data-tab=gear]')
+    dp.wait_for_selector('.gear-guide')
+    gear_card = dp.locator('#gearForm').locator('xpath=ancestor::section[1]')
+    guide_card = dp.locator('.gear-guide')
+    assert abs(gear_card.bounding_box()['y'] - guide_card.bounding_box()['y']) < 12, 'gear cards should align on desktop'
+    assert not desktop_errors, repr(desktop_errors)
+    dp.screenshot(path=shots/'desktop-gear.png', full_page=True)
+    desktop.close()
     b.close()
 print('errors:', errors); assert not errors
 print('e2e passed')
