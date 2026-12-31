@@ -22,3 +22,9 @@
 - Hide the install action when the app is already running in standalone installed mode.
 - Expand PWA manifest metadata and rotate the service-worker cache to v1.2.2.
 - Document local browser storage and the absence of an advertising/analytics cookie banner.
+
+## v1.2.3 - 2026-12-31
+- Move the compact circular theme control into the open space beside the brand mark.
+- Keep location details and location action on their own clean row.
+- Add a short, organic water-ripple transition when switching color themes.
+- Respect reduced-motion preferences and bump the service-worker cache.

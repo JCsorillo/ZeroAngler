@@ -15,7 +15,7 @@ ZeroAngler is an installable, local-first fishing web app. It combines weather, 
 - Curated affiliate products from trusted stores are part of the public-launch scope, subject to merchant-program rules and commercial data licensing.
 - Forecast scores are planning aids, never catch probabilities or safety guarantees.
 
-## Current prototype (v1.2.2)
+## Current prototype (v1.2.3)
 
 The supplied prototype includes:
 - Current-location detection, town/city search, map pin and saved spots.

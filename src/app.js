@@ -1,7 +1,7 @@
 /* ZeroAngler UI */
 (function () {
   'use strict';
-  const Z = window.ZA, VERSION = '1.2.2';
+  const Z = window.ZA, VERSION = '1.2.3';
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -23,6 +23,14 @@
     }
   }
   applyTheme();
+  function animateThemeWave() {
+    const wave = $('#themeWave');
+    if (!wave) return;
+    wave.classList.remove('run');
+    void wave.offsetWidth;
+    wave.classList.add('run');
+    wave.addEventListener('animationend', () => wave.classList.remove('run'), { once: true });
+  }
   let db = null, memTrips = [];
   const openDb = () => new Promise(res => {
     try {
@@ -339,7 +347,7 @@
     const d = b.dataset;
     if (b.id === 'themeToggle') {
       themeMode = themeMode === 'system' ? 'light' : themeMode === 'light' ? 'dark' : 'system';
-      store.set('theme', themeMode); applyTheme(); return;
+      store.set('theme', themeMode); applyTheme(); animateThemeWave(); return;
     }
     if (d.tab) { tab = d.tab; render(); scrollTo(0, 0); }
     else if (d.day !== undefined) { dayIx = +d.day; render(); }

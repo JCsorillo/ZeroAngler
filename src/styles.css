@@ -14,7 +14,7 @@ h3{font-size:1.13rem;margin:16px 0 7px}
 header{position:relative;overflow:hidden;background:linear-gradient(125deg,var(--deep),var(--deep2));color:#eaf8fb;padding:18px 0 21px;box-shadow:0 10px 28px rgba(2,34,50,.16)}
 header:after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;right:-92px;top:-145px;background:radial-gradient(circle,rgba(246,191,75,.28),rgba(246,191,75,0) 68%);pointer-events:none}
 header .wrap{position:relative;z-index:1}
-header h1{font-size:2rem;letter-spacing:.01em;text-shadow:0 2px 14px #001d2a55}
+header h1{font-size:2rem;letter-spacing:.01em;text-shadow:0 2px 14px #001d2a55}\n.brand-row{display:flex;align-items:center;justify-content:space-between;gap:14px}\n.brand-row h1{min-width:0;line-height:0}\n.brand-row .brand-logo{display:block;width:min(390px,70vw);max-height:112px;object-fit:contain;object-position:left center}\nheader .brand-row #themeToggle{width:44px;height:44px;min-width:44px;min-height:44px;flex:0 0 44px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:1.25rem;background:#ffffff12;border:1px solid #ffffff48;box-shadow:inset 0 1px 0 #ffffff20,0 5px 18px #001d2a22;backdrop-filter:blur(10px)}\nheader .brand-row #themeToggle:hover{border-color:var(--sun);background:#ffffff20;transform:translateY(-1px) rotate(-8deg)}
 .place{display:flex;justify-content:space-between;align-items:center;gap:9px;margin-top:12px;flex-wrap:wrap}
 .place b{font-size:1.13rem}.place small{display:block;opacity:.78}
 header button{background:#ffffff0d;color:inherit;border:1px solid #ffffff45;backdrop-filter:blur(8px)}
@@ -123,13 +123,13 @@ header .place button[data-act="loc"]{padding:7px 10px}
 /* Compact mobile header and first-screen forecast layout */
 @media(max-width:760px){
   header{padding:10px 0 12px}
-  header h1 .brand-logo{width:min(230px,54vw);max-height:66px}
+  header h1 .brand-logo{width:min(300px,70vw);max-height:76px}\n  .brand-row{gap:10px}\n  header .brand-row #themeToggle{width:42px;height:42px;min-width:42px;min-height:42px;flex-basis:42px}
   .place{margin-top:7px;gap:7px;flex-wrap:nowrap;align-items:center}
   .place>div{flex:1 1 auto;min-width:0}
   .place b{font-size:1rem}
   .place small{font-size:.78rem}
   header .place button{min-height:40px;padding:7px 10px;font-size:.88rem}
-  header .place #themeToggle{width:36px;height:36px;min-width:36px;min-height:36px;flex:0 0 36px;padding:0}
+
   #view:has(>.days){grid-template-columns:minmax(0,1fr);gap:10px;padding-top:9px}
   #view:has(>.days)>*{grid-column:1/-1!important}
   #view:has(>.days)>section{padding:14px;margin:0;border-radius:15px}
@@ -145,7 +145,7 @@ header .place button[data-act="loc"]{padding:7px 10px}
   body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 }
 @media(max-width:420px){
-  header h1 .brand-logo{width:min(205px,58vw);max-height:59px}
+  header h1 .brand-logo{width:min(270px,68vw);max-height:68px}
   .place{gap:5px}
   header .place button[data-act="loc"]{padding:6px 8px;font-size:.82rem}
   .score .num{font-size:3.25rem}
@@ -162,3 +162,9 @@ header .place button[data-act="loc"]{padding:7px 10px}
 .install-dialog li{padding:0 0 11px 3px}
 .install-dialog button{margin-top:12px;width:100%}
 @media(max-width:760px){.install-row{margin-top:8px;justify-content:flex-start}.install-button{min-height:36px;font-size:.86rem;padding:5px 12px}}
+
+/* A soft water-like ripple accompanies deliberate theme changes. */
+.theme-wave{position:fixed;z-index:1000;pointer-events:none;top:-70vmax;right:-70vmax;width:140vmax;height:140vmax;border-radius:42% 58% 63% 37% / 45% 40% 60% 55%;opacity:0;background:radial-gradient(circle at 42% 46%,color-mix(in srgb,var(--water) 78%,transparent),color-mix(in srgb,var(--deep) 72%,transparent) 48%,transparent 72%);transform:scale(.04) rotate(-18deg)}
+.theme-wave.run{animation:sea-wave .82s cubic-bezier(.16,.72,.24,1) both}
+@keyframes sea-wave{0%{opacity:.22;transform:scale(.04) rotate(-18deg);border-radius:42% 58% 63% 37% / 45% 40% 60% 55%}55%{opacity:.16;border-radius:58% 42% 39% 61% / 37% 56% 44% 63%}100%{opacity:0;transform:scale(1.12) rotate(14deg);border-radius:49% 51% 58% 42% / 52% 39% 61% 48%}}
+@media(prefers-reduced-motion:reduce){.theme-wave.run{animation:none;opacity:0}}
