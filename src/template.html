@@ -15,7 +15,7 @@
 </head>
 <body>
 <header><div class="wrap"><h1><img class="brand-logo" src="zeroangler-logo.svg" alt="ZeroAngler"></h1>
-<div class="place"><div><b id="placeName"></b><small id="placeSub"></small></div><button id="themeToggle" type="button" aria-label="Change color theme">◐</button><button data-act="loc">Change location</button></div></div></header>
+<div class="place"><div><b id="placeName"></b><small id="placeSub"></small></div><button id="themeToggle" type="button" aria-label="Change color theme">◐</button><button data-act="loc">Change location</button></div><div class="install-row"><button id="installApp" class="install-button" type="button" data-act="install">↓ Install ZeroAngler</button></div></div></header>
 <main class="wrap" id="view"></main>
 <dialog id="locDlg" aria-label="Choose location">
   <div class="row"><button class="primary" data-act="detect">Use my location</button><button data-act="close">Close</button></div>
@@ -25,7 +25,7 @@
   <label>Save current location as<input id="spotName" maxlength="60"></label><button data-act="save">Save spot</button>
   <p id="locMsg" class="muted" role="status"></p>
 </dialog>
-<nav aria-label="Sections"><button data-tab="forecast">Forecast</button><button data-tab="trips">Trips</button><button data-tab="gear">Gear</button><button data-tab="about">About</button></nav>
+<dialog id="installDlg" class="install-dialog" aria-labelledby="installTitle"><h2 id="installTitle">Install ZeroAngler</h2><p id="installHelp" class="muted">Add ZeroAngler to your home screen for an app-like experience.</p><ol><li><b>Android:</b> Open your browser menu (⋮), then choose <b>Install app</b> or <b>Add to Home screen</b>.</li><li><b>iPhone/iPad:</b> Open this page in Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.</li><li><b>Desktop:</b> Use the install icon in the address bar, or the browser menu and choose <b>Install ZeroAngler</b>.</li></ol><p class="muted">The option shown depends on your browser. You can keep using the website if installation is unavailable.</p><button type="button" data-act="closeInstall">Close</button></dialog>\n<nav aria-label="Sections"><button data-tab="forecast">Forecast</button><button data-tab="trips">Trips</button><button data-tab="gear">Gear</button><button data-tab="about">About</button></nav>
 <noscript><p>ZeroAngler needs JavaScript.</p></noscript>
 <script>/*SUNCALC*/</script>
 <script>/*CORE*/</script>
