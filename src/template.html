@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#073b52">
 <meta name="description" content="Tide, weather and moon planner for anglers, with tide times you can correct for your own spot.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta property="og:type" content="website"><meta property="og:site_name" content="ZeroAngler"><meta property="og:title" content="ZeroAngler — Fish smarter, respect the water"><meta property="og:description" content="Weather, tide, fishing windows, trip journal and a community for anglers."><meta property="og:image" content="https://jcsorillo.github.io/ZeroAngler/og-zeroangler.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://jcsorillo.github.io/ZeroAngler/og-zeroangler.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ZeroAngler"><meta property="og:title" content="ZeroAngler — Fish smarter, respect the water"><meta property="og:description" content="Weather, tide, fishing windows, trip journal and a community for anglers."><meta property="og:image" content="https://jcsorillo.github.io/ZeroAngler/og-zeroangler.png?v=1.3.3"><meta property="og:image:alt" content="Full ZeroAngler fish wordmark centered on a teal background"><meta name="twitter:title" content="ZeroAngler — Fish smarter, respect the water"><meta name="twitter:description" content="Weather, tide, fishing windows, trip journal and a community for anglers."><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://jcsorillo.github.io/ZeroAngler/og-zeroangler.png">
 <title>ZeroAngler</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -17,6 +17,7 @@
 <body>
 <header><div class="wrap"><div class="brand-row"><h1><img class="brand-logo" src="zeroangler-logo.svg" alt="ZeroAngler"></h1><button id="themeToggle" type="button" aria-label="Change color theme">◐</button></div>
 <div class="place"><div><b id="placeName"></b><small id="placeSub"></small></div><button data-act="loc">Change location</button></div></div></header>
+<div id="launchSplash" class="launch-splash" role="status" aria-label="Loading ZeroAngler"><div class="splash-card"><img src="logo-horizontal.svg" alt="ZeroAngler" class="splash-logo"><p class="splash-tagline">FISH SMARTER. RESPECT THE WATER.</p><div class="splash-wave" aria-hidden="true"><span></span></div><small>Preparing your fishing dashboard…</small></div></div>
 <main class="wrap" id="view"></main>
 <footer class="site-footer wrap"><div class="footer-inner"><div><b>ZeroAngler</b><small>Fish smarter. Respect the water.</small></div><button type="button" data-tab="about">About · Privacy · Safety</button><small class="copyright">© 2026 Jolan Clark Sorillo. All rights reserved.</small></div></footer>
 <dialog id="locDlg" aria-label="Choose location">
@@ -30,11 +31,11 @@
 <dialog id="mapDlg" class="map-dialog" aria-label="Interactive fishing spot map"><div class="map-dialog-head"><div><b>Explore fishing spots</b><small>Tap anywhere to place a pin.</small></div><button type="button" data-act="mapClose" aria-label="Close map">×</button></div><div class="map-toolbar"><button type="button" data-act="mapCenter">◎ Center on my location</button><span id="mapStatus" class="muted" role="status"></span></div><div id="map"></div><div class="map-dialog-foot"><span class="muted">© OpenStreetMap contributors</span><button id="usePin" class="primary" hidden>Use this pin</button></div></dialog>
 <div id="themeWave" class="theme-wave" aria-hidden="true"></div>
 <nav aria-label="Main navigation">
-<button type="button" data-tab="forecast">Forecast</button>
-<button type="button" data-tab="trips">Trips</button>
+<button type="button" data-tab="forecast" aria-label="Forecast"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .2-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 2v2m-7 1 1.5 1.5M2 12h2m16 0h2m-3.5-5.5L20 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="nav-label">Forecast</span></button>
+<button type="button" data-tab="trips" aria-label="Trips"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m2 0h3m-8 3h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="nav-label">Trips</span></button>
 <button type="button" class="home-nav" data-home aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<button type="button" data-tab="community">Community</button>
-<button type="button" data-tab="gear">Gear</button>
+<button type="button" data-tab="community" aria-label="Community"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5.2a3.2 3.2 0 0 1 0 6.2m1.3 2.5a6 6 0 0 1 4.2 5.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="nav-label">Community</span></button>
+<button type="button" data-tab="gear" aria-label="Gear"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 18.5 4.5M13.5 4.5l6 6M4.5 18.5l-1 3 3-1M18 3l3 3M11 10l3 3m-6 0 3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nav-label">Gear</span></button>
 <button id="adminNav" data-tab="admin" hidden>Admin</button>
 </nav>
 <noscript><p>ZeroAngler needs JavaScript.</p></noscript>

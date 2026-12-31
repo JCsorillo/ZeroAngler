@@ -1,7 +1,7 @@
 /* ZeroAngler UI */
 (function () {
   'use strict';
-  const Z = window.ZA, VERSION = '1.3.2';
+  const Z = window.ZA, VERSION = '1.3.3';
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -265,7 +265,14 @@
   async function createCommunityPost(form){const c=communityDb(),fd=new FormData(form),file=fd.get('photo'),title=String(fd.get('title')||'').trim(),body=String(fd.get('body')||'').trim();if(title.length<4||title.length>120||!body||body.length>4000)throw new Error('Check the title and post text.');let image_path=null;if(file&&file.size){if(file.size>5*1024*1024||!['image/jpeg','image/png','image/webp'].includes(file.type))throw new Error('Choose JPG, PNG or WebP up to 5 MB.');const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';image_path=communityUser.id+'/'+crypto.randomUUID()+'.'+ext;const u=await c.storage.from('community-media').upload(image_path,file,{contentType:file.type,upsert:false});if(u.error)throw u.error;}const r=await c.from('community_posts').insert({author_id:communityUser.id,title,body,category:fd.get('category'),image_path,status:'pending'});if(r.error)throw r.error;render();}
 
   /* ---------- render ---------- */
-  let tab = 'forecast', renderSeq = 0;
+  let tab = 'forecast', renderSeq = 0, splashDismissed = false;
+  function hideLaunchSplash() {
+    if (splashDismissed) return; splashDismissed = true;
+    const splash = $('#launchSplash'); if (!splash) return;
+    splash.classList.add('is-leaving');
+    setTimeout(() => splash.remove(), 520);
+  }
+  setTimeout(hideLaunchSplash, 7000);
   async function render() {
     const seq = ++renderSeq, t = tab;
     if (t === 'forecast' && loadingForecast) $('#view').innerHTML = forecastSkeleton();
@@ -277,6 +284,7 @@
     $('#placeSub').textContent = place.lat.toFixed(3) + ', ' + place.lon.toFixed(3) + (spotNear(place) ? ' · saved' : '');
     document.querySelectorAll('nav button').forEach(b => (b.hasAttribute('data-home') ? t === 'forecast' : b.dataset.tab === t) ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
     const adminNav = $('#adminNav'); if (adminNav) adminNav.hidden = !(communityUser && communityUser.app_metadata && communityUser.app_metadata.role === 'admin');
+    hideLaunchSplash();
   }
 
   /* ---------- location ---------- */
@@ -326,7 +334,7 @@
       themeMode = themeMode === 'system' ? 'light' : themeMode === 'light' ? 'dark' : 'system';
       store.set('theme', themeMode); applyTheme(); animateThemeWave(); return;
     }
-    if (d.home) { tab = 'forecast'; render(); scrollTo(0, 0); }
+    if (b.hasAttribute('data-home')) { tab = 'forecast'; render(); scrollTo(0, 0); }
     else if (d.tab) { tab = d.tab; render(); scrollTo(0, 0); }
     else if (d.day !== undefined) { dayIx = +d.day; render(); }
     else if (d.obs) {
