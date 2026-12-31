@@ -14,14 +14,13 @@
 <style>/*CSS*/</style>
 </head>
 <body>
-<header><div class="wrap"><h1>ZeroAngler</h1>
-<div class="place"><div><b id="placeName"></b><small id="placeSub"></small></div><button id="themeToggle" type="button" aria-label="Change color theme">◐ Auto</button><button data-act="loc">Change location</button></div></div></header>
+<header><div class="wrap"><h1><img class="brand-logo" src="zeroangler-logo.png" alt="ZeroAngler"></h1>
+<div class="place"><div><b id="placeName"></b><small id="placeSub"></small></div><button id="themeToggle" type="button" aria-label="Change color theme">◐</button><button data-act="loc">Change location</button></div></div></header>
 <main class="wrap" id="view"></main>
 <dialog id="locDlg" aria-label="Choose location">
   <div class="row"><button class="primary" data-act="detect">Use my location</button><button data-act="close">Close</button></div>
   <form id="searchForm"><h3>Search a town or city</h3><div class="row"><input name="q" placeholder="Carles" aria-label="Place name"><button>Search</button></div></form>
   <ul class="list" id="results"></ul>
-  <h3>Or pin the exact spot</h3><button data-act="map">Open map</button><div id="map" hidden></div><button class="primary" id="usePin" hidden>Use this pin</button>
   <h3>Saved spots</h3><ul class="list" id="spots"></ul>
   <label>Save current location as<input id="spotName" maxlength="60"></label><button data-act="save">Save spot</button>
   <p id="locMsg" class="muted" role="status"></p>
