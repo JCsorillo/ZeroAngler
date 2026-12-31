@@ -659,3 +659,17 @@ nav[aria-label="Main navigation"] button:not(.home-nav){position:relative;z-inde
   #view:has(>.days) > .panel-weather,
   #view:has(>.days) > .panel-outlook { grid-column:1/-1; }
 }
+
+/* Adaptive reel profile form */
+#gearForm .gear-type-select{display:grid;gap:8px;max-width:520px;font-weight:600}
+#gearForm .gear-type-select select{width:100%;min-height:54px}
+#gearForm .gear-profile-heading{margin-top:6px}
+#gearForm .gear-profile-heading h3{margin:0 0 5px}
+#gearForm .gear-profile-heading p{margin:0}
+#gearForm .gear-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#gearForm .gear-fields>label{display:flex;flex-direction:column;min-width:0;gap:7px;line-height:1.35}
+#gearForm .gear-fields input,#gearForm .gear-fields select,#gearForm .gear-fields textarea{box-sizing:border-box;width:100%;min-width:0;min-height:52px;margin:0}
+#gearForm .gear-fields textarea{min-height:88px;resize:vertical}
+#gearForm .gear-fields .gear-notes{grid-column:1/-1}
+header .brand-row #themeToggle svg{display:block;width:22px;height:22px}
+@media(max-width:560px){#gearForm .gear-fields{grid-template-columns:minmax(0,1fr);gap:12px}}
