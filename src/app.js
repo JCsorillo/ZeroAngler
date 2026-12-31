@@ -618,7 +618,13 @@
       if(password.length<8||password!==confirmPassword){status.textContent=password.length<8?'Use at least 8 characters.':'The passwords do not match.';return;}
       const result=await c.auth.updateUser({password});
       if(result.error){status.textContent=result.error.message;return;}
-      passwordRecovery=false;status.textContent='Password updated. You can now use your new password.';await c.auth.signOut();communityUser=null;render();
+      passwordRecovery=false;status.textContent='Password updated successfully. Your new password is ready to use.';f.querySelector('button').disabled=true;
+    }
+    else if (f.id === 'communityPostForm') {
+      const button=f.querySelector('button[type="submit"]'),status=$('#communityMsg');
+      button.disabled=true;button.textContent='Submitting…';
+      try { await createCommunityPost(f); }
+      catch(error) { status.textContent=error?.message||'The post could not be submitted. Please retry.';button.disabled=false;button.textContent='Submit for review'; }
     }
     else if (f.classList.contains('community-report-form')) {
       const c=await ensureCommunityDb(),postId=f.dataset.post,reason=String(v.reason||'other'),details=String(v.details||'').trim();
