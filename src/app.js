@@ -1,7 +1,7 @@
 /* ZeroAngler UI */
 (function () {
   'use strict';
-  const Z = window.ZA, VERSION = '1.1.0';
+  const Z = window.ZA, VERSION = '1.2.0';
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -194,6 +194,7 @@
     const scored = day && day.hours.find(x => x.t === h.t);
     return {
       stage: md.hasTide ? Z.stage(md.exts, t, offset()) : null,
+      depth,
       wind: Number.isFinite(h.wind) ? h.wind : null,
       gust: Number.isFinite(h.gust) ? h.gust : null,
       temp: Number.isFinite(h.temp) ? h.temp : null,
