@@ -1,6 +1,14 @@
 # Changelog
 
 ## v1.4.2 - 2026-12-31
+- Reworked desktop and tablet layouts into responsive bento grids across Community, Trips, Gear, About and Admin.
+- Balanced the Community sign-in card into a two-column introduction and account form, removing unused desktop whitespace.
+- Arranged community posts, trip intelligence, gear reference and admin review panels into resizable responsive columns.
+- Introduced a floating desktop navigation dock while preserving the compact mobile navigation.
+- Kept layouts fluid with minimum-width-safe cards and single-column mobile fallbacks.
+
+
+## v1.4.2 - 2026-12-31
 - Reworked desktop and tablet layouts into responsive, resizable bento grids across Community, Trips, Gear, About and Admin.
 - Split the desktop Community sign-in panel into a balanced introduction and sign-in area instead of leaving a large unused half-card.
 - Balanced trip journal and fishing intelligence cards, and added a compact gear-type reference panel.
