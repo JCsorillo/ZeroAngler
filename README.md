@@ -1,54 +1,82 @@
 # ZeroAngler
 
-An installable, local-first fishing forecast and gear-planning web app. ZeroAngler combines weather, marine conditions, tide observations and solunar windows with fishing-trip records, technique-aware gear guidance and a curated affiliate tackle shop.
+**Fishing forecasts, trip planning and personal fishing intelligence.**
 
-## Product direction
+ZeroAngler is an installable, local-first fishing web app. It combines weather, marine conditions, modeled tides, solunar windows, saved fishing spots, trip records and gear guidance. The product is Philippines-first, designed for public use, with international expansion planned.
 
-- Public access; accounts are optional and planned for a later stage.
-- Philippines-first, with international expansion later.
-- Private fishing spots by default.
-- Local-first use without mandatory registration.
-- Spinning and baitcasting methods, with lure fishing and bait-and-wait approaches.
-- Curated affiliate products from trusted stores for the first public release, subject to commercial data licensing.
+## Product principles
 
-See [PROJECT_PLAN.md](docs/PROJECT_PLAN.md) for the approved product specification, architecture principles, roadmap and privacy requirements.
+- Public access; no account required for core use.
+- Philippines-first coverage, with international expansion planned.
+- GPS is optional; search and manual map pins remain available.
+- Fishing spots are private by default; public sharing must be an explicit opt-in.
+- Local-first storage and user-controlled backup/restore.
+- Spinning is the initial default, with support planned for baitcasting, lure fishing and bait-and-wait configurations.
+- Curated affiliate products from trusted stores are part of the public-launch scope, subject to merchant-program rules and commercial data licensing.
+- Forecast scores are planning aids, never catch probabilities or safety guarantees.
 
-## Build and run
+## Current prototype (v1.0.0)
+
+The supplied prototype includes:
+- Current-location detection, town/city search, map pin and saved spots.
+- Seven-day weather forecast, hourly weather and planning windows.
+- Modeled marine tide curve and user-entered high/low tide observations.
+- Moon phase, sunrise/sunset and calculated solunar periods.
+- A basic spinning jig-head suggestion.
+- Local trip journal, photo compression, catch-pattern summaries and JSON backup/restore.
+- Installable PWA shell and service-worker caching.
+
+## Quick start
+
+Requirements: Python 3 and Pillow for icon generation; Node.js for the core tests.
 
 ```bash
 python3 build.py
 python3 -m http.server -d dist 8080
+# Open http://localhost:8080
 node tests/core.test.js
 ```
 
-Open `http://localhost:8080`. HTTPS is required for browser geolocation and normal PWA installation outside localhost.
+Deploy the contents of `dist/` to an HTTPS static host. HTTPS is required for geolocation and normal PWA installation. Do not edit generated `dist/index.html` directly; edit `src/` and rebuild.
 
-The build script needs Pillow to regenerate icon assets. The repository includes the existing generated `dist/` output.
+## Repository layout
 
-## Current baseline
+```text
+src/          Application source, styles, calculations and PWA shell
+tests/        Core and browser end-to-end tests
+docs/         Product plan, research, architecture and legal planning
+dist/         Generated deployable assets
+build.py      Generates the production build and icons
+```
 
-The imported v1.0.0 prototype includes:
-- GPS location, town search, map pin and saved spots.
-- Seven-day forecast, planning score, best windows and hourly weather.
-- Modeled tide curve and manual high/low tide timing observations.
-- Solunar periods and moon information.
-- A basic spinning jig-head suggestion.
-- Local trip journal, photo compression, catch patterns and backup/restore.
-- PWA manifest and service worker.
+## Development roadmap
+
+1. **v1.1.0 Foundation:** preserve v1.0.0 behavior, improve reliability, location handling, cache/freshness states, tide-observation confidence, migrations and mobile QA.
+2. **v1.2.0 Fishing methods:** introduce technique/approach-aware profiles for spinning, baitcasting, lure fishing and bait-and-wait.
+3. **v1.3.0 Intelligence:** trip planning, zero-catch analysis, spot history, species reference data and gear performance.
+4. **v1.4.0 Public launch:** curated affiliate shop, legal pages, provider licensing, privacy/security review and production deployment.
+5. **Later:** optional accounts, cloud sync, controlled public spot sharing and international data sources.
+
+See [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md), [docs/FISH_ACTIVITY_RESEARCH.md](docs/FISH_ACTIVITY_RESEARCH.md) and [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md).
 
 ## Known limitations
 
-- Tide calibration shifts event timing only; it does not correct tide height or tidal range.
-- Planning scores and tackle advice are heuristics, not validated catch probabilities.
-- Marine model accuracy can be limited near coasts, rivers and estuaries.
-- Records are local to the browser; there is no cloud synchronization yet.
-- Open-Meteo free access is non-commercial. A suitable commercial license or replacement provider is required before affiliate promotion or other commercial use.
-- Map tiles are governed by the selected tile provider's usage terms.
+- The prototype's marine tide data is model-derived; coastal, river and estuary accuracy may be limited.
+- Current tide calibration shifts event timing only; it does not correct tide height or tidal range.
+- The planning score and tackle advice are heuristics, not validated catch probabilities.
+- There is no cloud sync or account system in the prototype; records remain in the browser.
+- Weather/marine API terms, map-tile terms and merchant affiliate terms must be checked before monetized public operation. Open-Meteo's free access is non-commercial.
+- A PWA cannot guarantee background GPS, emergency delivery or navigation-grade accuracy.
 
 ## Engineering rules
 
 - Work directly on `main`; no feature branches or pull requests.
-- Preserve existing user data and working behavior.
-- Run tests and build checks before committing.
-- Do not commit secrets, private fishing coordinates, trip exports or personal photos.
-- Increment the service-worker cache version whenever cached assets change.
+- Preserve user data and existing working behavior.
+- Run core tests, build checks and browser tests where available before committing.
+- Never commit API secrets, private fishing coordinates, trip backups or personal catch photographs.
+- Increment the service-worker cache name whenever cached assets change.
+- Keep third-party license notices intact.
+
+## License
+
+Original ZeroAngler code is released under the MIT License; see [LICENSE](LICENSE). Third-party components retain their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The MIT license does not grant rights to third-party data, maps, images, trademarks or services.
