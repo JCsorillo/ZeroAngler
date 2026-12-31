@@ -97,7 +97,7 @@ See [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md), [docs/FISH_ACTIVITY_RESEARCH.m
 Copyright (c) 2026 Jolan Clark Sorillo (xLarck). All rights reserved; see [LICENSE](LICENSE). Third-party components keep their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 
-## Community setup
+## Responsive desktop layout\n\nDesktop and tablet layouts use responsive bento grids for the forecast, trip journal, community, gear and account pages. The mobile interface remains a single-column layout. Browser end-to-end tests cover both mobile and desktop viewports.\n\n## Community setup
 
 The community uses a dedicated Supabase project in Singapore. Its browser key is publishable only; all exposed tables use Row Level Security and uploaded media is private. Posts and comments are held as pending until a moderator approves them. Automated sexual-image classification is not enabled, so human review is required.
 
