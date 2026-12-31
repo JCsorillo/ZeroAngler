@@ -24,7 +24,7 @@ with sync_playwright() as p:
         pg.screenshot(path=root/'shots'/'forecast-startup-failure.png', full_page=True)
         raise AssertionError('Forecast startup failed. view='+pg.locator('#view').inner_text()+'; errors='+repr(errors)+'; failed_requests='+repr(failed_requests)) from ex
     assert pg.locator('.brand-row #themeToggle').is_visible(); assert pg.locator('.place #themeToggle').count() == 0; pg.click('#themeToggle'); pg.wait_for_function("document.documentElement.dataset.theme === 'light'"); assert pg.locator('#themeWave').count() == 1; assert pg.locator('#installApp').count() == 0; assert pg.locator('#installDlg').count() == 1; assert pg.locator('#footerInstall').is_visible(); pg.click('#footerInstall'); pg.wait_for_selector('#installDlg[open]'); assert pg.locator('#installConfirm').inner_text() == 'Install browser app'; pg.click('[data-act=installClose]'); pg.wait_for_function("!document.querySelector('#installDlg').open")
-    pg.click('[data-act=loc]'); pg.wait_for_selector('#locDlg[open]'); box=pg.locator('#locDlg').bounding_box(); assert abs((box['y']+box['height']/2)-422) < 80; pg.click('[data-act=close]'); pg.locator('[data-act=map]').scroll_into_view_if_needed(); pg.click('[data-act=map]'); pg.wait_for_selector('#mapDlg[open]'); assert pg.locator('[data-act=mapCenter]').is_visible(); pg.click('[data-act=mapClose]'); pg.click('[data-tab=community]'); pg.wait_for_selector('.community-hero'); assert 'Good catches' in pg.locator('.community-hero').inner_text(); assert pg.locator('[data-auth=signup]').inner_text() == 'Create account'; assert pg.locator('[data-auth=signup]').evaluate('(e)=>getComputedStyle(e).color') != pg.locator('[data-auth=signup]').evaluate('(e)=>getComputedStyle(e).backgroundColor'); assert pg.locator('[data-home]').is_visible(); assert pg.locator('[data-home] svg').count() == 1; assert pg.locator('footer .copyright').inner_text().startswith('© 2026'); assert pg.locator('[data-tab=community] .nav-label').inner_text() == 'Community'; pg.click('[data-home]'); pg.wait_for_selector('.score'); pg.screenshot(path=shots/'1-forecast.png')
+    pg.click('header [data-act=loc]'); pg.wait_for_selector('#locDlg[open]'); box=pg.locator('#locDlg').bounding_box(); assert abs((box['y']+box['height']/2)-422) < 80; pg.click('[data-act=close]'); pg.locator('[data-act=map]').scroll_into_view_if_needed(); pg.click('[data-act=map]'); pg.wait_for_selector('#mapDlg[open]'); assert pg.locator('[data-act=mapCenter]').is_visible(); pg.click('[data-act=mapClose]'); pg.click('[data-tab=community]'); pg.wait_for_selector('.community-hero'); assert 'Good catches' in pg.locator('.community-hero').inner_text(); assert pg.locator('[data-auth=signup]').inner_text() == 'Create account'; assert pg.locator('[data-auth=signup]').evaluate('(e)=>getComputedStyle(e).color') != pg.locator('[data-auth=signup]').evaluate('(e)=>getComputedStyle(e).backgroundColor'); assert pg.locator('[data-home]').is_visible(); assert pg.locator('[data-home] svg').count() == 1; assert pg.locator('footer .copyright').inner_text().startswith('© 2026'); assert pg.locator('[data-tab=community] .nav-label').inner_text() == 'Community'; pg.click('[data-home]'); pg.wait_for_selector('.score'); pg.screenshot(path=shots/'1-forecast.png')
     pg.locator('h2:text("Tide")').scroll_into_view_if_needed(); pg.evaluate("scrollBy(0,500)"); pg.screenshot(path=shots/'x-tide.png')
     pg.screenshot(path=shots/'x-full.png', full_page=True)
     assert pg.evaluate('document.documentElement.scrollWidth') <= 390, 'horizontal overflow'
@@ -37,9 +37,9 @@ with sync_playwright() as p:
     pg.click('[data-day="3"]'); assert pg.locator('[data-day="3"]').get_attribute('aria-pressed') == 'true'
     pg.select_option('#depth', 'deep')
     # location
-    pg.click('[data-act=loc]'); pg.fill('[name=q]', 'Carles'); pg.click('#searchForm button'); pg.click('[data-name=Carles]'); pg.wait_for_selector('.score')
+    pg.click('header [data-act=loc]'); pg.fill('[name=q]', 'Carles'); pg.click('#searchForm button'); pg.click('[data-name=Carles]'); pg.wait_for_selector('.score')
     assert pg.inner_text('#placeName') == 'Carles'
-    pg.click('[data-act=loc]'); pg.click('[data-act=detect]'); pg.wait_for_function("document.querySelector('#placeName').textContent=='My location'"); pg.wait_for_selector('.score')
+    pg.click('header [data-act=loc]'); pg.click('[data-act=detect]'); pg.wait_for_function("document.querySelector('#placeName').textContent=='My location'"); pg.wait_for_selector('.score')
     # trips
     pg.click('[data-tab=trips]')
     for i in range(5):
@@ -53,13 +53,13 @@ with sync_playwright() as p:
     assert 'Add your rod maximum lure weight' in pg.locator('.panel-rig').inner_text()
     assert 'Your rod: ,' not in pg.locator('.panel-rig').inner_text()
     pg.click('[data-tab=forecast]')
-    pg.click('[data-act=loc]')
+    pg.click('header [data-act=loc]')
     pg.click('[data-act=close]')
     pg.click('[data-act=map]')
     pg.wait_for_selector('#map')
     assert not pg.locator('#map').evaluate('(e)=>e.hidden')
     pg.click('[data-act=mapClose]')
-    pg.click('[data-act=loc]')
+    pg.click('header [data-act=loc]')
     pg.click('[data-act=map]')
     pg.wait_for_selector('#map')
     assert not pg.locator('#map').evaluate('(e)=>e.hidden')
