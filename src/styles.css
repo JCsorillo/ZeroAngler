@@ -680,3 +680,10 @@ header .brand-row #themeToggle svg{display:block;width:22px;height:22px}
 .footer-inner>.copyright{flex:1 1 100%}
 .auth-reset{display:inline-flex;min-height:32px;padding:2px 0;border:0;background:transparent;color:var(--water);text-decoration:underline;text-underline-offset:3px;align-self:flex-start}
 @media(max-width:420px){.footer-inner>.footer-links{gap:8px}.footer-links button{font-size:.78rem}}
+
+/* Desktop Gear bento: keep setup and reel reference side by side at equal top alignment. */
+@media(min-width:1280px){
+  #view.view-gear{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:start;gap:18px}
+  #view.view-gear>section:has(#gearForm){grid-column:span 7;min-width:0;margin:0}
+  #view.view-gear>.gear-guide{grid-column:span 5;min-width:0;margin:0}
+}
