@@ -89,3 +89,25 @@ header .place button[data-act="loc"]{padding:7px 10px}
 .wrap{max-width:1320px;padding-left:clamp(14px,2vw,28px);padding-right:clamp(14px,2vw,28px)}
 #view:has(>.days){grid-auto-flow:dense}
 @media(max-width:560px){.wrap{padding-left:13px;padding-right:13px}}
+
+/* Structure-matched skeleton loading */
+.sk-card{overflow:hidden;min-width:0;min-height:150px;animation:none!important}
+.sk-wide{grid-column:1/-1}
+.sk-heading{height:19px;width:38%;max-width:180px;margin-bottom:20px;border-radius:7px;background:var(--wash);color:transparent;position:relative;overflow:hidden}
+.sk-line,.sk-score i,.sk-days i,.sk-chart i,.sk-map i{display:block;background:var(--wash);border-radius:8px;position:relative;overflow:hidden}
+.sk-line{height:11px;margin:13px 0;width:100%}.sk-line.w90{width:90%}.sk-line.w85{width:85%}.sk-line.w70{width:70%}.sk-line.w55{width:55%}.sk-line.w45{width:45%}
+.sk-score{display:flex;align-items:center;gap:18px;margin:6px 0 16px}.sk-score>i{width:76px;height:76px;border-radius:16px}.sk-score div{flex:1}.sk-score div i{height:12px;width:80%;margin:9px 0}.sk-score div i+i{width:52%}
+.sk-chart{height:120px;display:flex;align-items:flex-end;gap:7px;padding:10px 4px 0}.sk-chart i{flex:1;height:var(--sk-h,45%);border-radius:5px 5px 2px 2px}.sk-chart i:nth-child(3n){height:78%}.sk-chart i:nth-child(3n + 1){height:38%}.sk-chart i:nth-child(4n){height:58%}
+.sk-map{height:150px;background:var(--wash);border-radius:12px;position:relative;overflow:hidden}.sk-map i{position:absolute;width:12px;height:12px;border:3px solid var(--raise);border-radius:50%;left:54%;top:44%;background:var(--water)}
+.sk-heading:after,.sk-line:after,.sk-score i:after,.sk-days i:after,.sk-chart i:after,.sk-map:after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);animation:sk-shimmer 1.45s ease-in-out infinite}
+@keyframes sk-shimmer{100%{transform:translateX(100%)}}
+.sk-days{display:flex;gap:8px;overflow:hidden;padding:12px 0 16px}.sk-days i{height:60px;flex:1;min-width:48px;border-radius:12px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.intel-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
+.intel-summary>div{background:var(--wash);border-radius:13px;padding:12px;min-width:0}
+.intel-summary b{display:block;font:700 1.7rem "Barlow Condensed",sans-serif;color:var(--water)}
+.intel-summary span{display:block;font-size:.78rem;color:var(--soft);line-height:1.25}
+.compare-list{list-style:none;padding:0;margin:10px 0}.compare-list li{padding:10px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.compare-list li span{color:var(--soft);font-size:.86rem}
+@media(prefers-reduced-motion:reduce){.sk-heading:after,.sk-line:after,.sk-score i:after,.sk-days i:after,.sk-chart i:after,.sk-map:after{animation:none;transform:none;opacity:.25}}
+@media(max-width:560px){.sk-card{min-height:132px}.intel-summary{gap:6px}.intel-summary>div{padding:10px 8px}}
