@@ -15,18 +15,18 @@
 <meta property="og:url" content="https://jcsorillo.github.io/ZeroAngler/">
 <meta property="og:title" content="ZeroAngler | Fishing Forecasts, Tide & Weather Planner">
 <meta property="og:description" content="Plan fishing trips with local weather, modeled tides, moon phases, fishing windows and a private trip journal. Built for anglers in the Philippines.">
-<meta property="og:image" content="https://jcsorillo.github.io/ZeroAngler/og-zeroangler.png?v=1.4.1">
+<meta property="og:image" content="https://jcsorillo.github.io/ZeroAngler/og-zeroangler.png?v=1.4.2">
 <meta property="og:image:alt" content="ZeroAngler fish-shaped logo on a sea-blue background">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ZeroAngler | Fishing Forecasts, Tide & Weather Planner">
 <meta name="twitter:description" content="Plan fishing trips with local weather, modeled tides, moon phases, fishing windows and a private trip journal. Built for anglers in the Philippines.">
-<meta name="twitter:image" content="https://jcsorillo.github.io/ZeroAngler/og-zeroangler.png?v=1.4.1">
+<meta name="twitter:image" content="https://jcsorillo.github.io/ZeroAngler/og-zeroangler.png?v=1.4.2">
 <title>ZeroAngler | Fishing Forecasts, Tide & Weather Planner</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icon-192.png?v=1.4.1">
-<link rel="apple-touch-icon" href="icon-192.png?v=1.4.1">
+<link rel="icon" type="image/png" href="icon-192.png?v=1.4.2">
+<link rel="apple-touch-icon" href="icon-192.png?v=1.4.2">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
 <script type="application/ld+json">
 {
@@ -40,7 +40,7 @@
   "browserRequirements": "Requires a modern browser with JavaScript enabled.",
   "inLanguage": "en-PH",
   "isAccessibleForFree": true,
-  "softwareVersion": "1.4.1",
+  "softwareVersion": "1.4.2",
   "featureList": [
     "Location-aware fishing weather forecasts",
     "Modeled tide estimates and personal tide observations",
@@ -417,6 +417,183 @@ nav[aria-label="Main navigation"] button:not(.home-nav){position:relative;z-inde
 #gearForm input::placeholder{color:var(--soft);opacity:.72}
 #gearForm select:invalid{color:var(--soft)}
 #gearForm input:focus::placeholder{opacity:.45}
+
+ 
+/* Desktop-first responsive bento layouts for each app destination.
+   The phone layout remains a single, readable column. */
+#view.view-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:start;padding-top:18px;padding-bottom:24px}
+#view.view-grid>*{min-width:0;max-width:100%;margin:0}
+#view.view-grid>section{height:100%;padding:clamp(18px,1.7vw,26px);border-radius:20px}
+#view.view-community>.community-auth-panel{grid-column:1/-1;display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.15fr);align-items:center;gap:clamp(24px,4vw,64px);padding:clamp(24px,3vw,42px)}
+.community-auth-panel .community-intro{max-width:48ch}
+.community-auth-panel .community-intro h2{font-size:clamp(2rem,3vw,3rem);max-width:15ch;margin:10px 0 14px}
+.community-auth-panel .community-intro>.muted{font-size:clamp(1rem,1.25vw,1.16rem);line-height:1.65}
+.community-auth-panel .community-auth{width:100%;max-width:none;margin:0;padding:clamp(18px,2vw,28px);border:1px solid #ffffff25;border-radius:18px;background:#ffffff0b;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+.community-auth-panel .community-auth label{min-width:0;margin:0}
+.community-auth-panel .community-auth label input{min-width:0;min-height:48px}
+.community-auth-panel .community-actions,.community-auth-panel #communityMsg{grid-column:1/-1}
+.community-auth-panel .community-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.community-auth-panel .community-actions button{width:100%;min-width:0;min-height:48px}
+#view.view-community>.community-hero:not(.community-auth-panel){grid-column:1/-1}
+#view.view-community>.community-compose{grid-column:span 5}
+#view.view-community>.community-feed{grid-column:span 7}
+#view.view-community>.community-empty{grid-column:1/-1;min-height:220px;display:grid;align-content:center;justify-items:center}
+#view.view-community .community-compose form{max-width:none}
+#view.view-community .community-feed .community-post{padding:18px 0}
+#view.view-community .community-feed .community-post:first-of-type{border-top:0}
+#view.view-trips>section:nth-child(1){grid-column:span 5}
+#view.view-trips>section:nth-child(2){grid-column:span 7}
+#view.view-trips>section:nth-child(3){grid-column:1/-1}
+#view.view-trips #tripForm{display:grid;gap:12px}
+#view.view-trips #tripForm>.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#view.view-trips #tripForm>label{min-width:0}
+#view.view-trips #tripForm button.primary{width:100%;min-height:50px}
+#view.view-trips .insight-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#view.view-trips .insight{min-width:0;padding:13px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--wash) 35%,var(--raise))}
+#view.view-gear>section:first-child{grid-column:span 7}
+#view.view-gear>.gear-guide{grid-column:span 5}
+#view.view-gear .gear-guide .list li{justify-content:flex-start}
+#view.view-about>section{grid-column:span 6}
+#view.view-admin>section{grid-column:span 4}
+#view.view-admin>section:first-child{grid-column:1/-1}
+#view.view-admin .community-actions{display:flex;flex-wrap:wrap}
+#view.view-admin .community-actions button{flex:1 1 120px}
+@media(min-width:1500px){
+  #view.view-grid{gap:20px}
+  #view.view-grid>section{padding:28px}
+  #view.view-community>.community-auth-panel{grid-template-columns:minmax(340px,.9fr) minmax(0,1.1fr)}
+}
+@media(min-width:761px) and (max-width:1050px){
+  #view.view-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:13px}
+  #view.view-community>.community-auth-panel{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px}
+  #view.view-community>.community-compose{grid-column:span 3}
+  #view.view-community>.community-feed{grid-column:span 3}
+  #view.view-trips>section:nth-child(1),#view.view-trips>section:nth-child(2){grid-column:span 3}
+  #view.view-gear>section:first-child,#view.view-gear>.gear-guide{grid-column:span 3}
+  #view.view-about>section{grid-column:span 3}
+  #view.view-admin>section{grid-column:span 3}
+}
+@media(max-width:760px){
+  #view.view-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding-top:10px;padding-bottom:18px}
+  #view.view-grid>*{grid-column:1/-1!important;min-width:0}
+  #view.view-grid>section{padding:15px 14px;border-radius:15px}
+  #view.view-community>.community-auth-panel{display:block;padding:18px 16px}
+  .community-auth-panel .community-intro h2{font-size:1.8rem}
+  .community-auth-panel .community-auth{display:block;padding:0;border:0;background:transparent;margin-top:18px}
+  .community-auth-panel .community-auth label{margin:10px 0}
+  .community-auth-panel .community-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  #view.view-trips #tripForm>.row{grid-template-columns:minmax(0,1fr)}
+  #view.view-trips .insight-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:420px){.community-auth-panel .community-actions{grid-template-columns:minmax(0,1fr)}}
+
+
+/* Desktop and tablet experience: balanced, responsive bento layouts across every section. */
+@media (min-width: 900px) {
+  body { padding-bottom: 112px; }
+  header { padding: 24px 0 26px; }
+  header .wrap { max-width: 1440px; }
+  header .brand-row .brand-logo { max-width: 460px; max-height: 116px; }
+  header .place { margin-top: 18px; }
+  header .place b { font-size: 1.35rem; }
+  header .place button { min-height: 46px; padding: 10px 18px; }
+  #view.wrap { max-width: 1440px; padding-left: clamp(24px,3vw,48px); padding-right: clamp(24px,3vw,48px); }
+  #view.view-community,
+  #view.view-trips,
+  #view.view-gear,
+  #view.view-about,
+  #view.view-admin {
+    display: grid; grid-template-columns: repeat(12,minmax(0,1fr));
+    grid-auto-flow: row dense; align-items: stretch; gap: 18px;
+    padding-top: 24px; padding-bottom: 28px;
+  }
+  #view.view-community > *, #view.view-trips > *, #view.view-gear > *,
+  #view.view-about > *, #view.view-admin > * { min-width: 0; margin: 0; height: 100%; }
+  #view.view-community > .community-auth-panel {
+    grid-column: 1 / -1; display: grid;
+    grid-template-columns: minmax(0,1.05fr) minmax(360px,.95fr);
+    align-items: center; gap: clamp(28px,5vw,76px);
+    padding: clamp(28px,4vw,54px); min-height: 360px;
+  }
+  .community-auth-panel .community-intro { max-width: 620px; }
+  .community-auth-panel .community-intro h2 { font-size: clamp(2rem,3vw,3rem); max-width: 16ch; }
+  .community-auth-panel .community-intro > .muted { font-size: 1.05rem; max-width: 52ch; line-height: 1.7; }
+  .community-auth-panel .community-auth {
+    width: 100%; max-width: 560px; justify-self: end;
+    display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 14px;
+  }
+  .community-auth-panel .community-auth label { min-width: 0; margin: 0; }
+  .community-auth-panel .community-auth .community-actions,
+  .community-auth-panel .community-auth #communityMsg { grid-column: 1 / -1; }
+  .community-auth-panel .community-auth .community-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .community-auth-panel .community-auth .community-actions button { width: 100%; min-width: 0; }
+  #view.view-community > .community-feed,
+  #view.view-community > .community-empty { grid-column: 1 / -1; }
+  #view.view-community > .community-feed { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; align-content: start; }
+  #view.view-community > .community-feed > h2 { grid-column: 1 / -1; }
+  #view.view-community .community-post { min-width: 0; height: 100%; }
+  #view.view-community > .community-hero:not(.community-auth-panel) { grid-column: 1 / -1; }
+  #view.view-community > .community-compose { grid-column: span 5; }
+  #view.view-community > .community-feed:not(.community-auth-panel) { grid-column: span 7; }
+  #view.view-community > .community-profile-setup { grid-column: 3 / span 8; max-width: 920px; justify-self: center; width: 100%; }
+  #view.view-community > .community-profile-setup + .community-feed { grid-column: 1 / -1; }
+  #view.view-community > .community-profile-setup form { max-width: none; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+  #view.view-community > .community-profile-setup form button,
+  #view.view-community > .community-profile-setup form #communityMsg { grid-column: 1 / -1; }
+  #view.view-trips > section:nth-child(1) { grid-column: span 5; }
+  #view.view-trips > section.intelligence { grid-column: span 7; }
+  #view.view-trips > section:nth-child(3) { grid-column: 1 / -1; }
+  #tripForm { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 16px; }
+  #tripForm > label { min-width: 0; }
+  #tripForm > label:has(textarea), #tripForm > label:has(input[type="file"]),
+  #tripForm > button, #tripForm > #tripMsg { grid-column: 1 / -1; }
+  #tripForm .row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  .insight-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  .insight { min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 13px; background: color-mix(in srgb,var(--wash) 28%,var(--raise)); }
+  #view.view-gear > section:first-child { grid-column: span 7; }
+  #view.view-gear > .gear-guide { grid-column: span 5; }
+  #gearForm .row { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #view.view-about > section { grid-column: span 6; }
+  #view.view-admin > section:first-child { grid-column: 1 / -1; }
+  #view.view-admin > section:not(:first-child) { grid-column: span 4; }
+  nav[aria-label="Main navigation"] {
+    width: min(760px,calc(100% - 48px)); left: 50%; right: auto; bottom: 18px;
+    transform: translateX(-50%); border: 1px solid var(--line); border-radius: 22px;
+    padding: 8px 14px; box-shadow: 0 14px 38px rgba(0,30,45,.16);
+  }
+  nav[aria-label="Main navigation"] .home-nav { width: 66px; height: 66px; min-height: 66px; }
+  .site-footer { max-width: 1440px; padding-left: clamp(24px,3vw,48px); padding-right: clamp(24px,3vw,48px); padding-bottom: 22px!important; }
+}
+@media (min-width: 900px) and (max-width: 1120px) {
+  #view.view-trips > section:nth-child(1), #view.view-trips > section.intelligence,
+  #view.view-gear > section:first-child, #view.view-gear > .gear-guide { grid-column: 1 / -1; }
+  #view.view-community > .community-auth-panel { grid-template-columns: minmax(0,1fr) minmax(320px,.9fr); gap: 24px; }
+}
+@media (min-width: 561px) and (max-width: 899px) {
+  #view.view-community, #view.view-trips, #view.view-gear, #view.view-about, #view.view-admin {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px;
+  }
+  #view.view-community > *, #view.view-trips > *, #view.view-gear > *,
+  #view.view-about > *, #view.view-admin > * { min-width:0; margin:0; }
+  #view.view-community > .community-auth-panel, #view.view-community > .community-feed,
+  #view.view-community > .community-empty, #view.view-community > .community-hero:not(.community-auth-panel),
+  #view.view-community > .community-compose, #view.view-community > .community-profile-setup,
+  #view.view-trips > section.intelligence, #view.view-trips > section:nth-child(3) { grid-column:1/-1; }
+  #view.view-community > .community-auth-panel { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  #view.view-community > .community-feed { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #view.view-community > .community-feed > h2 { grid-column:1/-1; }
+  #view.view-trips > section:first-child, #view.view-gear > section,
+  #view.view-about > section, #view.view-admin > section { grid-column:span 1; }
+  #view.view-gear > section:first-child, #view.view-gear > .gear-guide,
+  #view.view-about > section:nth-child(3), #view.view-about > section:nth-child(4),
+  #view.view-admin > section:first-child { grid-column:1/-1; }
+}
+@media (max-width: 560px) {
+  #view.view-community, #view.view-trips, #view.view-gear, #view.view-about, #view.view-admin { display:block; }
+  #view.view-community > *, #view.view-trips > *, #view.view-gear > *,
+  #view.view-about > *, #view.view-admin > * { margin:12px 0; }
+  #view.view-community > .community-auth-panel, #view.view-community > .community-feed { display:block; }
+}
 </style>
 </head>
 <body>
@@ -943,7 +1120,7 @@ else window.SunCalc = SunCalc;
 <script>/* ZeroAngler UI */
 (function () {
   'use strict';
-  const Z = window.ZA, VERSION = '1.4.1';
+  const Z = window.ZA, VERSION = '1.4.2';
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -1225,7 +1402,7 @@ else window.SunCalc = SunCalc;
     <div class="row"><label>Rod power<select name="rod"><option value="">${isHandline ? 'Not applicable for handline' : 'Choose rod power'}</option>${['UL', 'L', 'ML', 'M', 'MH', 'H', 'XH'].map(v => `<option${v === gear.rod ? ' selected' : ''}>${v}</option>`).join('')}</select></label><label>Max lure weight on rod (g)<input type="number" name="rodMax" min="0" max="300" step="0.5" value="${esc(gear.rodMax)}" placeholder="e.g. 18"></label></div>
     <div class="row"><label>Soft bait weight (g)<input type="number" name="lureG" min="0" max="100" step="0.5" value="${esc(gear.lureG)}" placeholder="e.g. 3"></label><label>Main line<input name="line" maxlength="30" value="${esc(gear.line)}" placeholder="e.g. PE 0.8"></label></div>
     <div class="row"><label>Leader<input name="leader" maxlength="30" value="${esc(gear.leader)}" placeholder="e.g. 20 lb fluorocarbon"></label></div>
-    <button class="primary">Save setup</button><p id="gearMsg" class="muted" role="status"></p></form></section>`;
+    <button class="primary">Save setup</button><p id="gearMsg" class="muted" role="status"></p></form></section><section class="gear-guide"><h2>Choose the right setup</h2><p class="muted">A quick reference for recording your equipment accurately.</p><ul class="list"><li><div><b>Spinning</b><div class="muted">Open-face reel mounted below the rod.</div></div></li><li><div><b>Baitcasting</b><div class="muted">Low-profile or round reel mounted above the rod.</div></div></li><li><div><b>Fly / centerpin</b><div class="muted">Specialist reels for fly and float presentations.</div></div></li><li><div><b>Handline</b><div class="muted">A hand spool or line held directly, without a rod.</div></div></li></ul><p class="muted">Only enter the specifications you know. The examples in the form are hints, not required values.</p></section>`;
   };
   const aboutView = () => `<section><h2>Safety</h2><p>Forecasts, wind, waves and tides are estimates for planning a fishing trip. They are not nautical charts or marine warnings. Follow PAGASA advisories and your LGU and BFAR rules.</p></section>
     <section><h2>Privacy</h2><p>No account, ads or tracking. Saved spots, trips and photos stay in this browser. To get a forecast, the location you choose is sent to Open-Meteo. Place search is also sent to Open-Meteo. Opening the map loads tiles from OpenStreetMap and map code from cdnjs, and fonts come from Google Fonts. Those services can see your IP address.</p></section>
@@ -1237,7 +1414,7 @@ else window.SunCalc = SunCalc;
   let communityClient=null,communityUser=null,communityProfile=null;
   function communityDb(){if(!communityClient&&window.supabase?.createClient){communityClient=window.supabase.createClient(COMMUNITY_URL,COMMUNITY_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});communityClient.auth.onAuthStateChange((_e,s)=>{communityUser=s?.user||null;});}return communityClient;}
   async function communityAuth(mode){const c=communityDb(),email=($('#communityEmail').value||'').trim(),password=$('#communityPassword').value||'';if(!c){$('#communityMsg').textContent='Community service is loading. Refresh and try again.';return;}if(!email||password.length<8){$('#communityMsg').textContent='Enter an email and a password of at least 8 characters.';return;}$('#communityMsg').textContent='Please wait…';const r=mode==='signup'?await c.auth.signUp({email,password}):await c.auth.signInWithPassword({email,password});if(r.error){$('#communityMsg').textContent=r.error.message;return;}communityUser=r.data.user||r.data.session?.user||null;if(mode==='signup'&&r.data.session&&communityUser){const username=($('#communityUsername').value||'').trim(),display=($('#communityDisplay').value||'').trim();if(username.length>=3&&display.length){const p=await c.from('community_profiles').insert({user_id:communityUser.id,username,display_name:display});if(p.error){$('#communityMsg').textContent=p.error.message;return;}}}if(mode==='signup'&&!r.data.session){$('#communityMsg').textContent='Check your email to confirm your account, then sign in.';return;}render();}
-  async function communityView(){const c=communityDb();if(!c)return '<section><h2>ZeroAngler Community</h2><p>Community service is loading…</p></section>';const s=await c.auth.getSession();communityUser=s.data.session?.user||null;if(!communityUser)return '<section class="community-hero"><p class="eyebrow">ZEROANGLER COMMUNITY</p><h2>Good catches. Better company.</h2><p class="muted">Share catches, compare gear and learn from anglers. New posts and comments stay private until approved.</p><div class="community-auth"><label>Email<input id="communityEmail" type="email" autocomplete="email"></label><label>Password<input id="communityPassword" type="password" minlength="8" autocomplete="current-password"></label><label>Username for new accounts<input id="communityUsername" maxlength="24" placeholder="e.g. LarckAngler"></label><label>Display name for new accounts<input id="communityDisplay" maxlength="48"></label><div class="community-actions"><button class="primary" type="button" data-auth="signin">Sign in</button><button type="button" data-auth="signup">Create account</button></div><p id="communityMsg" class="muted" role="status">Browsing is public. Sign in to post, comment or report.</p></div></section>'+await communityFeed(c,null);const pr=await c.from('community_profiles').select('*').eq('user_id',communityUser.id).maybeSingle();communityProfile=pr.data||null;if(!communityProfile)return '<section class="community-profile-setup"><p class="eyebrow">ONE LAST STEP</p><h2>Finish your angler profile</h2><p class="muted">Choose a public username and the name other anglers will see. Your email address is not your username.</p><form id="communityProfileForm" novalidate><label>Username<input name="username" type="text" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" autocomplete="nickname" autocapitalize="none" spellcheck="false" placeholder="e.g. LarckAngler" required><small>3–24 characters: letters, numbers and underscores.</small></label><label>Display name<input name="display_name" type="text" minlength="1" maxlength="48" autocomplete="name" placeholder="How other anglers will see you" required></label><button class="primary" type="submit">Save profile</button><p id="communityMsg" class="muted" role="status" aria-live="polite"></p></form><button class="community-profile-signout" type="button" data-community="signout">Sign out</button></section>'+await communityFeed(c,communityUser);return '<section class="community-hero"><div class="community-top"><div><p class="eyebrow">THE ANGLER COMMUNITY</p><h2>Share the water.</h2><p class="muted">Catch reports, tackle setups, techniques and questions.</p></div><button data-community="signout">Sign out</button></div><div class="community-userline">Signed in as <b>'+esc(communityProfile.display_name)+'</b> · @'+esc(communityProfile.username)+'</div></section><section class="community-compose"><h2>Share an update</h2><form id="communityPostForm"><label>Post type<select name="category"><option value="catch">Catch report</option><option value="gear">Gear & equipment</option><option value="technique">Technique</option><option value="spot">Fishing spot</option><option value="question">Question</option></select></label><label>Title<input name="title" maxlength="120" minlength="4" required></label><label>Your story<textarea name="body" maxlength="4000" rows="4" required></textarea></label><label>Photo (optional, JPG/PNG/WebP, max 5 MB)<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label><button class="primary">Submit for review</button><p id="communityMsg" class="muted" role="status">Posts are held for human review before publication.</p></form></section>'+await communityFeed(c,communityUser);}
+  async function communityView(){const c=communityDb();if(!c)return '<section><h2>ZeroAngler Community</h2><p>Community service is loading…</p></section>';const s=await c.auth.getSession();communityUser=s.data.session?.user||null;if(!communityUser)return '<section class="community-hero community-auth-panel"><div class="community-intro"><p class="eyebrow">ZEROANGLER COMMUNITY</p><h2>Good catches. Better company.</h2><p class="muted">Share catches, compare gear and learn from anglers. New posts and comments stay private until approved.</p></div><div class="community-auth"><label>Email<input id="communityEmail" type="email" autocomplete="email"></label><label>Password<input id="communityPassword" type="password" minlength="8" autocomplete="current-password"></label><label>Username for new accounts<input id="communityUsername" maxlength="24" placeholder="e.g. LarckAngler"></label><label>Display name for new accounts<input id="communityDisplay" maxlength="48"></label><div class="community-actions"><button class="primary" type="button" data-auth="signin">Sign in</button><button type="button" data-auth="signup">Create account</button></div><p id="communityMsg" class="muted" role="status">Browsing is public. Sign in to post, comment or report.</p></div></section>'+await communityFeed(c,null);const pr=await c.from('community_profiles').select('*').eq('user_id',communityUser.id).maybeSingle();communityProfile=pr.data||null;if(!communityProfile)return '<section class="community-profile-setup"><p class="eyebrow">ONE LAST STEP</p><h2>Finish your angler profile</h2><p class="muted">Choose a public username and the name other anglers will see. Your email address is not your username.</p><form id="communityProfileForm" novalidate><label>Username<input name="username" type="text" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" autocomplete="nickname" autocapitalize="none" spellcheck="false" placeholder="e.g. LarckAngler" required><small>3–24 characters: letters, numbers and underscores.</small></label><label>Display name<input name="display_name" type="text" minlength="1" maxlength="48" autocomplete="name" placeholder="How other anglers will see you" required></label><button class="primary" type="submit">Save profile</button><p id="communityMsg" class="muted" role="status" aria-live="polite"></p></form><button class="community-profile-signout" type="button" data-community="signout">Sign out</button></section>'+await communityFeed(c,communityUser);return '<section class="community-hero"><div class="community-top"><div><p class="eyebrow">THE ANGLER COMMUNITY</p><h2>Share the water.</h2><p class="muted">Catch reports, tackle setups, techniques and questions.</p></div><button data-community="signout">Sign out</button></div><div class="community-userline">Signed in as <b>'+esc(communityProfile.display_name)+'</b> · @'+esc(communityProfile.username)+'</div></section><section class="community-compose"><h2>Share an update</h2><form id="communityPostForm"><label>Post type<select name="category"><option value="catch">Catch report</option><option value="gear">Gear & equipment</option><option value="technique">Technique</option><option value="spot">Fishing spot</option><option value="question">Question</option></select></label><label>Title<input name="title" maxlength="120" minlength="4" required></label><label>Your story<textarea name="body" maxlength="4000" rows="4" required></textarea></label><label>Photo (optional, JPG/PNG/WebP, max 5 MB)<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label><button class="primary">Submit for review</button><p id="communityMsg" class="muted" role="status">Posts are held for human review before publication.</p></form></section>'+await communityFeed(c,communityUser);}
   async function saveCommunityProfile(form){
     const c=communityDb(),status=$('#communityMsg'),button=form.querySelector('button[type="submit"]');
     if(!c||!communityUser){if(status)status.textContent='Your session is not ready. Sign in again and retry.';return;}
@@ -1281,6 +1458,7 @@ else window.SunCalc = SunCalc;
     else if (t === 'trips') $('#view').innerHTML = tripsSkeleton();
     const html = t === 'forecast' ? forecastView() : t === 'trips' ? await tripsView() : t === 'community' ? await communityView() : t === 'admin' ? await communityAdminView() : t === 'gear' ? gearView() : aboutView();
     if (seq !== renderSeq) return;
+    $('#view').className = 'wrap view-grid view-' + t;
     $('#view').innerHTML = html;
     $('#placeName').textContent = place.name;
     $('#placeSub').textContent = place.lat.toFixed(3) + ', ' + place.lon.toFixed(3) + (spotNear(place) ? ' · saved' : '');
