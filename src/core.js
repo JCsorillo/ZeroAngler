@@ -92,18 +92,27 @@
       s += rates[i] != null && max ? 35 * rates[i] / max : 15;
       if (ctx.sun.some(t => Math.abs(mid - t) <= HOUR)) s += 15;
       if (h.wind > 35) s -= 25; else if (h.wind > 25) s -= 12;
-      const storm = h.code >= 95, rough = storm || h.gust >= 40;
+      const storm = h.code >= 95;
+      const wave = Number.isFinite(h.wave) ? h.wave : null;
+      if (wave != null) {
+        if (wave >= 4) s -= 60;
+        else if (wave >= 3) s -= 45;
+        else if (wave >= 2.5) s -= 35;
+        else if (wave >= 2) s -= 25;
+        else if (wave >= 1.5) s -= 15;
+      }
+      const rough = storm || h.gust >= 40 || (wave != null && wave >= 2.5);
       if (storm) s = Math.min(s, 10);
       return { ...h, score: Math.round(Math.max(0, Math.min(100, s))), storm, rough };
     });
   }
 
   /* Best non-overlapping 2-hour windows; never recommends rough or storm hours. */
-  function bestWindows(scored, n = 3) {
+  function bestWindows(scored, n = 3, now = -Infinity) {
     const c = [];
     for (let i = 0; i < scored.length - 1; i++) {
       const a = scored[i], b = scored[i + 1];
-      if (a.rough || b.rough) continue;
+      if (a.rough || b.rough || b.t + HOUR <= now) continue;
       c.push({ i, start: a.t, end: b.t + HOUR, score: Math.round((a.score + b.score) / 2) });
     }
     c.sort((x, y) => y.score - x.score);
