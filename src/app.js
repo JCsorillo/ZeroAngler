@@ -1,7 +1,7 @@
 /* ZeroAngler UI */
 (function () {
   'use strict';
-  const Z = window.ZA, VERSION = '1.4.2';
+  const Z = window.ZA, VERSION = '1.4.3';
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -12,13 +12,17 @@
     set(k, v) { mem[k] = v; try { localStorage.setItem('za.' + k, JSON.stringify(v)); } catch { /* storage blocked or full: keep in memory */ } }
   };
   let themeMode = store.get('theme', 'system');
-  const themeLabel = () => themeMode === 'system' ? '◐' : themeMode === 'light' ? '☀' : '☾';
+  const themeIcon = () => themeMode === 'light'
+    ? '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>'
+    : themeMode === 'dark'
+      ? '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.8 8.8 0 1 0 20.2 15.2Z"/></svg>'
+      : '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16Z" fill="currentColor" stroke="none"/></svg>';
   function applyTheme() {
     if (themeMode === 'system') document.documentElement.removeAttribute('data-theme');
     else document.documentElement.dataset.theme = themeMode;
     const toggle = document.getElementById('themeToggle');
     if (toggle) {
-      toggle.textContent = themeLabel();
+      toggle.innerHTML = themeIcon();
       toggle.setAttribute('aria-label', 'Color theme: ' + themeMode + '. Tap to change.');
     }
   }
@@ -276,14 +280,112 @@
 
   /* ---------- gear and about ---------- */
   const gearView = () => {
-    const reelTypes = [['spinning','Spinning reel'],['baitcasting','Baitcasting reel'],['conventional','Conventional / overhead reel'],['spincast','Spincast reel'],['fly','Fly fishing reel'],['centerpin','Centerpin / float reel'],['handline','Handline / hand spool (no rod)'],['other','Other']];
-    const isHandline = gear.reelType === 'handline';
-    return `<section><h2>Your setup</h2><p class="muted">Save the gear you actually use. Examples are shown as placeholders, not saved values.</p><form id="gearForm">
-    <div class="row"><label>Reel type<select name="reelType"><option value="">Choose reel type</option>${reelTypes.map(([v,n]) => `<option value="${v}"${v === gear.reelType ? ' selected' : ''}>${n}</option>`).join('')}</select></label><label>${isHandline ? 'Handline / spool size (optional)' : 'Reel size'}<input name="reel" maxlength="30" value="${esc(gear.reel)}" placeholder="${isHandline ? 'e.g. hand spool size or leave blank' : 'e.g. 2500, 3000, 4000'}"></label></div>
-    <div class="row"><label>Rod power<select name="rod"><option value="">${isHandline ? 'Not applicable for handline' : 'Choose rod power'}</option>${['UL', 'L', 'ML', 'M', 'MH', 'H', 'XH'].map(v => `<option${v === gear.rod ? ' selected' : ''}>${v}</option>`).join('')}</select></label><label>Max lure weight on rod (g)<input type="number" name="rodMax" min="0" max="300" step="0.5" value="${esc(gear.rodMax)}" placeholder="e.g. 18"></label></div>
-    <div class="row"><label>Soft bait weight (g)<input type="number" name="lureG" min="0" max="100" step="0.5" value="${esc(gear.lureG)}" placeholder="e.g. 3"></label><label>Main line<input name="line" maxlength="30" value="${esc(gear.line)}" placeholder="e.g. PE 0.8"></label></div>
-    <div class="row"><label>Leader<input name="leader" maxlength="30" value="${esc(gear.leader)}" placeholder="e.g. 20 lb fluorocarbon"></label></div>
-    <button class="primary">Save setup</button><p id="gearMsg" class="muted" role="status"></p></form></section><section class="gear-guide"><h2>Choose the right setup</h2><p class="muted">A quick reference for recording your equipment accurately.</p><ul class="list"><li><div><b>Spinning</b><div class="muted">Open-face reel mounted below the rod.</div></div></li><li><div><b>Baitcasting</b><div class="muted">Low-profile or round reel mounted above the rod.</div></div></li><li><div><b>Fly / centerpin</b><div class="muted">Specialist reels for fly and float presentations.</div></div></li><li><div><b>Handline</b><div class="muted">A hand spool or line held directly, without a rod.</div></div></li></ul><p class="muted">Only enter the specifications you know. The examples in the form are hints, not required values.</p></section>`;
+    const reelTypes = [
+      ['spinning','Spinning reel'],['baitcasting','Baitcasting reel'],
+      ['conventional','Conventional / overhead reel'],['spincast','Spincast reel'],
+      ['fly','Fly fishing reel'],['centerpin','Centerpin / float reel'],
+      ['handline','Handline / hand spool (no rod)'],['other','Other']
+    ];
+    const selected = gear.reelType || 'spinning';
+    const profiles = {
+      spinning: { title:'Spinning reel specifications', intro:'Open-face reel mounted below the rod. Add the reel, rod and line details you know.', fields:[
+        {name:'reel',label:'Reel size',placeholder:'e.g. 2500, 3000, 4000'},
+        {name:'gearRatio',label:'Gear ratio',placeholder:'e.g. 5.2:1'},
+        {name:'maxDrag',label:'Maximum drag (kg)',type:'number',placeholder:'e.g. 10'},
+        {name:'retrieve',label:'Retrieve hand',options:['Right','Left','Interchangeable']},
+        {name:'rod',label:'Rod power',options:['UL','L','ML','M','MH','H','XH']},
+        {name:'rodLength',label:'Rod length',placeholder:'e.g. 7 ft / 2.1 m'},
+        {name:'rodMax',label:'Max rod lure weight (g)',type:'number',placeholder:'e.g. 18'},
+        {name:'lureG',label:'Typical soft-bait weight (g)',type:'number',placeholder:'e.g. 3'},
+        {name:'line',label:'Main line',placeholder:'e.g. PE 0.8'},
+        {name:'leader',label:'Leader',placeholder:'e.g. 20 lb fluorocarbon'}
+      ]},
+      baitcasting: { title:'Baitcasting reel specifications', intro:'Low-profile or round casting reel mounted above the rod. Casting rod and reel details are shown below.', fields:[
+        {name:'reelProfile',label:'Baitcaster style',options:['Low-profile','Round']},
+        {name:'gearRatio',label:'Gear ratio',placeholder:'e.g. 7.2:1'},
+        {name:'maxDrag',label:'Maximum drag (kg)',type:'number',placeholder:'e.g. 8'},
+        {name:'retrieve',label:'Retrieve hand',options:['Right','Left']},
+        {name:'rod',label:'Casting rod power',options:['UL','L','ML','M','MH','H','XH']},
+        {name:'rodLength',label:'Casting rod length',placeholder:'e.g. 6 ft 6 in / 1.98 m'},
+        {name:'rodMax',label:'Max rod lure weight (g)',type:'number',placeholder:'e.g. 30'},
+        {name:'lureG',label:'Typical lure weight (g)',type:'number',placeholder:'e.g. 10'},
+        {name:'line',label:'Main line',placeholder:'e.g. 20 lb braid'},
+        {name:'leader',label:'Leader',placeholder:'e.g. 16 lb fluorocarbon'}
+      ]},
+      conventional: { title:'Conventional / overhead reel specifications', intro:'For boat, trolling and heavier-duty overhead setups.', fields:[
+        {name:'reel',label:'Reel size / model',placeholder:'e.g. 20, 30 or model name'},
+        {name:'gearRatio',label:'Gear ratio',placeholder:'e.g. 4.8:1'},
+        {name:'maxDrag',label:'Maximum drag (kg)',type:'number',placeholder:'e.g. 15'},
+        {name:'lineCapacity',label:'Line capacity',placeholder:'e.g. 300 m of 30 lb'},
+        {name:'retrieve',label:'Retrieve hand',options:['Right','Left']},
+        {name:'rod',label:'Rod power / class',options:['L','ML','M','MH','H','XH','XXH']},
+        {name:'rodLength',label:'Rod length',placeholder:'e.g. 6 ft / 1.8 m'},
+        {name:'rodMax',label:'Rod rating / sinker weight (g)',type:'number',placeholder:'e.g. 150'},
+        {name:'line',label:'Main line',placeholder:'e.g. 30 lb braid'},
+        {name:'leader',label:'Leader',placeholder:'e.g. 50 lb mono'}
+      ]},
+      spincast: { title:'Spincast reel specifications', intro:'Closed-face push-button reel, usually paired with a light or general-purpose rod.', fields:[
+        {name:'reel',label:'Reel size / model',placeholder:'e.g. model name'},
+        {name:'gearRatio',label:'Gear ratio',placeholder:'e.g. 3.6:1'},
+        {name:'lineCapacity',label:'Line capacity',placeholder:'e.g. 100 m of 10 lb'},
+        {name:'rod',label:'Rod power',options:['UL','L','ML','M','MH','H']},
+        {name:'rodLength',label:'Rod length',placeholder:'e.g. 6 ft / 1.8 m'},
+        {name:'rodMax',label:'Max rod lure weight (g)',type:'number',placeholder:'e.g. 20'},
+        {name:'line',label:'Main line',placeholder:'e.g. 10 lb mono'},
+        {name:'leader',label:'Leader (optional)',placeholder:'e.g. 12 lb mono'}
+      ]},
+      fly: { title:'Fly fishing reel specifications', intro:'Fly reels are matched by line weight, not the spinning-reel 1000/2000/3000 size system.', fields:[
+        {name:'flyReelSize',label:'Fly reel / weight class',options:['#3–4',' #5–6','#7–8','#9–10','#11–12','Other']},
+        {name:'flyLineWeight',label:'Fly line weight',placeholder:'e.g. WF-6-F'},
+        {name:'backing',label:'Backing',placeholder:'e.g. 20 lb Dacron'},
+        {name:'rod',label:'Fly rod weight',options:['#3','#4','#5','#6','#7','#8','#9','#10','#11','#12']},
+        {name:'rodLength',label:'Fly rod length',placeholder:'e.g. 9 ft / 2.7 m'},
+        {name:'leader',label:'Leader',placeholder:'e.g. 9 ft 3X'},
+        {name:'tippet',label:'Tippet',placeholder:'e.g. 4X fluorocarbon'},
+        {name:'line',label:'Line / notes',placeholder:'e.g. floating line'}
+      ]},
+      centerpin: { title:'Centerpin / float reel specifications', intro:'Large-diameter free-spooling reel for float fishing; pair it with a suitable float rod.', fields:[
+        {name:'spoolDiameter',label:'Spool diameter',placeholder:'e.g. 4.5 in / 115 mm'},
+        {name:'lineCapacity',label:'Line capacity',placeholder:'e.g. 150 m of 8 lb'},
+        {name:'retrieve',label:'Retrieve hand',options:['Right','Left','Either']},
+        {name:'rod',label:'Float rod power',options:['L','ML','M','MH']},
+        {name:'rodLength',label:'Rod length',placeholder:'e.g. 13 ft / 4 m'},
+        {name:'line',label:'Main line',placeholder:'e.g. 8 lb mono'},
+        {name:'leader',label:'Leader',placeholder:'e.g. 6 lb fluorocarbon'}
+      ]},
+      handline: { title:'Handline / hand spool specifications', intro:'For line held directly or wound on a hand spool. No rod or reel is required.', fields:[
+        {name:'spoolType',label:'Hand spool type',options:['Plastic hand spool','Wooden hand spool','Handline coil','Direct handline','Other']},
+        {name:'lineCapacity',label:'Line length / capacity',placeholder:'e.g. 100 m'},
+        {name:'line',label:'Main line / strength',placeholder:'e.g. 20 lb mono'},
+        {name:'leader',label:'Leader (optional)',placeholder:'e.g. 30 lb mono'},
+        {name:'sinkerG',label:'Typical sinker weight (g)',type:'number',placeholder:'e.g. 30'},
+        {name:'hookSize',label:'Hook size / type',placeholder:'e.g. 1/0 circle hook'},
+        {name:'notes',label:'Notes',type:'textarea',placeholder:'e.g. target species, rig or handline method'}
+      ]},
+      other: { title:'Other reel / setup specifications', intro:'Use this option for a reel type not listed above, or for a non-standard setup.', fields:[
+        {name:'customType',label:'Reel type / model',placeholder:'Describe your reel'},
+        {name:'reel',label:'Size / capacity',placeholder:'e.g. model, size or line capacity'},
+        {name:'gearRatio',label:'Gear ratio (optional)',placeholder:'e.g. 5.2:1'},
+        {name:'rod',label:'Rod power (optional)',placeholder:'e.g. Medium'},
+        {name:'rodLength',label:'Rod length (optional)',placeholder:'e.g. 7 ft'},
+        {name:'line',label:'Main line',placeholder:'e.g. PE 1.0'},
+        {name:'leader',label:'Leader',placeholder:'e.g. 20 lb fluorocarbon'},
+        {name:'notes',label:'Notes',type:'textarea',placeholder:'Any other useful specifications'}
+      ]}
+    };
+    const profile = profiles[selected] || profiles.spinning;
+    const fieldHtml = f => {
+      const value = esc(gear[f.name] ?? '');
+      if (f.options) return `<label>${f.label}<select name="${f.name}"><option value="">Choose / not set</option>${f.options.map(o => `<option value="${o.trim()}"${gear[f.name] === o.trim() ? ' selected' : ''}>${o.trim()}</option>`).join('')}</select></label>`;
+      if (f.type === 'textarea') return `<label class="gear-notes">${f.label}<textarea name="${f.name}" rows="2" maxlength="300" placeholder="${f.placeholder || ''}">${value}</textarea></label>`;
+      return `<label>${f.label}<input name="${f.name}" type="${f.type || 'text'}"${f.type === 'number' ? ' min="0" step="0.1"' : ' maxlength="60"'} value="${value}" placeholder="${f.placeholder || ''}"></label>`;
+    };
+    return `<section><h2>Your setup</h2><p class="muted">Choose your reel type first. The specifications below change to match the gear you use. Examples are placeholders only.</p><form id="gearForm">
+      <label class="gear-type-select">Reel type<select name="reelType" aria-label="Reel type">${reelTypes.map(([v,n]) => `<option value="${v}"${v === selected ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
+      <div class="gear-profile-heading"><h3>${profile.title}</h3><p class="muted">${profile.intro}</p></div>
+      <div class="gear-fields">${profile.fields.map(fieldHtml).join('')}</div>
+      <button class="primary">Save setup</button><p id="gearMsg" class="muted" role="status"></p></form></section>
+      <section class="gear-guide"><h2>Reel types</h2><p class="muted">Pick the closest match to your equipment. You can change it any time without losing the other saved specifications.</p><ul class="list"><li><div><b>Spinning</b><div class="muted">Open-face reel mounted below the rod.</div></div></li><li><div><b>Baitcasting</b><div class="muted">Low-profile or round reel mounted above the rod.</div></div></li><li><div><b>Conventional / overhead</b><div class="muted">A stronger overhead reel for boat and trolling setups.</div></div></li><li><div><b>Spincast</b><div class="muted">Closed-face reel with a push-button release.</div></div></li><li><div><b>Fly / centerpin</b><div class="muted">Specialist reels for fly and float presentations.</div></div></li><li><div><b>Handline</b><div class="muted">A hand spool or line held directly, without a rod.</div></div></li></ul></section>`;
   };
   const aboutView = () => `<section><h2>Safety</h2><p>Forecasts, wind, waves and tides are estimates for planning a fishing trip. They are not nautical charts or marine warnings. Follow PAGASA advisories and your LGU and BFAR rules.</p></section>
     <section><h2>Privacy</h2><p>No account, ads or tracking. Saved spots, trips and photos stay in this browser. To get a forecast, the location you choose is sent to Open-Meteo. Place search is also sent to Open-Meteo. Opening the map loads tiles from OpenStreetMap and map code from cdnjs, and fonts come from Google Fonts. Those services can see your IP address.</p></section>
@@ -393,7 +495,7 @@
     const d = b.dataset;
     if (b.id === 'themeToggle') {
       themeMode = themeMode === 'system' ? 'light' : themeMode === 'light' ? 'dark' : 'system';
-      store.set('theme', themeMode); applyTheme(); animateThemeWave(); return;
+      store.set('theme', themeMode); const header = document.querySelector('header'); if (header) header.scrollLeft = 0; applyTheme(); animateThemeWave(); return;
     }
     if (b.hasAttribute('data-home')) { tab = 'forecast'; render(); scrollTo(0, 0); }
     else if (d.tab) { tab = d.tab; render(); scrollTo(0, 0); }
@@ -447,7 +549,7 @@
     const f = e.target, v = Object.fromEntries(new FormData(f));
     if (f.id === 'searchForm') { if (v.q.trim().length > 1) search(v.q.trim()); }
     else if (f.id === 'communityProfileForm') { await saveCommunityProfile(f); }
-    else if (f.id === 'gearForm') { gear = v; store.set('gear', gear); $('#gearMsg').textContent = 'Setup saved.'; }
+    else if (f.id === 'gearForm') { gear = { ...gear, ...v, reelType: v.reelType || 'spinning' }; store.set('gear', gear); $('#gearMsg').textContent = 'Setup saved.'; }
     else if (f.id === 'tripForm') {
       const t = new Date(v.when).getTime(), count = Number(v.count), say = s => { $('#tripMsg').textContent = s; };
       if (!Number.isFinite(t) || t > Date.now() + 60e3) return say('Pick a time that has already happened.');
@@ -463,6 +565,7 @@
   document.addEventListener('change', async e => {
     const el = e.target;
     if (el.id === 'depth') { depth = el.value; store.set('depth', depth); render(); }
+    if (el.name === 'reelType' && el.form?.id === 'gearForm') { gear = { ...gear, ...Object.fromEntries(new FormData(el.form)), reelType: el.value }; render(); }
     if (el.id === 'import' && el.files[0]) {
       try {
         const j = JSON.parse(await el.files[0].text());
