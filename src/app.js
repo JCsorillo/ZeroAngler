@@ -152,9 +152,9 @@
     let out = msg ? `<p class="warn" role="status">${esc(msg)}</p>` : '';
     out += `<div class="days">${keys.map((k, i) => { const t = md.hours.find(h => dayKey(h.t) === k).t; return `<button data-day="${i}" aria-pressed="${i === dayIx}">${k === today ? 'Today' : fmt(t, { weekday: 'short' })}<span>${fmt(t, { month: 'short', day: 'numeric' })}</span></button>`; }).join('')}</div>`;
     if (d.hours.some(h => h.storm || h.gust >= 40)) out += '<p class="warn"><b>Rough conditions this day.</b> Storms or gusts of 40 km/h and up are forecast. Check PAGASA before you go.</p>';
-    out += `<section><div class="score"><span class="num">${d.score}</span><div><strong>${Z.verdict(d.score)}</strong><div class="muted">Planning score out of 100, not a chance of catching</div></div></div>
+    out += `<section class="panel-score"><div class="score"><span class="num">${d.score}</span><div><strong>${Z.verdict(d.score)}</strong><div class="muted">Planning score out of 100, not a chance of catching</div></div></div>
       <ul class="windows">${d.windows.map(w => `<li><span>${clock(w.start)} to ${clock(w.end)}</span><span>${w.score}</span></li>`).join('') || '<li>No safe window this day.</li>'}</ul></section>`;
-    out += '<section><h2>Tide</h2>';
+    out += '<section class="panel-tide"><h2>Tide</h2>';
     if (md.hasTide) {
       out += tideSvg(d) + `<div class="tides">${d.exts.map(e => `<div><b>${e.type === 'high' ? 'High' : 'Low'} ${clock(e.t)}</b><span class="muted">${e.h.toFixed(2)} m</span></div>`).join('')}</div>
         <p class="muted">${off ? `Adjusted ${Math.abs(off)} min ${off > 0 ? 'later' : 'earlier'} from your ${obs().length} observation${obs().length > 1 ? 's' : ''}.` : 'Model estimate, not yet checked at this spot.'} Model point is ${far.toFixed(1)} km away. Heights are relative to average sea level. Yellow marks the best windows.</p>
@@ -163,15 +163,16 @@
         <div class="row"><button data-obs="high">It was high tide</button><button data-obs="low">It was low tide</button></div>
         ${obs().length ? '<button data-act="undoObs">Remove last observation</button>' : ''}<p id="obsMsg" class="muted" role="status"></p>`;
     } else out += '<p>No tide data here. This looks inland or the tide service did not answer. Weather and moon times still work.</p>';
-    out += `</section><section><h2>What to tie on</h2><label>Water depth where you cast<select id="depth">${[['shallow', 'Under 2 m'], ['mid', '2 to 5 m'], ['deep', 'Over 5 m']].map(([v, n]) => `<option value="${v}"${v === depth ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
+    out += `</section><section class="panel-rig"><h2>What to tie on</h2><label>Water depth where you cast<select id="depth">${[['shallow', 'Under 2 m'], ['mid', '2 to 5 m'], ['deep', 'Over 5 m']].map(([v, n]) => `<option value="${v}"${v === depth ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
       <p class="tip">Start with a <b>${tip.jig} g jig head</b> and a paddle tail (about ${tip.total} g total).</p>
       <p class="muted">For ${isToday ? 'now' : clock(ref.t)}: ${tip.why.join(', ')}, wind ${Math.round(ref.wind)} km/h. Your rod: ${esc(gear.rod)}, up to ${esc(gear.rodMax)} g.${tip.capped ? ' Reduced to stay within your rod rating.' : ''}</p>
       ${tip.over ? '<p class="warn">Even the lightest jig head with this lure is over your rod rating.</p>' : ''}${tip.windy ? '<p class="warn">Very windy. Casting will be hard and rocks or boats may be unsafe.</p>' : ''}</section>`;
-    out += `<section><h2>Activity by hour</h2><div class="bars">${d.hours.map(h => `<i class="${h.rough ? 'bad' : h.score >= 55 ? 'hi' : ''}" style="height:${h.score}%" title="${clock(h.t)}: ${h.score}"></i>`).join('')}</div><div class="axis"><span>12 am</span><span>6 am</span><span>12 pm</span><span>6 pm</span><span>12 am</span></div>
+    out += `<section class="panel-activity"><h2>Activity by hour</h2><div class="bars">${d.hours.map(h => `<i class="${h.rough ? 'bad' : h.score >= 55 ? 'hi' : ''}" style="height:${h.score}%" title="${clock(h.t)}: ${h.score}"></i>`).join('')}</div><div class="axis"><span>12 am</span><span>6 am</span><span>12 pm</span><span>6 pm</span><span>12 am</span></div>
       <h3>Moon and sun</h3><p>${moon.name}, ${moon.lit}% lit. Sunrise ${d.sun[0] ? clock(d.sun[0]) : 'none'}, sunset ${d.sun[1] ? clock(d.sun[1]) : 'none'}.</p>
       <table>${d.periods.map(p => `<tr><th>${p.kind === 'major' ? 'Major' : 'Minor'}</th><td>${clock(p.start)} to ${clock(p.end)}</td><td>${p.why}</td></tr>`).join('')}</table></section>`;
-    out += `<section><h2>Hourly weather</h2><div class="scroll"><table><tr><th>Time</th><th>Sky</th><th>Temp</th><th>Rain</th><th>Wind km/h</th><th>Gust</th><th>Wave</th></tr>${d.hours.filter(h => !isToday || h.t + Z.HOUR > Date.now()).map(h => `<tr><td>${fmt(h.t, { hour: 'numeric' })}</td><td>${sky(h.code)}</td><td>${Math.round(h.temp)}°</td><td>${h.rain ?? '–'}%</td><td>${Math.round(h.wind)} ${compass(h.dir)}</td><td>${Math.round(h.gust)}</td><td>${h.wave == null ? '–' : h.wave.toFixed(1) + ' m'}</td></tr>`).join('')}</table></div></section>`;
-    out += `<section><h2>Next days</h2><table>${keys.map((k, i) => { const x = dayData(md, k); return `<tr><th>${i === 0 && k === today ? 'Today' : fmt(x.start, { weekday: 'short', day: 'numeric' })}</th><td>${x.score} ${Z.verdict(x.score)}</td><td>${x.windows[0] ? 'Best ' + clock(x.windows[0].start) : 'No safe window'}</td></tr>`; }).join('')}</table></section>`;
+    out += '<section class="panel-map"><h2>Fishing spot map</h2><p class="muted">Explore the selected area, then tap the map to choose a more precise fishing location. Your exact spot stays saved on this device.</p><div class="map-actions"><button class="primary" data-act="map">Open interactive map</button><button data-act="loc">Change area</button></div><div id="map" hidden></div><button class="primary" id="usePin" hidden>Use this pin</button></section>';
+    out += `<section class="panel-weather"><h2>Hourly weather</h2><div class="scroll"><table><tr><th>Time</th><th>Sky</th><th>Temp</th><th>Rain</th><th>Wind km/h</th><th>Gust</th><th>Wave</th></tr>${d.hours.filter(h => !isToday || h.t + Z.HOUR > Date.now()).map(h => `<tr><td>${fmt(h.t, { hour: 'numeric' })}</td><td>${sky(h.code)}</td><td>${Math.round(h.temp)}°</td><td>${h.rain ?? '–'}%</td><td>${Math.round(h.wind)} ${compass(h.dir)}</td><td>${Math.round(h.gust)}</td><td>${h.wave == null ? '–' : h.wave.toFixed(1) + ' m'}</td></tr>`).join('')}</table></div></section>`;
+    out += `<section class="panel-outlook"><h2>Next days</h2><table>${keys.map((k, i) => { const x = dayData(md, k); return `<tr><th>${i === 0 && k === today ? 'Today' : fmt(x.start, { weekday: 'short', day: 'numeric' })}</th><td>${x.score} ${Z.verdict(x.score)}</td><td>${x.windows[0] ? 'Best ' + clock(x.windows[0].start) : 'No safe window'}</td></tr>`; }).join('')}</table></section>`;
     return out;
   }
   function localInput(t) { const d = new Date(t - new Date(t).getTimezoneOffset() * 60e3); return d.toISOString().slice(0, 16); }
@@ -268,7 +269,7 @@
         map.on('click', e => {
           const p = e.latlng.wrap();
           if (pin) pin.remove();
-          pin = L.circleMarker(p, { radius: 9, color: '#d9481c', fillOpacity: .8 }).addTo(map);
+          pin = L.circleMarker(p, { radius: 9, color: '#e46b36', fillColor: '#f6bf4b', fillOpacity: .9 }).addTo(map);
           $('#usePin').hidden = false; $('#usePin').onclick = () => setPlace({ name: 'Pinned spot', lat: p.lat, lon: p.lng });
         });
       }
