@@ -687,3 +687,11 @@ header .brand-row #themeToggle svg{display:block;width:22px;height:22px}
   #view.view-gear>section:has(#gearForm){grid-column:1;grid-row:1;min-width:0;margin:0;align-self:start}
   #view.view-gear>.gear-guide{grid-column:2;grid-row:1;min-width:0;margin:0;align-self:start}
 }
+
+/* Community recovery, retry and moderation details */
+.community-error,.reported-content{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:var(--raise)}
+.reported-content{margin:12px 0;background:var(--wash)}
+.reported-content h3{margin:6px 0}
+.community-actions .danger,.admin-item .danger{border-color:#b94b3a;color:#b94b3a}
+#passwordRecoveryForm{display:grid;gap:12px;max-width:480px}
+#passwordRecoveryForm label{display:grid;gap:6px}
