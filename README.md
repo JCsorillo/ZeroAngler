@@ -19,7 +19,7 @@ The production build creates horizontal, square and circular full-wordmark logo 
 - Curated affiliate products from trusted stores are part of the public-launch scope, subject to merchant-program rules and commercial data licensing.
 - Forecast scores are planning aids, never catch probabilities or safety guarantees.
 
-## Current prototype (v1.3.8)
+## Current prototype (v1.3.9)
 
 The supplied prototype includes:
 - Current-location detection, town/city search, map pin and saved spots.
