@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.4.3 - 2026-12-31
+- Rebuilt Gear as a reel-type-first form with tailored specifications for spinning, baitcasting, conventional, spincast, fly, centerpin and handline setups.
+- Preserved saved gear details when switching reel types and clarified that examples are placeholders.
+- Replaced the theme toggle's font moon glyph with accessible inline SVG icons and reset header horizontal scroll on theme changes.
+- Updated end-to-end coverage for the adaptive Gear form and corrected stale checks that blocked Pages deployment.
+
+# Changelog
+
 ## v1.4.2 - 2026-12-31
 - Redesigned desktop and tablet layouts with responsive bento grids for Forecast, Trips, Community, Gear and About.
 - Rebalanced the Community sign-in hero into a two-column layout and constrained form widths to eliminate large unused areas.
