@@ -48,7 +48,24 @@ with sync_playwright() as p:
     pg.wait_for_selector('text=From 5 trips'); assert pg.locator('img[src=x]').count() == 0
     pg.screenshot(path=shots/'3-trips.png')
     pg.reload(); pg.wait_for_selector('.score'); pg.click('[data-tab=trips]'); pg.wait_for_selector('[data-del]'); assert pg.locator('[data-del]').count() == 5
-    pg.click('[data-tab=gear]'); pg.fill('#g', '14'); assert pg.input_value('#oz') == '0.494'
+    pg.click('[data-tab=gear]')
+    pg.wait_for_selector('#gearForm select[name=reelType]')
+    assert pg.locator('#gearForm select[name=reelType]').input_value() == 'spinning'
+    assert pg.locator('#gearForm [name=rod]').is_visible()
+    pg.select_option('#gearForm [name=reelType]', 'baitcasting')
+    pg.wait_for_selector('#gearForm [name=reelProfile]')
+    assert pg.locator('#gearForm [name=rod]').is_visible()
+    pg.select_option('#gearForm [name=reelType]', 'handline')
+    pg.wait_for_selector('#gearForm [name=spoolType]')
+    assert pg.locator('#gearForm [name=rod]').count() == 0
+    pg.fill('#gearForm [name=line]', '20 lb mono')
+    pg.click('#gearForm button.primary')
+    assert pg.locator('#gearMsg').inner_text() == 'Setup saved.'
+    pg.select_option('#gearForm [name=reelType]', 'spinning')
+    pg.wait_for_selector('#gearForm [name=rod]')
+    pg.fill('#gearForm [name=gearRatio]', '5.2:1')
+    pg.click('#gearForm button.primary')
+    assert pg.locator('#gearMsg').inner_text() == 'Setup saved.'
     with pg.expect_download() as d: pg.click('[data-tab=about]'); pg.click('[data-act=export]')
     assert len(json.loads(pathlib.Path(d.value.path()).read_text())['trips']) == 5
     # offline: cached forecast
