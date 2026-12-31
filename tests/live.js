@@ -3,7 +3,7 @@ require('../src/suncalc.js'); if (!globalThis.SunCalc) globalThis.SunCalc = requ
 require('../src/core.js');
 const assert = require('assert'), Z = globalThis.ZA;
 const spots = [['Iloilo City', 10.6969, 122.5644], ['Carles', 11.57, 123.13]];
-const get = async u => { const r = await fetch(u); assert(r.ok, r.status + ' ' + u); return r.json(); };
+const get = async u => { const r = await fetch(u, { signal: AbortSignal.timeout(20000) }); assert(r.ok, r.status + ' ' + u); return r.json(); };
 const when = t => new Date(t).toLocaleString('en-PH', { timeZone: 'Asia/Manila', dateStyle: 'medium', timeStyle: 'short' });
 (async () => {
   for (const [name, lat, lon] of spots) {
