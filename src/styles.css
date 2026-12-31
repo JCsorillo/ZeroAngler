@@ -45,3 +45,42 @@ dialog{border:1px solid var(--line);border-radius:18px;background:var(--paper);c
 footer{padding:18px 0;font-size:.82rem;color:var(--soft)}footer a,.muted a{color:inherit}[hidden]{display:none!important}
 @media(max-width:420px){.wrap{padding:0 13px}section{padding:16px 14px;margin:12px 0;border-radius:15px}.score .num{font-size:4.3rem}.place{align-items:flex-start}.place>div{flex:1 1 100%}.place button{flex:1 1 auto}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* Responsive bento layout */
+#view:has(>.days){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch;padding-top:14px;padding-bottom:18px}
+#view:has(>.days)>*{min-width:0}
+#view:has(>.days)>.days,#view:has(>.days)>.warn{grid-column:1/-1}
+#view:has(>.days)>section{margin:0;height:100%;min-width:0}
+#view:has(>.days)>.panel-tide,#view:has(>.days)>.panel-weather,#view:has(>.days)>.panel-outlook,#view:has(>.days)>.panel-map{grid-column:1/-1}
+#view:has(>.days) .scroll{max-width:100%}
+#view:has(>.days) .bars{min-width:0}
+.panel-map .map-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#map{height:clamp(220px,34vw,340px);width:100%;border:1px solid var(--line);overflow:hidden}
+#usePin{margin-top:9px}
+#themeToggle{width:40px;height:40px;min-width:40px;min-height:40px;padding:0;border-radius:50%;display:inline-grid;place-items:center;font-size:1.15rem;line-height:1;flex:0 0 40px}
+header .place button[data-act="loc"]{min-height:40px;padding:8px 13px;font-size:.9rem;flex:0 0 auto}
+.brand-logo{display:block;width:min(245px,65vw);height:auto;max-height:88px;object-fit:contain;object-position:left center}
+header h1{line-height:0}
+.days{grid-column:1/-1;margin:0 -2px}
+.days button{min-height:62px}
+@media(min-width:900px){
+#view:has(>.days){grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+#view:has(>.days)>.panel-score{grid-column:span 4}
+#view:has(>.days)>.panel-tide{grid-column:span 8}
+#view:has(>.days)>.panel-rig{grid-column:span 4}
+#view:has(>.days)>.panel-activity{grid-column:span 8}
+#view:has(>.days)>.panel-map{grid-column:span 6}
+#view:has(>.days)>.panel-weather{grid-column:span 6}
+#view:has(>.days)>.panel-outlook{grid-column:1/-1}
+}
+@media(max-width:560px){
+#view:has(>.days){grid-template-columns:minmax(0,1fr);gap:10px;padding-top:10px}
+#view:has(>.days)>*{grid-column:1/-1!important}
+#view:has(>.days)>section{padding:15px 14px;border-radius:15px}
+.place{align-items:center;gap:8px}
+.place>div{flex:1 1 auto;min-width:0}
+header .place button[data-act="loc"]{padding:7px 10px}
+.brand-logo{width:min(220px,62vw);max-height:76px}
+}
+@media(min-width:561px) and (max-width:899px){
+#view:has(>.days)>.panel-tide,#view:has(>.days)>.panel-weather,#view:has(>.days)>.panel-outlook,#view:has(>.days)>.panel-map{grid-column:1/-1}
+}
