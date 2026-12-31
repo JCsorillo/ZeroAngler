@@ -360,3 +360,72 @@ nav[aria-label="Main navigation"] button:not(.home-nav){position:relative;z-inde
 #gearForm input::placeholder{color:var(--soft);opacity:.72}
 #gearForm select:invalid{color:var(--soft)}
 #gearForm input:focus::placeholder{opacity:.45}
+
+ 
+/* Desktop-first responsive bento layouts for each app destination.
+   The phone layout remains a single, readable column. */
+#view.view-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:start;padding-top:18px;padding-bottom:24px}
+#view.view-grid>*{min-width:0;max-width:100%;margin:0}
+#view.view-grid>section{height:100%;padding:clamp(18px,1.7vw,26px);border-radius:20px}
+#view.view-community>.community-auth-panel{grid-column:1/-1;display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.15fr);align-items:center;gap:clamp(24px,4vw,64px);padding:clamp(24px,3vw,42px)}
+.community-auth-panel .community-intro{max-width:48ch}
+.community-auth-panel .community-intro h2{font-size:clamp(2rem,3vw,3rem);max-width:15ch;margin:10px 0 14px}
+.community-auth-panel .community-intro>.muted{font-size:clamp(1rem,1.25vw,1.16rem);line-height:1.65}
+.community-auth-panel .community-auth{width:100%;max-width:none;margin:0;padding:clamp(18px,2vw,28px);border:1px solid #ffffff25;border-radius:18px;background:#ffffff0b;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+.community-auth-panel .community-auth label{min-width:0;margin:0}
+.community-auth-panel .community-auth label input{min-width:0;min-height:48px}
+.community-auth-panel .community-actions,.community-auth-panel #communityMsg{grid-column:1/-1}
+.community-auth-panel .community-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.community-auth-panel .community-actions button{width:100%;min-width:0;min-height:48px}
+#view.view-community>.community-hero:not(.community-auth-panel){grid-column:1/-1}
+#view.view-community>.community-compose{grid-column:span 5}
+#view.view-community>.community-feed{grid-column:span 7}
+#view.view-community>.community-empty{grid-column:1/-1;min-height:220px;display:grid;align-content:center;justify-items:center}
+#view.view-community .community-compose form{max-width:none}
+#view.view-community .community-feed .community-post{padding:18px 0}
+#view.view-community .community-feed .community-post:first-of-type{border-top:0}
+#view.view-trips>section:nth-child(1){grid-column:span 5}
+#view.view-trips>section:nth-child(2){grid-column:span 7}
+#view.view-trips>section:nth-child(3){grid-column:1/-1}
+#view.view-trips #tripForm{display:grid;gap:12px}
+#view.view-trips #tripForm>.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#view.view-trips #tripForm>label{min-width:0}
+#view.view-trips #tripForm button.primary{width:100%;min-height:50px}
+#view.view-trips .insight-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#view.view-trips .insight{min-width:0;padding:13px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--wash) 35%,var(--raise))}
+#view.view-gear>section:first-child{grid-column:span 7}
+#view.view-gear>.gear-guide{grid-column:span 5}
+#view.view-gear .gear-guide .list li{justify-content:flex-start}
+#view.view-about>section{grid-column:span 6}
+#view.view-admin>section{grid-column:span 4}
+#view.view-admin>section:first-child{grid-column:1/-1}
+#view.view-admin .community-actions{display:flex;flex-wrap:wrap}
+#view.view-admin .community-actions button{flex:1 1 120px}
+@media(min-width:1500px){
+  #view.view-grid{gap:20px}
+  #view.view-grid>section{padding:28px}
+  #view.view-community>.community-auth-panel{grid-template-columns:minmax(340px,.9fr) minmax(0,1.1fr)}
+}
+@media(min-width:761px) and (max-width:1050px){
+  #view.view-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:13px}
+  #view.view-community>.community-auth-panel{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px}
+  #view.view-community>.community-compose{grid-column:span 3}
+  #view.view-community>.community-feed{grid-column:span 3}
+  #view.view-trips>section:nth-child(1),#view.view-trips>section:nth-child(2){grid-column:span 3}
+  #view.view-gear>section:first-child,#view.view-gear>.gear-guide{grid-column:span 3}
+  #view.view-about>section{grid-column:span 3}
+  #view.view-admin>section{grid-column:span 3}
+}
+@media(max-width:760px){
+  #view.view-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding-top:10px;padding-bottom:18px}
+  #view.view-grid>*{grid-column:1/-1!important;min-width:0}
+  #view.view-grid>section{padding:15px 14px;border-radius:15px}
+  #view.view-community>.community-auth-panel{display:block;padding:18px 16px}
+  .community-auth-panel .community-intro h2{font-size:1.8rem}
+  .community-auth-panel .community-auth{display:block;padding:0;border:0;background:transparent;margin-top:18px}
+  .community-auth-panel .community-auth label{margin:10px 0}
+  .community-auth-panel .community-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  #view.view-trips #tripForm>.row{grid-template-columns:minmax(0,1fr)}
+  #view.view-trips .insight-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:420px){.community-auth-panel .community-actions{grid-template-columns:minmax(0,1fr)}}
