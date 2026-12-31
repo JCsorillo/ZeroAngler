@@ -252,3 +252,7 @@ nav[aria-label="Main navigation"] .home-nav[aria-current="page"]{background:line
 nav[aria-label="Main navigation"] .home-nav:hover{transform:translateY(-15px) scale(1.035)}
 nav[aria-label="Main navigation"] #adminNav{grid-column:5}
 @media(max-width:380px){nav[aria-label="Main navigation"] button{font-size:.62rem}nav[aria-label="Main navigation"] .nav-icon{width:19px;height:19px;flex-basis:19px}nav[aria-label="Main navigation"] .home-nav{width:57px;height:57px;min-height:57px}}
+
+/* Give the dark/navy fish mark a bright, clean contrast surface in the header. */
+header .brand-row h1{display:flex;align-items:center;background:rgba(234,244,245,.94);padding:4px 10px;border-radius:13px;box-shadow:0 5px 18px rgba(0,20,35,.12)}
+header .brand-row .brand-logo{display:block}

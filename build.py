@@ -22,7 +22,7 @@ shutil.copy(logo_path, dist/'logo-horizontal.svg')
 def svg_doc(view, children, label):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{view}" role="img" aria-label="{label}">{children}</svg>'
 
-square_children = '<defs><linearGradient id="sea" x2="1" y2="1"><stop stop-color="#052c43"/><stop offset="1" stop-color="#087b83"/></linearGradient></defs><rect width="512" height="512" rx="92" fill="url(#sea)"/><g transform="translate(18 187) scale(.432)">'
+square_children = '<defs><linearGradient id="sea" x2="1" y2="1"><stop stop-color="#052c43"/><stop offset="1" stop-color="#087b83"/></linearGradient></defs><rect width="512" height="512" rx="92" fill="url(#sea)"/><g transform="translate(58 198) scale(.36)">'
 circle_children = '<defs><linearGradient id="sea" x2="1" y2="1"><stop stop-color="#052c43"/><stop offset="1" stop-color="#087b83"/></linearGradient></defs><circle cx="256" cy="256" r="250" fill="url(#sea)"/><circle cx="256" cy="256" r="242" fill="none" stroke="#8bd8d6" stroke-opacity=".45" stroke-width="3"/><g transform="translate(52 197) scale(.371)">'
 for child in list(logo_root):
     if child.tag != ns+'title':
@@ -38,7 +38,7 @@ def svg_png(svg, width, height):
     raw = cairosvg.svg2png(bytestring=svg.encode(), output_width=width, output_height=height)
     return Image.open(io.BytesIO(raw)).convert('RGBA')
 
-def gradient_canvas(size, top=(4,42,61), bottom=(8,91,104)):
+def gradient_canvas(size, top=(245,250,250), bottom=(204,233,235)):
     w,h = size
     im = Image.new('RGBA', size)
     px = im.load()
@@ -65,12 +65,12 @@ except OSError:
     font = ImageFont.load_default()
 tagline = 'FISH SMARTER. RESPECT THE WATER.'
 bbox = draw.textbbox((0,0),tagline,font=font)
-draw.text(((1200-(bbox[2]-bbox[0]))/2,432),tagline,font=font,fill='#e5f4f5')
+draw.text(((1200-(bbox[2]-bbox[0]))/2,432),tagline,font=font,fill='#174454')
 draw.rounded_rectangle((520,490,680,496),radius=3,fill='#f1b33e')
 og.convert('RGB').save(dist/'og-zeroangler.png',quality=95,optimize=True)
 
 # Square social preview keeps the full fish and wordmark comfortably inside the frame.
-social = gradient_canvas((1080,1080),top=(4,42,61),bottom=(9,105,113))
+social = gradient_canvas((1080,1080),top=(245,250,250),bottom=(204,233,235))
 social_w, social_h = 790,229
 social.alpha_composite(svg_png(logo_svg,social_w,social_h),((1080-social_w)//2,365))
 draw = ImageDraw.Draw(social)
