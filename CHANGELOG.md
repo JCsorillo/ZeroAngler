@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.4.0 - 2026-12-31
+- Added selectable reel types: spinning, baitcasting, conventional/overhead, spincast and other.
+- Kept existing saved reel sizes and gear settings compatible.
+- Removed an unintended `>` character between the fishing-intelligence and trips cards.
+- Hardened form and textarea sizing for Chrome on Android to prevent notes fields and file inputs from overflowing their cards.
+- Refreshed the service-worker cache and generated site bundle.
+
+
 ## v1.3.9 - 2026-12-31
 - Fix the community profile setup form, which previously had no submit handler.
 - Validate username and display name, show actionable save errors, and confirm profile persistence.
