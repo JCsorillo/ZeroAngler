@@ -57,17 +57,122 @@ dialog{border:1px solid var(--line);border-radius:18px;background:var(--paper);c
 #map{height:260px;border-radius:12px;margin-top:9px;background:var(--wash)}.list{list-style:none;padding:0}.list li{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:9px 0}.list button.pick{flex:1;text-align:left}.list img{width:58px;height:58px;object-fit:cover;border-radius:10px}.list li>div{flex:1;min-width:0;overflow-wrap:anywhere}
 footer{padding:18px 0;font-size:.82rem;color:var(--soft)}footer a,.muted a{color:inherit}[hidden]{display:none!important}
 @media(max-width:420px){.wrap{padding:0 13px}section{padding:16px 14px;margin:12px 0;border-radius:15px}.score .num{font-size:4.3rem}.place{align-items:flex-start}.place>div{flex:1 1 100%}.place button{flex:1 1 auto}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}</style>
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* Responsive bento layout */
+#view:has(>.days){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch;padding-top:14px;padding-bottom:18px}
+#view:has(>.days)>*{min-width:0}
+#view:has(>.days)>.days,#view:has(>.days)>.warn{grid-column:1/-1}
+#view:has(>.days)>section{margin:0;height:100%;min-width:0}
+#view:has(>.days)>.panel-tide,#view:has(>.days)>.panel-weather,#view:has(>.days)>.panel-outlook,#view:has(>.days)>.panel-map{grid-column:1/-1}
+#view:has(>.days) .scroll{max-width:100%}
+#view:has(>.days) .bars{min-width:0}
+.panel-map .map-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#map{height:clamp(220px,34vw,340px);width:100%;border:1px solid var(--line);overflow:hidden}
+#usePin{margin-top:9px}
+#themeToggle{width:40px;height:40px;min-width:40px;min-height:40px;padding:0;border-radius:50%;display:inline-grid;place-items:center;font-size:1.15rem;line-height:1;flex:0 0 40px}
+header .place button[data-act="loc"]{min-height:40px;padding:8px 13px;font-size:.9rem;flex:0 0 auto}
+.brand-logo{display:block;width:min(245px,65vw);height:auto;max-height:88px;object-fit:contain;object-position:left center}
+header h1{line-height:0}
+.days{grid-column:1/-1;margin:0 -2px}
+.days button{min-height:62px}
+@media(min-width:900px){
+#view:has(>.days){grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+#view:has(>.days)>.panel-score{grid-column:span 4}
+#view:has(>.days)>.panel-tide{grid-column:span 8}
+#view:has(>.days)>.panel-rig{grid-column:span 4}
+#view:has(>.days)>.panel-activity{grid-column:span 8}
+#view:has(>.days)>.panel-map{grid-column:span 6}
+#view:has(>.days)>.panel-weather{grid-column:span 6}
+#view:has(>.days)>.panel-outlook{grid-column:1/-1}
+}
+@media(max-width:560px){
+#view:has(>.days){grid-template-columns:minmax(0,1fr);gap:10px;padding-top:10px}
+#view:has(>.days)>*{grid-column:1/-1!important}
+#view:has(>.days)>section{padding:15px 14px;border-radius:15px}
+.place{align-items:center;gap:8px}
+.place>div{flex:1 1 auto;min-width:0}
+header .place button[data-act="loc"]{padding:7px 10px}
+.brand-logo{width:min(220px,62vw);max-height:76px}
+}
+@media(min-width:561px) and (max-width:899px){
+#view:has(>.days)>.panel-tide,#view:has(>.days)>.panel-weather,#view:has(>.days)>.panel-outlook,#view:has(>.days)>.panel-map{grid-column:1/-1}
+}
+
+/* Give the bento canvas room to breathe on desktop while retaining compact phone gutters. */
+.wrap{max-width:1320px;padding-left:clamp(14px,2vw,28px);padding-right:clamp(14px,2vw,28px)}
+#view:has(>.days){grid-auto-flow:dense}
+@media(max-width:560px){.wrap{padding-left:13px;padding-right:13px}}
+
+/* Structure-matched skeleton loading */
+.sk-card{overflow:hidden;min-width:0;min-height:150px;animation:none!important}
+.sk-wide{grid-column:1/-1}
+.sk-heading{height:19px;width:38%;max-width:180px;margin-bottom:20px;border-radius:7px;background:var(--wash);color:transparent;position:relative;overflow:hidden}
+.sk-line,.sk-score i,.sk-days i,.sk-chart i,.sk-map i{display:block;background:var(--wash);border-radius:8px;position:relative;overflow:hidden}
+.sk-line{height:11px;margin:13px 0;width:100%}.sk-line.w90{width:90%}.sk-line.w85{width:85%}.sk-line.w70{width:70%}.sk-line.w55{width:55%}.sk-line.w45{width:45%}
+.sk-score{display:flex;align-items:center;gap:18px;margin:6px 0 16px}.sk-score>i{width:76px;height:76px;border-radius:16px}.sk-score div{flex:1}.sk-score div i{height:12px;width:80%;margin:9px 0}.sk-score div i+i{width:52%}
+.sk-chart{height:120px;display:flex;align-items:flex-end;gap:7px;padding:10px 4px 0}.sk-chart i{flex:1;height:var(--sk-h,45%);border-radius:5px 5px 2px 2px}.sk-chart i:nth-child(3n){height:78%}.sk-chart i:nth-child(3n + 1){height:38%}.sk-chart i:nth-child(4n){height:58%}
+.sk-map{height:150px;background:var(--wash);border-radius:12px;position:relative;overflow:hidden}.sk-map i{position:absolute;width:12px;height:12px;border:3px solid var(--raise);border-radius:50%;left:54%;top:44%;background:var(--water)}
+.sk-heading:after,.sk-line:after,.sk-score i:after,.sk-days i:after,.sk-chart i:after,.sk-map:after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);animation:sk-shimmer 1.45s ease-in-out infinite}
+@keyframes sk-shimmer{100%{transform:translateX(100%)}}
+.sk-days{display:flex;gap:8px;overflow:hidden;padding:12px 0 16px}.sk-days i{height:60px;flex:1;min-width:48px;border-radius:12px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.intel-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
+.intel-summary>div{background:var(--wash);border-radius:13px;padding:12px;min-width:0}
+.intel-summary b{display:block;font:700 1.7rem "Barlow Condensed",sans-serif;color:var(--water)}
+.intel-summary span{display:block;font-size:.78rem;color:var(--soft);line-height:1.25}
+.compare-list{list-style:none;padding:0;margin:10px 0}.compare-list li{padding:10px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.compare-list li span{color:var(--soft);font-size:.86rem}
+@media(prefers-reduced-motion:reduce){.sk-heading:after,.sk-line:after,.sk-score i:after,.sk-days i:after,.sk-chart i:after,.sk-map:after{animation:none;transform:none;opacity:.25}}
+@media(max-width:560px){.sk-card{min-height:132px}.intel-summary{gap:6px}.intel-summary>div{padding:10px 8px}}
+
+/* Keep the loading canvas on the same bento rails as its finished dashboard. */
+#view:has(>.sk-days){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch;padding-top:14px;padding-bottom:18px}
+#view:has(>.sk-days)>.sk-days,#view:has(>.sk-days)>.sr-only{grid-column:1/-1}
+#view:has(>.sk-days)>.sk-card{margin:0;height:100%;min-width:0}
+#view:has(>.sk-days)>.sk-card.sk-wide{grid-column:1/-1}
+@media(min-width:900px){#view:has(>.sk-days){grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}#view:has(>.sk-days)>.sk-card{grid-column:span 4}#view:has(>.sk-days)>.sk-card.sk-wide{grid-column:span 8}}
+@media(max-width:560px){#view:has(>.sk-days){grid-template-columns:minmax(0,1fr);gap:10px;padding-top:10px}#view:has(>.sk-days)>.sk-card{grid-column:1/-1!important}}
+
+/* Compact mobile header and first-screen forecast layout */
+@media(max-width:760px){
+  header{padding:10px 0 12px}
+  header h1 .brand-logo{width:min(230px,54vw);max-height:66px}
+  .place{margin-top:7px;gap:7px;flex-wrap:nowrap;align-items:center}
+  .place>div{flex:1 1 auto;min-width:0}
+  .place b{font-size:1rem}
+  .place small{font-size:.78rem}
+  header .place button{min-height:40px;padding:7px 10px;font-size:.88rem}
+  header .place #themeToggle{width:36px;height:36px;min-width:36px;min-height:36px;flex:0 0 36px;padding:0}
+  #view:has(>.days){grid-template-columns:minmax(0,1fr);gap:10px;padding-top:9px}
+  #view:has(>.days)>*{grid-column:1/-1!important}
+  #view:has(>.days)>section{padding:14px;margin:0;border-radius:15px}
+  #view:has(>.days)>.panel-score{min-height:0}
+  .score{align-items:center;gap:10px}
+  .score .num{font-size:3.6rem}
+  .score strong{font-size:1.12rem}
+  .windows li{padding:7px 0;font-size:.94rem}
+  .days{padding:8px 0 3px}
+  .days button{min-width:64px;min-height:54px;padding:7px 8px}
+  .warn{padding:10px 12px;margin:9px 0;font-size:.92rem}
+  nav button{min-height:48px;font-size:.92rem}
+  body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+}
+@media(max-width:420px){
+  header h1 .brand-logo{width:min(205px,58vw);max-height:59px}
+  .place{gap:5px}
+  header .place button[data-act="loc"]{padding:6px 8px;font-size:.82rem}
+  .score .num{font-size:3.25rem}
+}
+</style>
 </head>
 <body>
-<header><div class="wrap"><h1>ZeroAngler</h1>
-<div class="place"><div><b id="placeName"></b><small id="placeSub"></small></div><button id="themeToggle" type="button" aria-label="Change color theme">◐ Auto</button><button data-act="loc">Change location</button></div></div></header>
+<header><div class="wrap"><h1><img class="brand-logo" src="zeroangler-logo.svg" alt="ZeroAngler"></h1>
+<div class="place"><div><b id="placeName"></b><small id="placeSub"></small></div><button id="themeToggle" type="button" aria-label="Change color theme">◐</button><button data-act="loc">Change location</button></div></div></header>
 <main class="wrap" id="view"></main>
 <dialog id="locDlg" aria-label="Choose location">
   <div class="row"><button class="primary" data-act="detect">Use my location</button><button data-act="close">Close</button></div>
   <form id="searchForm"><h3>Search a town or city</h3><div class="row"><input name="q" placeholder="Carles" aria-label="Place name"><button>Search</button></div></form>
   <ul class="list" id="results"></ul>
-  <h3>Or pin the exact spot</h3><button data-act="map">Open map</button><div id="map" hidden></div><button class="primary" id="usePin" hidden>Use this pin</button>
   <h3>Saved spots</h3><ul class="list" id="spots"></ul>
   <label>Save current location as<input id="spotName" maxlength="60"></label><button data-act="save">Save spot</button>
   <p id="locMsg" class="muted" role="status"></p>
@@ -546,24 +651,22 @@ else window.SunCalc = SunCalc;
     return { jig, total, why, capped: jig < wanted, over: total > rodMax, windy: wind >= 30 || gust >= 40 };
   }
 
-  /* Catch patterns across trips that have saved conditions. */
+  /* Personal fishing intelligence: descriptive associations, never causal claims. */
   function patterns(trips) {
-    const usable = trips.filter(t => t.cond);
+    const usable = trips.filter(t => t && Number.isFinite(t.count) && t.count >= 0 && t.cond);
     const group = key => {
       const g = {};
-      for (const t of usable) {
-        const k = key(t.cond); if (!k) continue;
-        g[k] = g[k] || { key: k, trips: 0, withFish: 0, fish: 0 };
-        g[k].trips++; g[k].fish += t.count; if (t.count > 0) g[k].withFish++;
+      for (const t of usable) { const k = key(t); if (!k) continue;
+        g[k] = g[k] || { key: k, trips: 0, withFish: 0, fish: 0, zero: 0 };
+        g[k].trips++; g[k].fish += t.count; if (t.count > 0) g[k].withFish++; else g[k].zero++;
       }
-      return Object.values(g).sort((a, b) => b.withFish / b.trips - a.withFish / a.trips);
+      return Object.values(g).map(x => ({ ...x, rate: Math.round(100*x.withFish/x.trips), average: Math.round(10*x.fish/x.trips)/10, evidence: x.trips >= 10 ? 'Larger sample' : x.trips >= 5 ? 'Early pattern' : 'Small sample' })).sort((a,b) => b.rate-a.rate || b.trips-a.trips);
     };
-    return {
-      n: usable.length,
-      tide: group(c => c.stage),
-      wind: group(c => c.wind == null ? null : c.wind < 14 ? 'light' : c.wind < 25 ? 'moderate' : 'strong'),
-      moon: group(c => c.moon)
-    };
+    const windBand = c => c == null ? null : c < 10 ? 'Calm (<10 km/h)' : c < 20 ? 'Light (10–19 km/h)' : c < 30 ? 'Moderate (20–29 km/h)' : 'Strong (30+ km/h)';
+    const groups = { tide:group(t=>t.cond.stage), depth:group(t=>t.cond.depth), wind:group(t=>windBand(t.cond.wind)), moon:group(t=>t.cond.moon), weather:group(t=>t.cond.weather), approach:group(t=>t.approach||t.cond.approach), method:group(t=>t.method||t.cond.method), lure:group(t=>t.lure&&t.lure.trim()), spot:group(t=>t.spot) };
+    const comparisons = Object.entries(groups).flatMap(([dimension,rows]) => rows.filter(x=>x.trips>=3&&x.withFish>0&&x.zero>0).map(x=>({dimension,...x}))).sort((a,b)=>b.rate-a.rate||b.trips-a.trips).slice(0,6);
+    const fish = usable.reduce((n,t)=>n+t.count,0), withFish = usable.filter(t=>t.count>0).length;
+    return { n:usable.length, fish, zero:usable.filter(t=>t.count===0).length, withFish, successRate:usable.length?Math.round(100*withFish/usable.length):0, averageFish:usable.length?Math.round(10*fish/usable.length)/10:0, ...groups, comparisons };
   }
 
   root.ZA = { HOUR, DAY, km, extremes, heightAt, observe, offsetOf, stage, solunar, moonInfo, scoreHours, bestWindows, dayScore, verdict, rigTip, patterns };
@@ -572,7 +675,7 @@ else window.SunCalc = SunCalc;
 <script>/* ZeroAngler UI */
 (function () {
   'use strict';
-  const Z = window.ZA, VERSION = '1.0.0';
+  const Z = window.ZA, VERSION = '1.2.1';
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -583,7 +686,7 @@ else window.SunCalc = SunCalc;
     set(k, v) { mem[k] = v; try { localStorage.setItem('za.' + k, JSON.stringify(v)); } catch { /* storage blocked or full: keep in memory */ } }
   };
   let themeMode = store.get('theme', 'system');
-  const themeLabel = () => themeMode === 'system' ? '◐ Auto' : themeMode === 'light' ? '☀ Light' : '☾ Dark';
+  const themeLabel = () => themeMode === 'system' ? '◐' : themeMode === 'light' ? '☀' : '☾';
   function applyTheme() {
     if (themeMode === 'system') document.documentElement.removeAttribute('data-theme');
     else document.documentElement.dataset.theme = themeMode;
@@ -615,7 +718,7 @@ else window.SunCalc = SunCalc;
   let spots = store.get('spots', []);
   let gear = store.get('gear', { rod: 'ML', rodMax: 18, reel: '3000', line: 'PE 0.8', leader: '20 lb fluoro', lureG: 3 });
   let depth = store.get('depth', 'shallow');
-  let data = null, dayIx = 0, loadSeq = 0, msg = '';
+  let data = null, dayIx = 0, loadSeq = 0, msg = '', loadingForecast = false;
 
   const spotNear = p => spots.find(s => Z.km(s, p) <= 1);
   const obs = () => (spotNear(place) || {}).obs || [];
@@ -636,7 +739,7 @@ else window.SunCalc = SunCalc;
     const seq = ++loadSeq, at = { ...place };
     const q = `latitude=${at.lat}&longitude=${at.lon}&timezone=auto&timeformat=unixtime&past_days=7`;
     const key = `cache.${at.lat.toFixed(3)},${at.lon.toFixed(3)}`;
-    msg = 'Loading forecast…'; data = null; render();
+    msg = 'Loading forecast…'; data = null; loadingForecast = true; render();
     try {
       const [w, m] = await Promise.all([
         getJson(`https://api.open-meteo.com/v1/forecast?${q}&forecast_days=7&hourly=temperature_2m,precipitation_probability,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m`),
@@ -644,11 +747,11 @@ else window.SunCalc = SunCalc;
       ]);
       const fresh = { fetched: Date.now(), tz: w.timezone, weather: w.hourly, marine: m && m.hourly, model: m && { lat: m.latitude, lon: m.longitude } };
       if (seq !== loadSeq) return;
-      data = fresh; msg = '';
+      data = fresh; msg = ''; loadingForecast = false;
       store.set(key, fresh);
     } catch {
       if (seq !== loadSeq) return;
-      data = store.get(key, null);
+      data = store.get(key, null); loadingForecast = false;
       msg = data ? 'No connection. Showing the forecast saved on ' + fmt(data.fetched, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + '.'
                  : 'Could not load the forecast. Check your connection, then tap Retry.';
     }
@@ -705,8 +808,16 @@ else window.SunCalc = SunCalc;
     return s + '</svg>';
   }
 
+  function skeletonCard(title, type = "lines") {
+    const body = type === "score" ? '<div class="sk-score"><i></i><div><i></i><i></i></div></div><div class="sk-line w70"></div><div class="sk-line w45"></div>' : type === "chart" ? '<div class="sk-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sk-line w85"></div>' : type === "map" ? '<div class="sk-map"><i></i></div><div class="sk-line w55"></div>' : '<div class="sk-line w90"></div><div class="sk-line w70"></div><div class="sk-line w45"></div>';
+    return '<section class="sk-card ' + (type === "chart" ? "sk-wide" : "") + '" aria-hidden="true"><div class="sk-heading">' + title + '</div>' + body + '</section>';
+  }
+  function forecastSkeleton() {
+    return '<div class="sk-days" aria-hidden="true">' + Array.from({length:6},()=>"<i></i>").join("") + '</div><p class="sr-only" role="status">Loading forecast, tide, fishing windows, and weather.</p>' + skeletonCard("Fishing outlook","score") + skeletonCard("Tide forecast","chart") + skeletonCard("Suggested setup") + skeletonCard("Hourly activity","chart") + skeletonCard("Fishing spot map","map") + skeletonCard("Hourly weather") + skeletonCard("Next days");
+  }
+  function tripsSkeleton() { return '<p class="sr-only" role="status">Loading your fishing journal and personal insights.</p>' + skeletonCard("Trip log") + skeletonCard("Your fishing intelligence","chart") + skeletonCard("Recent trips"); }
   function forecastView() {
-    if (!data) return `<section><p role="status">${esc(msg)}</p>${msg.startsWith('Could') ? '<button class="primary" data-act="retry">Retry</button>' : ''}</section>`;
+    if (!data) return loadingForecast ? forecastSkeleton() : `<section><p role="status">${esc(msg)}</p>${msg.startsWith('Could') ? '<button class="primary" data-act="retry">Retry</button>' : ''}</section>`;
     const md = model(), today = dayKey(Date.now());
     const keys = [...new Set(md.hours.map(h => dayKey(h.t)))].filter(k => {
       const t = md.hours.find(h => dayKey(h.t) === k).t; return k === today || t > Date.now();
@@ -723,9 +834,9 @@ else window.SunCalc = SunCalc;
     let out = msg ? `<p class="warn" role="status">${esc(msg)}</p>` : '';
     out += `<div class="days">${keys.map((k, i) => { const t = md.hours.find(h => dayKey(h.t) === k).t; return `<button data-day="${i}" aria-pressed="${i === dayIx}">${k === today ? 'Today' : fmt(t, { weekday: 'short' })}<span>${fmt(t, { month: 'short', day: 'numeric' })}</span></button>`; }).join('')}</div>`;
     if (d.hours.some(h => h.storm || h.gust >= 40)) out += '<p class="warn"><b>Rough conditions this day.</b> Storms or gusts of 40 km/h and up are forecast. Check PAGASA before you go.</p>';
-    out += `<section><div class="score"><span class="num">${d.score}</span><div><strong>${Z.verdict(d.score)}</strong><div class="muted">Planning score out of 100, not a chance of catching</div></div></div>
+    out += `<section class="panel-score"><div class="score"><span class="num">${d.score}</span><div><strong>${Z.verdict(d.score)}</strong><div class="muted">Planning score out of 100, not a chance of catching</div></div></div>
       <ul class="windows">${d.windows.map(w => `<li><span>${clock(w.start)} to ${clock(w.end)}</span><span>${w.score}</span></li>`).join('') || '<li>No safe window this day.</li>'}</ul></section>`;
-    out += '<section><h2>Tide</h2>';
+    out += '<section class="panel-tide"><h2>Tide</h2>';
     if (md.hasTide) {
       out += tideSvg(d) + `<div class="tides">${d.exts.map(e => `<div><b>${e.type === 'high' ? 'High' : 'Low'} ${clock(e.t)}</b><span class="muted">${e.h.toFixed(2)} m</span></div>`).join('')}</div>
         <p class="muted">${off ? `Adjusted ${Math.abs(off)} min ${off > 0 ? 'later' : 'earlier'} from your ${obs().length} observation${obs().length > 1 ? 's' : ''}.` : 'Model estimate, not yet checked at this spot.'} Model point is ${far.toFixed(1)} km away. Heights are relative to average sea level. Yellow marks the best windows.</p>
@@ -734,15 +845,16 @@ else window.SunCalc = SunCalc;
         <div class="row"><button data-obs="high">It was high tide</button><button data-obs="low">It was low tide</button></div>
         ${obs().length ? '<button data-act="undoObs">Remove last observation</button>' : ''}<p id="obsMsg" class="muted" role="status"></p>`;
     } else out += '<p>No tide data here. This looks inland or the tide service did not answer. Weather and moon times still work.</p>';
-    out += `</section><section><h2>What to tie on</h2><label>Water depth where you cast<select id="depth">${[['shallow', 'Under 2 m'], ['mid', '2 to 5 m'], ['deep', 'Over 5 m']].map(([v, n]) => `<option value="${v}"${v === depth ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
+    out += `</section><section class="panel-rig"><h2>What to tie on</h2><label>Water depth where you cast<select id="depth">${[['shallow', 'Under 2 m'], ['mid', '2 to 5 m'], ['deep', 'Over 5 m']].map(([v, n]) => `<option value="${v}"${v === depth ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
       <p class="tip">Start with a <b>${tip.jig} g jig head</b> and a paddle tail (about ${tip.total} g total).</p>
       <p class="muted">For ${isToday ? 'now' : clock(ref.t)}: ${tip.why.join(', ')}, wind ${Math.round(ref.wind)} km/h. Your rod: ${esc(gear.rod)}, up to ${esc(gear.rodMax)} g.${tip.capped ? ' Reduced to stay within your rod rating.' : ''}</p>
       ${tip.over ? '<p class="warn">Even the lightest jig head with this lure is over your rod rating.</p>' : ''}${tip.windy ? '<p class="warn">Very windy. Casting will be hard and rocks or boats may be unsafe.</p>' : ''}</section>`;
-    out += `<section><h2>Activity by hour</h2><div class="bars">${d.hours.map(h => `<i class="${h.rough ? 'bad' : h.score >= 55 ? 'hi' : ''}" style="height:${h.score}%" title="${clock(h.t)}: ${h.score}"></i>`).join('')}</div><div class="axis"><span>12 am</span><span>6 am</span><span>12 pm</span><span>6 pm</span><span>12 am</span></div>
+    out += `<section class="panel-activity"><h2>Activity by hour</h2><div class="bars">${d.hours.map(h => `<i class="${h.rough ? 'bad' : h.score >= 55 ? 'hi' : ''}" style="height:${h.score}%" title="${clock(h.t)}: ${h.score}"></i>`).join('')}</div><div class="axis"><span>12 am</span><span>6 am</span><span>12 pm</span><span>6 pm</span><span>12 am</span></div>
       <h3>Moon and sun</h3><p>${moon.name}, ${moon.lit}% lit. Sunrise ${d.sun[0] ? clock(d.sun[0]) : 'none'}, sunset ${d.sun[1] ? clock(d.sun[1]) : 'none'}.</p>
       <table>${d.periods.map(p => `<tr><th>${p.kind === 'major' ? 'Major' : 'Minor'}</th><td>${clock(p.start)} to ${clock(p.end)}</td><td>${p.why}</td></tr>`).join('')}</table></section>`;
-    out += `<section><h2>Hourly weather</h2><div class="scroll"><table><tr><th>Time</th><th>Sky</th><th>Temp</th><th>Rain</th><th>Wind km/h</th><th>Gust</th><th>Wave</th></tr>${d.hours.filter(h => !isToday || h.t + Z.HOUR > Date.now()).map(h => `<tr><td>${fmt(h.t, { hour: 'numeric' })}</td><td>${sky(h.code)}</td><td>${Math.round(h.temp)}°</td><td>${h.rain ?? '–'}%</td><td>${Math.round(h.wind)} ${compass(h.dir)}</td><td>${Math.round(h.gust)}</td><td>${h.wave == null ? '–' : h.wave.toFixed(1) + ' m'}</td></tr>`).join('')}</table></div></section>`;
-    out += `<section><h2>Next days</h2><table>${keys.map((k, i) => { const x = dayData(md, k); return `<tr><th>${i === 0 && k === today ? 'Today' : fmt(x.start, { weekday: 'short', day: 'numeric' })}</th><td>${x.score} ${Z.verdict(x.score)}</td><td>${x.windows[0] ? 'Best ' + clock(x.windows[0].start) : 'No safe window'}</td></tr>`; }).join('')}</table></section>`;
+    out += '<section class="panel-map"><h2>Fishing spot map</h2><p class="muted">Explore the selected area, then tap the map to choose a more precise fishing location. Your exact spot stays saved on this device.</p><div class="map-actions"><button class="primary" data-act="map">Open interactive map</button><button data-act="loc">Change area</button></div><div id="map" hidden></div><button class="primary" id="usePin" hidden>Use this pin</button></section>';
+    out += `<section class="panel-weather"><h2>Hourly weather</h2><div class="scroll"><table><tr><th>Time</th><th>Sky</th><th>Temp</th><th>Rain</th><th>Wind km/h</th><th>Gust</th><th>Wave</th></tr>${d.hours.filter(h => !isToday || h.t + Z.HOUR > Date.now()).map(h => `<tr><td>${fmt(h.t, { hour: 'numeric' })}</td><td>${sky(h.code)}</td><td>${Math.round(h.temp)}°</td><td>${h.rain ?? '–'}%</td><td>${Math.round(h.wind)} ${compass(h.dir)}</td><td>${Math.round(h.gust)}</td><td>${h.wave == null ? '–' : h.wave.toFixed(1) + ' m'}</td></tr>`).join('')}</table></div></section>`;
+    out += `<section class="panel-outlook"><h2>Next days</h2><table>${keys.map((k, i) => { const x = dayData(md, k); return `<tr><th>${i === 0 && k === today ? 'Today' : fmt(x.start, { weekday: 'short', day: 'numeric' })}</th><td>${x.score} ${Z.verdict(x.score)}</td><td>${x.windows[0] ? 'Best ' + clock(x.windows[0].start) : 'No safe window'}</td></tr>`; }).join('')}</table></section>`;
     return out;
   }
   function localInput(t) { const d = new Date(t - new Date(t).getTimezoneOffset() * 60e3); return d.toISOString().slice(0, 16); }
@@ -752,18 +864,41 @@ else window.SunCalc = SunCalc;
     if (!data) return null;
     const md = model(), h = md.hours.find(h => t >= h.t && t < h.t + Z.HOUR);
     if (!h) return null;
-    return { stage: md.hasTide ? Z.stage(md.exts, t, offset()) : null, wind: h.wind, moon: Z.moonInfo(t).name };
+    const day = dayData(md, dayKey(t));
+    const scored = day && day.hours.find(x => x.t === h.t);
+    return {
+      stage: md.hasTide ? Z.stage(md.exts, t, offset()) : null,
+      depth,
+      wind: Number.isFinite(h.wind) ? h.wind : null,
+      gust: Number.isFinite(h.gust) ? h.gust : null,
+      temp: Number.isFinite(h.temp) ? h.temp : null,
+      rain: Number.isFinite(h.rain) ? h.rain : null,
+      wave: Number.isFinite(h.wave) ? h.wave : null,
+      weather: sky(h.code),
+      moon: Z.moonInfo(t).name,
+      planningScore: scored ? scored.score : null,
+      capturedAt: data.fetched
+    };
   }
   async function tripsView() {
     const trips = await allTrips(), p = Z.patterns(trips);
-    const row = g => g.map(x => `<tr><th>${esc(x.key)}</th><td>${x.withFish} of ${x.trips} trips had fish</td><td>${x.fish} fish</td></tr>`).join('');
-    return `<section><h2>Log a trip at ${esc(place.name)}</h2><p class="muted">Log the empty ones too. They are how the pattern shows.</p>
+    const insight = (title, items) => {
+      const useful = items.filter(x => x.trips >= 2).slice(0, 4);
+      if (!useful.length) return `<div class="insight"><h3>${esc(title)}</h3><p class="muted">Need at least two comparable trips in a group.</p></div>`;
+      return `<div class="insight"><h3>${esc(title)}</h3>${useful.map(x => `<div class="insight-row"><div class="insight-label"><b>${esc(x.key)}</b><span>${x.rate}% trips with fish · ${x.trips} trips</span></div><div class="insight-track"><i style="width:${x.rate}%"></i></div><small>${x.fish} fish total · ${x.average} average per trip · ${x.zero} zero-catch · ${esc(x.evidence)}</small></div>`).join('')}</div>`;
+    };
+    const conditionsNote = p.n
+      ? `<p class="muted">${p.n} trip${p.n === 1 ? '' : 's'} with saved conditions · ${p.withFish} with fish · ${p.zero} zero-catch · ${p.fish} fish recorded.</p>`
+      : '<p class="muted">Condition comparisons appear as you save trips while forecast data is available. Trips without conditions are still kept in your journal.</p>';
+    return `<section><h2>Log a trip at ${esc(place.name)}</h2><p class="muted">Zero-catch sessions matter just as much. Record what you tried so your own history can become useful.</p>
       <form id="tripForm"><div class="row"><label>When<input type="datetime-local" name="when" required value="${localInput(Date.now())}"></label><label>Fish caught<input type="number" name="count" min="0" max="999" step="1" value="0" required></label></div>
-      <div class="row"><label>Species<input name="species" maxlength="60"></label><label>Lure or bait<input name="lure" maxlength="60"></label></div>
-      <label>Notes<textarea name="notes" rows="2" maxlength="500"></textarea></label><label>Photo (optional)<input type="file" name="photo" accept="image/*"></label>
+      <div class="row"><label>Fishing method<select name="method"><option value="spinning">Spinning</option><option value="baitcasting">Baitcasting</option><option value="other">Other</option></select></label><label>Approach<select name="approach"><option value="lure">Lure fishing</option><option value="bait-and-wait">Bait and wait</option><option value="other">Other</option></select></label></div>
+      <div class="row"><label>Species<input name="species" maxlength="60" placeholder="e.g. snapper"></label><label>Lure or bait<input name="lure" maxlength="60" placeholder="Name or type"></label></div>
+      <label>Notes<textarea name="notes" rows="2" maxlength="500" placeholder="Retrieve, rig, depth, structure, what changed…"></textarea></label><label>Photo (optional)<input type="file" name="photo" accept="image/*"></label>
       <button class="primary">Save trip</button><p id="tripMsg" class="muted" role="status"></p></form></section>
-      <section><h2>Your pattern</h2>${p.n < 5 ? `<p>Log ${5 - p.n} more trip${5 - p.n > 1 ? 's' : ''} with conditions to see your pattern. You have ${p.n}.</p>` : `<p class="muted">From ${p.n} trips. Small numbers can mislead.</p><h3>Tide</h3><table>${row(p.tide)}</table><h3>Wind</h3><table>${row(p.wind)}</table><h3>Moon</h3><table>${row(p.moon)}</table>`}</section>
-      <section><h2>Trips</h2>${trips.length ? `<ul class="list">${trips.map(t => `<li>${/^data:image\/jpeg;base64,/.test(t.photo || '') ? `<img src="${esc(t.photo)}" alt="Catch photo">` : ''}<div><b>${t.count} fish${t.species ? ', ' + esc(t.species) : ''}</b><div class="muted">${esc(t.spot)}, ${new Date(t.t).toLocaleString('en-PH', { dateStyle: 'medium', timeStyle: 'short' })}</div><div class="muted">${[t.lure, t.cond && t.cond.stage && t.cond.stage + ' tide', !t.cond && 'no conditions saved', t.notes].filter(Boolean).map(esc).join(', ')}</div></div><button data-del="${esc(t.id)}">Delete</button></li>`).join('')}</ul>` : '<p>No trips yet. Save your first one above.</p>'}</section>`;
+      <section class="intelligence"><h2>Your fishing intelligence</h2>${conditionsNote}${p.n ? '<div class="intel-summary"><div><b>' + p.successRate + '%</b><span>sessions with fish</span></div><div><b>' + p.zero + '</b><span>zero-catch sessions</span></div><div><b>' + p.averageFish + '</b><span>fish per session</span></div></div>' : ''}<p class="muted">These are patterns in your own logged sessions, not proof that a condition or lure caused a catch. Groups with fewer than two trips are hidden; small samples can be misleading.</p>
+      ${p.n < 3 ? `<p>Log ${3 - p.n} more trips with saved forecast conditions to build your first comparisons.</p>` : `<div class="insight-grid">${insight('Tide stage', p.tide)}${insight('Water depth', p.depth)}${insight('Wind', p.wind)}${insight('Moon phase', p.moon)}${insight('Weather', p.weather)}${insight('Fishing approach', p.approach)}${insight('Method', p.method)}${insight('Lure or bait', p.lure)}${insight('Saved spot', p.spot)}</div><h3>Worth comparing</h3>${p.comparisons.length ? '<ul class="compare-list">' + p.comparisons.map(x => '<li><b>' + esc(x.dimension) + ' · ' + esc(x.key) + '</b><span>' + x.rate + '% sessions with fish from ' + x.trips + ' trips · ' + esc(x.evidence) + '</span></li>').join('') + '</ul>' : '<p class="muted">Comparisons with both catch and zero-catch sessions appear as your journal grows. Each group needs at least three trips.</p>'}`}</section>>
+      <section><h2>Trips</h2>${trips.length ? `<ul class="list">${trips.map(t => `<li>${/^data:image\/jpeg;base64,/.test(t.photo || '') ? `<img src="${esc(t.photo)}" alt="Catch photo">` : ''}<div><b>${t.count} fish${t.species ? ', ' + esc(t.species) : ''}</b><div class="muted">${esc(t.spot)}, ${new Date(t.t).toLocaleString('en-PH', { dateStyle: 'medium', timeStyle: 'short' })}</div><div class="muted">${[t.method, t.approach, t.lure, t.cond && t.cond.stage && t.cond.stage + ' tide', !t.cond && 'no conditions saved', t.notes].filter(Boolean).map(esc).join(', ')}</div></div><button data-del="${esc(t.id)}">Delete</button></li>`).join('')}</ul>` : '<p>No trips yet. Save your first one above.</p>'}</section>`;
   }
   const shrink = file => new Promise((res, rej) => {
     const url = URL.createObjectURL(file), img = new Image();
@@ -788,6 +923,8 @@ else window.SunCalc = SunCalc;
   let tab = 'forecast', renderSeq = 0;
   async function render() {
     const seq = ++renderSeq, t = tab;
+    if (t === 'forecast' && loadingForecast) $('#view').innerHTML = forecastSkeleton();
+    else if (t === 'trips') $('#view').innerHTML = tripsSkeleton();
     const html = t === 'forecast' ? forecastView() : t === 'trips' ? await tripsView() : t === 'gear' ? gearView() : aboutView();
     if (seq !== renderSeq) return;
     $('#view').innerHTML = html;
@@ -839,7 +976,7 @@ else window.SunCalc = SunCalc;
         map.on('click', e => {
           const p = e.latlng.wrap();
           if (pin) pin.remove();
-          pin = L.circleMarker(p, { radius: 9, color: '#d9481c', fillOpacity: .8 }).addTo(map);
+          pin = L.circleMarker(p, { radius: 9, color: '#e46b36', fillColor: '#f6bf4b', fillOpacity: .9 }).addTo(map);
           $('#usePin').hidden = false; $('#usePin').onclick = () => setPlace({ name: 'Pinned spot', lat: p.lat, lon: p.lng });
         });
       }
@@ -904,7 +1041,7 @@ else window.SunCalc = SunCalc;
       const btn = f.querySelector('button'); btn.disabled = true;
       try {
         const photo = v.photo && v.photo.size ? await shrink(v.photo) : '';
-        await putTrip({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), t, count, species: v.species.trim(), lure: v.lure.trim(), notes: v.notes.trim(), photo, spot: place.name, lat: place.lat, lon: place.lon, cond: conditions(t) });
+        await putTrip({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), t, count, species: v.species.trim(), lure: v.lure.trim(), method: v.method || 'spinning', approach: v.approach || 'lure', notes: v.notes.trim(), photo, spot: place.name, lat: place.lat, lon: place.lon, cond: conditions(t) });
         render();
       } catch { say('Could not save. Try a different photo or free up storage.'); btn.disabled = false; }
     }
