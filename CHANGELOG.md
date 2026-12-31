@@ -15,3 +15,10 @@
 - Use a fresh PWA cache version so updated assets replace stale cached files.
 - Deploy the validated dist build to GitHub Pages from main.
 - Regenerate the checked-in `dist/` snapshot so repository preview files match the source.
+
+## v1.2.2 - 2026-12-31
+- Add a visible Install ZeroAngler action with the native browser install prompt where supported.
+- Add guided Android, iOS and desktop installation steps when no native prompt is exposed.
+- Hide the install action when the app is already running in standalone installed mode.
+- Expand PWA manifest metadata and rotate the service-worker cache to v1.2.2.
+- Document local browser storage and the absence of an advertising/analytics cookie banner.
