@@ -1,7 +1,7 @@
 /* ZeroAngler UI */
 (function () {
   'use strict';
-  const Z = window.ZA, VERSION = '1.4.0';
+  const Z = window.ZA, VERSION = '1.4.1';
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -83,7 +83,7 @@
   /* ---------- state ---------- */
   let place = store.get('place', { name: 'Iloilo City', lat: 10.6969, lon: 122.5644 });
   let spots = store.get('spots', []);
-  let gear = { rod: 'ML', rodMax: 18, reelType: 'spinning', reel: '3000', line: 'PE 0.8', leader: '20 lb fluoro', lureG: 3, ...store.get('gear', {}) };
+  let gear = { rod: '', rodMax: '', reelType: '', reel: '', line: '', leader: '', lureG: '', ...store.get('gear', {}) };
   let depth = store.get('depth', 'shallow');
   let data = null, dayIx = 0, loadSeq = 0, msg = '', loadingForecast = false;
 
@@ -275,12 +275,16 @@
   });
 
   /* ---------- gear and about ---------- */
-  const gearView = () => `<section><h2>Your setup</h2><p class="muted">${({spinning:'Spinning reel',baitcasting:'Baitcasting reel',conventional:'Conventional / overhead reel',spincast:'Spincast reel',other:'Other reel'})[gear.reelType] || 'Fishing reel'} setup. Used for the tie-on advice.</p><form id="gearForm">
-    <div class="row"><label>Rod power<select name="rod">${['UL', 'L', 'ML', 'M', 'MH'].map(v => `<option${v === gear.rod ? ' selected' : ''}>${v}</option>`).join('')}</select></label><label>Max lure weight on rod (g)<input type="number" name="rodMax" min="3" max="100" step="0.5" required value="${esc(gear.rodMax)}"></label></div>
-    <div class="row"><label>Reel type<select name="reelType">${[['spinning','Spinning'],['baitcasting','Baitcasting'],['conventional','Conventional / overhead'],['spincast','Spincast'],['other','Other']].map(([v,n]) => `<option value="${v}"${v === gear.reelType ? ' selected' : ''}>${n}</option>`).join('')}</select></label><label>Reel size<input name="reel" maxlength="20" value="${esc(gear.reel)}" placeholder="e.g. 2500, 3000, 4000"></label></div>
-    <div class="row"><label>Soft bait weight (g)<input type="number" name="lureG" min="0" max="30" step="0.5" required value="${esc(gear.lureG)}"></label><label>Main line<input name="line" maxlength="30" value="${esc(gear.line)}"></label></div>
-    <div class="row"><label>Leader<input name="leader" maxlength="30" value="${esc(gear.leader)}"></label></div>
+  const gearView = () => {
+    const reelTypes = [['spinning','Spinning reel'],['baitcasting','Baitcasting reel'],['conventional','Conventional / overhead reel'],['spincast','Spincast reel'],['fly','Fly fishing reel'],['centerpin','Centerpin / float reel'],['handline','Handline / hand spool (no rod)'],['other','Other']];
+    const isHandline = gear.reelType === 'handline';
+    return `<section><h2>Your setup</h2><p class="muted">Save the gear you actually use. Examples are shown as placeholders, not saved values.</p><form id="gearForm">
+    <div class="row"><label>Reel type<select name="reelType"><option value="">Choose reel type</option>${reelTypes.map(([v,n]) => `<option value="${v}"${v === gear.reelType ? ' selected' : ''}>${n}</option>`).join('')}</select></label><label>${isHandline ? 'Handline / spool size (optional)' : 'Reel size'}<input name="reel" maxlength="30" value="${esc(gear.reel)}" placeholder="${isHandline ? 'e.g. hand spool size or leave blank' : 'e.g. 2500, 3000, 4000'}"></label></div>
+    <div class="row"><label>Rod power<select name="rod"><option value="">${isHandline ? 'Not applicable for handline' : 'Choose rod power'}</option>${['UL', 'L', 'ML', 'M', 'MH', 'H', 'XH'].map(v => `<option${v === gear.rod ? ' selected' : ''}>${v}</option>`).join('')}</select></label><label>Max lure weight on rod (g)<input type="number" name="rodMax" min="0" max="300" step="0.5" value="${esc(gear.rodMax)}" placeholder="e.g. 18"></label></div>
+    <div class="row"><label>Soft bait weight (g)<input type="number" name="lureG" min="0" max="100" step="0.5" value="${esc(gear.lureG)}" placeholder="e.g. 3"></label><label>Main line<input name="line" maxlength="30" value="${esc(gear.line)}" placeholder="e.g. PE 0.8"></label></div>
+    <div class="row"><label>Leader<input name="leader" maxlength="30" value="${esc(gear.leader)}" placeholder="e.g. 20 lb fluorocarbon"></label></div>
     <button class="primary">Save setup</button><p id="gearMsg" class="muted" role="status"></p></form></section>`;
+  };
   const aboutView = () => `<section><h2>Safety</h2><p>Forecasts, wind, waves and tides are estimates for planning a fishing trip. They are not nautical charts or marine warnings. Follow PAGASA advisories and your LGU and BFAR rules.</p></section>
     <section><h2>Privacy</h2><p>No account, ads or tracking. Saved spots, trips and photos stay in this browser. To get a forecast, the location you choose is sent to Open-Meteo. Place search is also sent to Open-Meteo. Opening the map loads tiles from OpenStreetMap and map code from cdnjs, and fonts come from Google Fonts. Those services can see your IP address.</p></section>
     <section><h2>Your data</h2><div class="row"><button data-act="export">Download backup</button><label>Restore from backup<input type="file" id="import" accept="application/json"></label></div><p id="dataMsg" class="muted" role="status"></p><button data-act="reset">Delete all my data</button></section>
