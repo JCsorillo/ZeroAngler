@@ -19,7 +19,7 @@ The production build creates horizontal, square and circular full-wordmark logo 
 - Curated affiliate products from trusted stores are part of the public-launch scope, subject to merchant-program rules and commercial data licensing.
 - Forecast scores are planning aids, never catch probabilities or safety guarantees.
 
-## Current prototype (v1.4.1)
+## Current prototype (v1.4.2)
 
 The supplied prototype includes:
 - Current-location detection, town/city search, map pin and saved spots.
@@ -69,7 +69,7 @@ build.py      Generates the production build and icons
 1. **v1.1.0 Foundation:** preserve v1.0.0 behavior, improve reliability, location handling, cache/freshness states, tide-observation confidence, migrations and mobile QA.
 2. **v1.2.0 Fishing methods:** introduce technique/approach-aware profiles for spinning, baitcasting, lure fishing and bait-and-wait.
 3. **v1.3.0 Intelligence expansion:** deeper spot history, species reference data, gear performance and technique-specific comparisons.
-4. **v1.4.1 Public launch:** curated affiliate shop, legal pages, provider licensing, privacy/security review and production deployment.
+4. **v1.4.2 Public launch:** curated affiliate shop, legal pages, provider licensing, privacy/security review and production deployment.
 5. **Later:** optional accounts, cloud sync, controlled public spot sharing and international data sources.
 
 See [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md), [docs/FISH_ACTIVITY_RESEARCH.md](docs/FISH_ACTIVITY_RESEARCH.md) and [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md).
