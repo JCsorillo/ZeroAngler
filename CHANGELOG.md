@@ -14,3 +14,4 @@
 - Add responsive compact mobile header and dashboard spacing.
 - Use a fresh PWA cache version so updated assets replace stale cached files.
 - Deploy the validated dist build to GitHub Pages from main.
+- Regenerate the checked-in `dist/` snapshot so repository preview files match the source.
