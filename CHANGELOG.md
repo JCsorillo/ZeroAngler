@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.4.4 - 2026-12-31
+- Added wave-height penalties and rough-sea warnings to fishing outlook scoring; high-wave hours are excluded from recommended windows.
+- Today's fishing windows and daily score now use remaining hours only and omit windows that have already ended.
+- Suppressed rod/lure compatibility warnings until a valid rod rating and lure weight are saved.
+- Community photo uploads are re-encoded before upload to remove embedded GPS/EXIF metadata.
+- Added a complete Supabase password-recovery form and retry/error handling when the Community client fails to load.
+- Added report submission, related reported-content context for moderators, and hide actions for reported posts/comments.
+- Reopening the map restores its hidden container; saving a spot no longer redraws the Trips form and erases typed notes.
+- Updated privacy copy to accurately describe local browser data and optional Supabase Community accounts, content and photos.
+
+# Changelog
+
 ## v1.4.3 - 2026-12-31
 - Rebuilt Gear as a reel-type-first form with tailored specifications for spinning, baitcasting, conventional, spincast, fly, centerpin and handline setups.
 - Preserved saved gear details when switching reel types and clarified that examples are placeholders.
