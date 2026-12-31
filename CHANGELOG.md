@@ -1,6 +1,13 @@
 # Changelog
 
 ## v1.4.2 - 2026-12-31
+- Redesigned desktop and tablet layouts with responsive bento grids for Forecast, Trips, Community, Gear and About.
+- Rebalanced the Community sign-in hero into a two-column layout and constrained form widths to eliminate large unused areas.
+- Added a centered floating desktop navigation dock while retaining the existing mobile navigation.
+- Added fluid card spacing, content widths and breakpoints for resizable laptop and desktop viewports.
+
+
+## v1.4.2 - 2026-12-31
 - Reworked desktop and tablet layouts into responsive bento grids across Community, Trips, Gear, About and Admin.
 - Balanced the Community sign-in card into a two-column introduction and account form, removing unused desktop whitespace.
 - Arranged community posts, trip intelligence, gear reference and admin review panels into resizable responsive columns.
