@@ -1,7 +1,7 @@
 /* ZeroAngler UI */
 (function () {
   'use strict';
-  const Z = window.ZA, VERSION = '1.2.1';
+  const Z = window.ZA, VERSION = '1.2.2';
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -310,6 +310,29 @@
     } catch { $('#map').hidden = true; $('#locMsg').textContent = 'The map needs a connection. Try again when online.'; }
   }
 
+  /* ---------- installable app ---------- */
+  let installPrompt = null;
+  const installButton = () => $('#installApp');
+  const isInstalled = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  function syncInstallButton() {
+    const b = installButton();
+    if (b) b.hidden = isInstalled();
+  }
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    installPrompt = e;
+    syncInstallButton();
+  });
+  window.addEventListener('appinstalled', () => {
+    installPrompt = null;
+    syncInstallButton();
+  });
+  if (window.matchMedia) {
+    const display = window.matchMedia('(display-mode: standalone)');
+    display.addEventListener?.('change', syncInstallButton);
+  }
+  syncInstallButton();
+
   /* ---------- events ---------- */
   document.addEventListener('click', async e => {
     const b = e.target.closest('button'); if (!b) return;
@@ -329,7 +352,7 @@
       s.obs = [...(s.obs || []), o].slice(-20); store.set('spots', spots); render();
     }
     else if (d.act === 'undoObs') { const s = spotNear(place); s.obs.pop(); store.set('spots', spots); render(); }
-    else if (d.act === 'retry') load();
+    else if (d.act === 'retry') load();\n    else if (d.act === 'install') {\n      if (isInstalled()) { syncInstallButton(); return; }\n      if (installPrompt) {\n        installPrompt.prompt();\n        const choice = await installPrompt.userChoice;\n        installPrompt = null;\n        if (choice && choice.outcome === 'accepted') syncInstallButton();\n      } else $('#installDlg').showModal();\n    }\n    else if (d.act === 'closeInstall') $('#installDlg').close();
     else if (d.act === 'loc') { drawSpots(); $('#results').innerHTML = ''; $('#locMsg').textContent = ''; $('#map').hidden = true; $('#usePin').hidden = true; dlg().showModal(); }
     else if (d.act === 'close') dlg().close();
     else if (d.act === 'detect') detect();
