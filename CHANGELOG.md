@@ -49,3 +49,11 @@
 - Fix the low-contrast Create account button and form-label contrast in the community sign-in panel.
 - Add mobile browser regression checks for navigation, footer and community action visibility.
 - Rotate the service-worker cache to v1.3.2.
+
+## v1.3.3 - 2026-12-31
+- Add a branded launch splash with the complete horizontal ZeroAngler logo and animated water-progress accent; it hands off to the existing structure-matched skeleton loaders.
+- Generate horizontal, square and circular logo variants, plus square/circular install icons and landscape/square social preview assets with crop-safe margins.
+- Refresh the Messenger/Open Graph image URL to bypass stale preview caches and preserve the full fish head, wordmark and tail.
+- Refine bottom navigation with consistent icons and non-clipping responsive labels.
+- Fix Home navigation activation using attribute presence rather than an empty data-attribute value.
+- Rotate the service-worker cache to v1.3.3.

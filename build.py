@@ -1,34 +1,92 @@
-import json, shutil, pathlib
-from PIL import Image, ImageDraw
-import cairosvg, xml.etree.ElementTree as ET, io
-root = pathlib.Path(__file__).parent; src, dist = root/'src', root/'dist'
+import json, shutil, pathlib, io
+from PIL import Image, ImageDraw, ImageFont
+import cairosvg, xml.etree.ElementTree as ET
+
+root = pathlib.Path(__file__).parent
+src, dist = root/'src', root/'dist'
+dist.mkdir(exist_ok=True)
 html = (src/'template.html').read_text()
 for tag, name in [('/*CSS*/','styles.css'),('/*SUNCALC*/','suncalc.js'),('/*CORE*/','core.js'),('/*APP*/','app.js')]:
     html = html.replace(tag, (src/name).read_text())
 (dist/'index.html').write_text(html)
 shutil.copy(src/'sw.js', dist/'sw.js')
-logo_path=root/'assets'/'zeroangler-logo.svg'; logo_svg=logo_path.read_text(); ET.register_namespace('', 'http://www.w3.org/2000/svg'); logo_root=ET.fromstring(logo_svg); ns='{http://www.w3.org/2000/svg}'
-mark=ET.Element(ns+'svg', {'viewBox':'0 0 512 512','role':'img','aria-label':'ZeroAngler square logo'}); ET.SubElement(mark,ns+'rect',{'width':'512','height':'512','rx':'88','fill':'#073b52'}); g=ET.SubElement(mark,ns+'g',{'transform':'translate(18 187) scale(0.432)'})
+
+logo_path = root/'assets'/'zeroangler-logo.svg'
+logo_svg = logo_path.read_text()
+ET.register_namespace('', 'http://www.w3.org/2000/svg')
+logo_root = ET.fromstring(logo_svg)
+ns = '{http://www.w3.org/2000/svg}'
+shutil.copy(logo_path, dist/'zeroangler-logo.svg')
+shutil.copy(logo_path, dist/'logo-horizontal.svg')
+
+def svg_doc(view, children, label):
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{view}" role="img" aria-label="{label}">{children}</svg>'
+
+square_children = '<defs><linearGradient id="sea" x2="1" y2="1"><stop stop-color="#052c43"/><stop offset="1" stop-color="#087b83"/></linearGradient></defs><rect width="512" height="512" rx="92" fill="url(#sea)"/><g transform="translate(18 187) scale(.432)">'
+circle_children = '<defs><linearGradient id="sea" x2="1" y2="1"><stop stop-color="#052c43"/><stop offset="1" stop-color="#087b83"/></linearGradient></defs><circle cx="256" cy="256" r="250" fill="url(#sea)"/><circle cx="256" cy="256" r="242" fill="none" stroke="#8bd8d6" stroke-opacity=".45" stroke-width="3"/><g transform="translate(52 197) scale(.371)">'
 for child in list(logo_root):
-    if child.tag != ns+'title': g.append(child)
-ET.ElementTree(mark).write(dist/'logo-square.svg',encoding='unicode')
-shutil.copy(root/'assets'/'zeroangler-logo.svg', dist/'zeroangler-logo.svg')
-def sea_canvas(size):
-    w,h=size; bg=Image.new('RGB',size); px=bg.load()
+    if child.tag != ns+'title':
+        fragment = ET.tostring(child, encoding='unicode')
+        square_children += fragment
+        circle_children += fragment
+square_children += '</g>'
+circle_children += '</g>'
+(dist/'logo-square.svg').write_text(svg_doc('0 0 512 512', square_children, 'ZeroAngler square logo'))
+(dist/'logo-circle.svg').write_text(svg_doc('0 0 512 512', circle_children, 'ZeroAngler circular logo'))
+
+def svg_png(svg, width, height):
+    raw = cairosvg.svg2png(bytestring=svg.encode(), output_width=width, output_height=height)
+    return Image.open(io.BytesIO(raw)).convert('RGBA')
+
+def gradient_canvas(size, top=(4,42,61), bottom=(8,91,104)):
+    w,h = size
+    im = Image.new('RGBA', size)
+    px = im.load()
     for y in range(h):
-        t=y/max(1,h-1); col=(int(3+5*t),int(39+24*t),int(61+20*t))
-        for x in range(w): px[x,y]=col
-    return bg.convert('RGBA')
-for s in (192,512):
-    canvas=sea_canvas((s,s)); tw=int(s*.88); th=int(tw*319/1100)
-    mark_img=Image.open(io.BytesIO(cairosvg.svg2png(bytestring=logo_svg.encode(),output_width=tw,output_height=th))).convert('RGBA')
-    canvas.alpha_composite(mark_img,((s-tw)//2,(s-th)//2)); canvas.convert('RGB').save(dist/f'icon-{s}.png',quality=94)
-og=sea_canvas((1200,630)); lw,lh=760,220
-og_logo=Image.open(io.BytesIO(cairosvg.svg2png(bytestring=logo_svg.encode(),output_width=lw,output_height=lh))).convert('RGBA')
-og.alpha_composite(og_logo,((1200-lw)//2,(630-lh)//2)); ImageDraw.Draw(og).rounded_rectangle((420,570,780,576),radius=3,fill='#e5a12b')
-og.convert('RGB').save(dist/'og-zeroangler.png',quality=94,optimize=True)
-social=sea_canvas((1080,1080)); sw,sh=820,238
-social_logo=Image.open(io.BytesIO(cairosvg.svg2png(bytestring=logo_svg.encode(),output_width=sw,output_height=sh))).convert('RGBA')
-social.alpha_composite(social_logo,((1080-sw)//2,(1080-sh)//2))
-social.convert('RGB').save(dist/'og-zeroangler-square.png',quality=94,optimize=True)
-(dist/'manifest.webmanifest').write_text(json.dumps({"name":"ZeroAngler","short_name":"ZeroAngler","start_url":"./","scope":"./","id":"./","display":"standalone","display_override":["standalone","minimal-ui"],"orientation":"any","prefer_related_applications":False,"categories":["sports","lifestyle"],"background_color":"#eaf4f5","theme_color":"#073b52","icons":[{"src":f"icon-{s}.png","sizes":f"{s}x{s}","type":"image/png","purpose":"any maskable"} for s in (192,512)]}, indent=1))
+        t = y/max(1,h-1)
+        col = tuple(round(top[i]*(1-t)+bottom[i]*t) for i in range(3))+(255,)
+        for x in range(w): px[x,y] = col
+    return im
+
+square_svg = (dist/'logo-square.svg').read_text()
+circle_svg = (dist/'logo-circle.svg').read_text()
+for size in (192,512):
+    svg_png(square_svg,size,size).convert('RGB').save(dist/f'icon-{size}.png', optimize=True)
+svg_png(circle_svg,512,512).save(dist/'icon-circle-512.png', optimize=True)
+
+# Landscape preview leaves wide crop-safe margins around the complete fish logo.
+og = gradient_canvas((1200,630))
+logo_w, logo_h = 704, 204
+og.alpha_composite(svg_png(logo_svg,logo_w,logo_h),((1200-logo_w)//2,174))
+draw = ImageDraw.Draw(og)
+try:
+    font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',24)
+except OSError:
+    font = ImageFont.load_default()
+tagline = 'FISH SMARTER. RESPECT THE WATER.'
+bbox = draw.textbbox((0,0),tagline,font=font)
+draw.text(((1200-(bbox[2]-bbox[0]))/2,432),tagline,font=font,fill='#e5f4f5')
+draw.rounded_rectangle((520,490,680,496),radius=3,fill='#f1b33e')
+og.convert('RGB').save(dist/'og-zeroangler.png',quality=95,optimize=True)
+
+# Square social preview keeps the full fish and wordmark comfortably inside the frame.
+social = gradient_canvas((1080,1080),top=(4,42,61),bottom=(9,105,113))
+social_w, social_h = 790,229
+social.alpha_composite(svg_png(logo_svg,social_w,social_h),((1080-social_w)//2,365))
+draw = ImageDraw.Draw(social)
+bbox = draw.textbbox((0,0),tagline,font=font)
+draw.text(((1080-(bbox[2]-bbox[0]))/2,650),tagline,font=font,fill='#e5f4f5')
+social.convert('RGB').save(dist/'og-zeroangler-square.png',quality=95,optimize=True)
+
+manifest = {
+  'id':'./','name':'ZeroAngler','short_name':'ZeroAngler','start_url':'./','scope':'./',
+  'display':'standalone','display_override':['standalone','minimal-ui'],'orientation':'any',
+  'prefer_related_applications':False,'categories':['sports','lifestyle'],
+  'background_color':'#eaf4f5','theme_color':'#073b52',
+  'icons':[
+    {'src':'icon-192.png','sizes':'192x192','type':'image/png','purpose':'any maskable'},
+    {'src':'icon-512.png','sizes':'512x512','type':'image/png','purpose':'any maskable'},
+    {'src':'icon-circle-512.png','sizes':'512x512','type':'image/png','purpose':'any'}
+  ]
+}
+(dist/'manifest.webmanifest').write_text(json.dumps(manifest,indent=2)+'\\n')

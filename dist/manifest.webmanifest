@@ -1,23 +1,40 @@
 {
- "name": "ZeroAngler",
- "short_name": "ZeroAngler",
- "start_url": "./",
- "scope": "./",
- "display": "standalone",
- "background_color": "#eaf4f5",
- "theme_color": "#073b52",
- "icons": [
-  {
-   "src": "icon-192.png",
-   "sizes": "192x192",
-   "type": "image/png",
-   "purpose": "any maskable"
-  },
-  {
-   "src": "icon-512.png",
-   "sizes": "512x512",
-   "type": "image/png",
-   "purpose": "any maskable"
-  }
- ]
+  "id": "./",
+  "name": "ZeroAngler",
+  "short_name": "ZeroAngler",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "prefer_related_applications": false,
+  "categories": [
+    "sports",
+    "lifestyle"
+  ],
+  "background_color": "#eaf4f5",
+  "theme_color": "#073b52",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-circle-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }

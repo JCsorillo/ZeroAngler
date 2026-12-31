@@ -4,6 +4,10 @@
 
 ZeroAngler is an installable, local-first fishing web app with a compact bottom navigation dock and a dedicated footer for product information. It combines weather, marine conditions, modeled tides, solunar windows, saved fishing spots, trip records and gear guidance. The product is Philippines-first, designed for public use, with international expansion planned.
 
+## Brand assets
+
+The production build creates horizontal, square and circular full-wordmark logo variants, square and circular app icons, and landscape/square social preview images. The landscape preview uses generous crop-safe margins so the complete fish head, wordmark and tail remain visible in Messenger and other link previews. The app also shows a branded cold-start splash before handing off to its structure-matched loading skeletons.
+
 ## Product principles
 
 - Public access; no account required for core use.
