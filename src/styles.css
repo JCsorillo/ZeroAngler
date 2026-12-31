@@ -150,3 +150,15 @@ header .place button[data-act="loc"]{padding:7px 10px}
   header .place button[data-act="loc"]{padding:6px 8px;font-size:.82rem}
   .score .num{font-size:3.25rem}
 }
+
+/* PWA installation affordance and browser-specific install guidance */
+.install-row{display:flex;justify-content:flex-end;margin-top:10px}
+.install-button{min-height:38px;padding:6px 13px;border-radius:999px;background:#ffffff18;border:1px solid #ffffff70;color:#f2fbfc;font-size:.9rem;font-weight:700}
+.install-button[hidden]{display:none}
+.install-dialog{width:min(92vw,440px);max-height:82vh;overflow:auto;margin:auto;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--raise);color:var(--ink);box-shadow:0 20px 70px #00182455}
+.install-dialog::backdrop{background:#03192399;backdrop-filter:blur(3px)}
+.install-dialog h2{margin-bottom:10px}
+.install-dialog ol{padding-left:22px;margin:15px 0}
+.install-dialog li{padding:0 0 11px 3px}
+.install-dialog button{margin-top:12px;width:100%}
+@media(max-width:760px){.install-row{margin-top:8px;justify-content:flex-start}.install-button{min-height:36px;font-size:.86rem;padding:5px 12px}}
