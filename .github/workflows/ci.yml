@@ -1,7 +1,7 @@
 name: ZeroAngler CI
 
 concurrency:
-  group: zeroangler-pages-${{ github.ref }}
+  group: zeroangler-checks-${{ github.ref }}
   cancel-in-progress: true
 
 on:
@@ -65,28 +65,3 @@ jobs:
           node-version: "20"
       - name: Check real weather, tide and search responses
         run: node tests/live.js
-
-  deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: validate
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: python -m pip install pillow
-      - run: python build.py
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-      - id: deployment
-        uses: actions/deploy-pages@v4
