@@ -44,7 +44,7 @@
   let spots = store.get('spots', []);
   let gear = store.get('gear', { rod: 'ML', rodMax: 18, reel: '3000', line: 'PE 0.8', leader: '20 lb fluoro', lureG: 3 });
   let depth = store.get('depth', 'shallow');
-  let data = null, dayIx = 0, loadSeq = 0, msg = '';
+  let data = null, dayIx = 0, loadSeq = 0, msg = '', loadingForecast = false;
 
   const spotNear = p => spots.find(s => Z.km(s, p) <= 1);
   const obs = () => (spotNear(place) || {}).obs || [];
@@ -65,7 +65,7 @@
     const seq = ++loadSeq, at = { ...place };
     const q = `latitude=${at.lat}&longitude=${at.lon}&timezone=auto&timeformat=unixtime&past_days=7`;
     const key = `cache.${at.lat.toFixed(3)},${at.lon.toFixed(3)}`;
-    msg = 'Loading forecast…'; data = null; render();
+    msg = 'Loading forecast…'; data = null; loadingForecast = true; render();
     try {
       const [w, m] = await Promise.all([
         getJson(`https://api.open-meteo.com/v1/forecast?${q}&forecast_days=7&hourly=temperature_2m,precipitation_probability,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m`),
@@ -73,11 +73,11 @@
       ]);
       const fresh = { fetched: Date.now(), tz: w.timezone, weather: w.hourly, marine: m && m.hourly, model: m && { lat: m.latitude, lon: m.longitude } };
       if (seq !== loadSeq) return;
-      data = fresh; msg = '';
+      data = fresh; msg = ''; loadingForecast = false;
       store.set(key, fresh);
     } catch {
       if (seq !== loadSeq) return;
-      data = store.get(key, null);
+      data = store.get(key, null); loadingForecast = false;
       msg = data ? 'No connection. Showing the forecast saved on ' + fmt(data.fetched, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + '.'
                  : 'Could not load the forecast. Check your connection, then tap Retry.';
     }
@@ -134,8 +134,16 @@
     return s + '</svg>';
   }
 
+  function skeletonCard(title, type = "lines") {
+    const body = type === "score" ? '<div class="sk-score"><i></i><div><i></i><i></i></div></div><div class="sk-line w70"></div><div class="sk-line w45"></div>' : type === "chart" ? '<div class="sk-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sk-line w85"></div>' : type === "map" ? '<div class="sk-map"><i></i></div><div class="sk-line w55"></div>' : '<div class="sk-line w90"></div><div class="sk-line w70"></div><div class="sk-line w45"></div>';
+    return '<section class="sk-card ' + (type === "chart" ? "sk-wide" : "") + '" aria-hidden="true"><div class="sk-heading">' + title + '</div>' + body + '</section>';
+  }
+  function forecastSkeleton() {
+    return '<div class="sk-days" aria-hidden="true">' + Array.from({length:6},()=>"<i></i>").join("") + '</div><p class="sr-only" role="status">Loading forecast, tide, fishing windows, and weather.</p>' + skeletonCard("Fishing outlook","score") + skeletonCard("Tide forecast","chart") + skeletonCard("Suggested setup") + skeletonCard("Hourly activity","chart") + skeletonCard("Fishing spot map","map") + skeletonCard("Hourly weather") + skeletonCard("Next days");
+  }
+  function tripsSkeleton() { return '<p class="sr-only" role="status">Loading your fishing journal and personal insights.</p>' + skeletonCard("Trip log") + skeletonCard("Your fishing intelligence","chart") + skeletonCard("Recent trips"); }
   function forecastView() {
-    if (!data) return `<section><p role="status">${esc(msg)}</p>${msg.startsWith('Could') ? '<button class="primary" data-act="retry">Retry</button>' : ''}</section>`;
+    if (!data) return loadingForecast ? forecastSkeleton() : `<section><p role="status">${esc(msg)}</p>${msg.startsWith('Could') ? '<button class="primary" data-act="retry">Retry</button>' : ''}</section>`;
     const md = model(), today = dayKey(Date.now());
     const keys = [...new Set(md.hours.map(h => dayKey(h.t)))].filter(k => {
       const t = md.hours.find(h => dayKey(h.t) === k).t; return k === today || t > Date.now();
@@ -240,6 +248,8 @@
   let tab = 'forecast', renderSeq = 0;
   async function render() {
     const seq = ++renderSeq, t = tab;
+    if (t === 'forecast' && loadingForecast) $('#view').innerHTML = forecastSkeleton();
+    else if (t === 'trips') $('#view').innerHTML = tripsSkeleton();
     const html = t === 'forecast' ? forecastView() : t === 'trips' ? await tripsView() : t === 'gear' ? gearView() : aboutView();
     if (seq !== renderSeq) return;
     $('#view').innerHTML = html;
