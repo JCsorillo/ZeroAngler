@@ -28,10 +28,10 @@ assert.strictEqual(Z.patterns([{ count: 0, cond: { stage: 'rising', wind: 5, moo
 console.log('core tests passed');
 
 const sessions = [
-  { count: 2, cond: { stage: 'rising', wind: 7, moon: 'Full moon', weather: 'Clear' }, approach: 'lure', method: 'spinning', lure: 'Paddle tail', spot: 'Carles' },
-  { count: 0, cond: { stage: 'rising', wind: 8, moon: 'Full moon', weather: 'Clear' }, approach: 'lure', method: 'spinning', lure: 'Paddle tail', spot: 'Carles' },
-  { count: 1, cond: { stage: 'rising', wind: 6, moon: 'Full moon', weather: 'Clear' }, approach: 'lure', method: 'spinning', lure: 'Paddle tail', spot: 'Carles' },
-  { count: 0, cond: { stage: 'falling', wind: 26, moon: 'New moon', weather: 'Rain' }, approach: 'bait-and-wait', method: 'other', lure: 'Shrimp', spot: 'Iloilo' }
+  { count: 2, cond: { stage: 'rising', depth: 'shallow', wind: 7, moon: 'Full moon', weather: 'Clear' }, approach: 'lure', method: 'spinning', lure: 'Paddle tail', spot: 'Carles' },
+  { count: 0, cond: { stage: 'rising', depth: 'shallow', wind: 8, moon: 'Full moon', weather: 'Clear' }, approach: 'lure', method: 'spinning', lure: 'Paddle tail', spot: 'Carles' },
+  { count: 1, cond: { stage: 'rising', depth: 'shallow', wind: 6, moon: 'Full moon', weather: 'Clear' }, approach: 'lure', method: 'spinning', lure: 'Paddle tail', spot: 'Carles' },
+  { count: 0, cond: { stage: 'falling', depth: 'deep', wind: 26, moon: 'New moon', weather: 'Rain' }, approach: 'bait-and-wait', method: 'other', lure: 'Shrimp', spot: 'Iloilo' }
 ];
 const intel = Z.patterns(sessions);
 assert.strictEqual(intel.n, 4);
@@ -41,5 +41,6 @@ assert.strictEqual(intel.successRate, 50);
 assert.strictEqual(intel.averageFish, .8);
 assert(intel.tide.some(x => x.key === 'rising' && x.trips === 3 && x.evidence === 'Small sample'));
 assert(intel.comparisons.some(x => x.dimension === 'tide' && x.key === 'rising'));
+assert(intel.depth.some(x => x.key === 'shallow' && x.trips === 3));
 assert.strictEqual(Z.patterns([{ count: 5 }]).n, 0, 'sessions without saved conditions are excluded from condition comparisons');
 console.log('personal intelligence tests passed');
