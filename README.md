@@ -19,7 +19,7 @@ The production build creates horizontal, square and circular full-wordmark logo 
 - Curated affiliate products from trusted stores are part of the public-launch scope, subject to merchant-program rules and commercial data licensing.
 - Forecast scores are planning aids, never catch probabilities or safety guarantees.
 
-## Current prototype (v1.3.0)
+## Current prototype (v1.3.8)
 
 The supplied prototype includes:
 - Current-location detection, town/city search, map pin and saved spots.
@@ -45,6 +45,14 @@ node tests/core.test.js
 ```
 
 The `main` branch deploy workflow builds and publishes `dist/` to GitHub Pages after validation. Use **Install ZeroAngler** in the footer to open the installation dialog; supported browsers can then show their native install prompt. If the browser does not expose an install prompt, the button shows platform-specific instructions. On iOS, use Safari's Share → Add to Home Screen. No cookie banner is used: the prototype does not set advertising or analytics cookies; it stores app settings and fishing records locally in the browser. Deploy the contents of `dist/` to another HTTPS static host if using a different host. HTTPS is required for geolocation and normal PWA installation. Do not edit generated `dist/index.html` directly; edit `src/` and rebuild.
+
+## SEO and AI search readiness
+
+The production build includes a canonical URL, search description, social sharing metadata, WebApplication structured data, a crawlable HTML introduction, `robots.txt`, an XML sitemap and an informational `llms.txt`. These help search engines and AI-assisted discovery systems understand the public product, but do not guarantee indexing, rankings or citations. Private fishing spots, trip records and pending community content are not published in the sitemap or AI context file.
+
+Submit the sitemap to [Google Search Console](https://search.google.com/search-console) and [Bing Webmaster Tools](https://www.bing.com/webmasters/) after deployment. See [docs/SEO_SECURITY_AUDIT.md](docs/SEO_SECURITY_AUDIT.md) for the verification checklist and [SECURITY.md](SECURITY.md) for responsible disclosure and security boundaries.
+
+GitHub Pages does not enforce arbitrary security headers from repository files. Stronger Content Security Policy and other response headers require a compatible CDN or hosting layer; do not assume they are active without checking the live response.
 
 ## Repository layout
 
