@@ -318,29 +318,6 @@
   }
   function centerMapOnUser(){const status=$('#mapStatus');if(!navigator.geolocation){status.textContent='Location is not available in this browser.';return;}status.textContent='Finding your location…';navigator.geolocation.getCurrentPosition(p=>{const ll=[p.coords.latitude,p.coords.longitude];map.setView(ll,15,{animate:true});if(userLocationMarker)userLocationMarker.remove();userLocationMarker=L.circleMarker(ll,{radius:8,color:'#fff',weight:3,fillColor:'#168b9a',fillOpacity:1}).addTo(map).bindPopup('Your current location');status.textContent='Centered on your current location.';},()=>{status.textContent='Location not shared. Showing the selected area instead.';},{enableHighAccuracy:true,timeout:12000,maximumAge:30000});}
 
-  /* ---------- installable app ---------- */
-  let installPrompt = null;
-  const installButton = () => $('#installApp');
-  const isInstalled = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-  function syncInstallButton() {
-    const b = installButton();
-    if (b) b.hidden = isInstalled();
-  }
-  window.addEventListener('beforeinstallprompt', e => {
-    e.preventDefault();
-    installPrompt = e;
-    syncInstallButton();
-  });
-  window.addEventListener('appinstalled', () => {
-    installPrompt = null;
-    syncInstallButton();
-  });
-  if (window.matchMedia) {
-    const display = window.matchMedia('(display-mode: standalone)');
-    display.addEventListener?.('change', syncInstallButton);
-  }
-  syncInstallButton();
-
   /* ---------- events ---------- */
   document.addEventListener('click', async e => {
     const b = e.target.closest('button'); if (!b) return;
@@ -361,16 +338,7 @@
     }
     else if (d.act === 'undoObs') { const s = spotNear(place); s.obs.pop(); store.set('spots', spots); render(); }
     else if (d.act === 'retry') load();
-    else if (d.act === 'install') {
-      if (isInstalled()) { syncInstallButton(); return; }
-      if (installPrompt) {
-        installPrompt.prompt();
-        const choice = await installPrompt.userChoice;
-        installPrompt = null;
-        if (choice && choice.outcome === 'accepted') syncInstallButton();
-      } else $('#installDlg').showModal();
-    }
-    else if (d.act === 'closeInstall') $('#installDlg').close();
+
     else if (d.act === 'loc') { drawSpots(); $('#results').innerHTML = ''; $('#locMsg').textContent = ''; $('#map').hidden = true; $('#usePin').hidden = true; dlg().showModal(); }
     else if (d.act === 'close') dlg().close();
     else if (d.act === 'detect') detect();
