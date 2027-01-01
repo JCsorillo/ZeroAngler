@@ -17,7 +17,8 @@ admin_html = admin_html.replace('<link rel="canonical" href="https://jcsorillo.g
 admin_html = admin_html.replace('<meta property="og:url" content="https://jcsorillo.github.io/ZeroAngler/">','<meta property="og:url" content="https://jcsorillo.github.io/ZeroAngler/admin.html">')
 admin_html = admin_html.replace('<title>ZeroAngler | Fishing Forecasts, Tide & Weather Planner</title>','<title>ZeroAngler | Administrator Portal</title>')
 (dist/'admin.html').write_text(admin_html)
-shutil.copy(src/'sw.js', dist/'sw.js')
+for stale in ('manifest.webmanifest', 'sw.js'):
+    (dist/stale).unlink(missing_ok=True)
 
 logo_path = root/'assets'/'zeroangler-logo.svg'
 logo_svg = logo_path.read_text()
@@ -71,7 +72,7 @@ try:
     font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',24)
 except OSError:
     font = ImageFont.load_default()
-tagline = 'FISH SMARTER. RESPECT THE WATER.'
+tagline = 'FISH SMARTER. FISH ON!'
 bbox = draw.textbbox((0,0),tagline,font=font)
 draw.text(((1200-(bbox[2]-bbox[0]))/2,432),tagline,font=font,fill='#174454')
 draw.rounded_rectangle((520,490,680,496),radius=3,fill='#f1b33e')
@@ -86,15 +87,3 @@ bbox = draw.textbbox((0,0),tagline,font=font)
 draw.text(((1080-(bbox[2]-bbox[0]))/2,650),tagline,font=font,fill='#e5f4f5')
 social.convert('RGB').save(dist/'og-zeroangler-square.png',quality=95,optimize=True)
 
-manifest = {
-  'id':'./','name':'ZeroAngler','short_name':'ZeroAngler','start_url':'./','scope':'./',
-  'display':'standalone','display_override':['standalone','minimal-ui'],'orientation':'any',
-  'prefer_related_applications':False,'categories':['sports','lifestyle'],
-  'background_color':'#eaf4f5','theme_color':'#073b52',
-  'icons':[
-    {'src':'icon-192.png','sizes':'192x192','type':'image/png','purpose':'any maskable'},
-    {'src':'icon-512.png','sizes':'512x512','type':'image/png','purpose':'any maskable'},
-    {'src':'icon-circle-512.png','sizes':'512x512','type':'image/png','purpose':'any'}
-  ]
-}
-(dist/'manifest.webmanifest').write_text(json.dumps(manifest,indent=2))
