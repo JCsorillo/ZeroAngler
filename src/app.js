@@ -1,7 +1,7 @@
 /* ZeroAngler UI */
 (function () {
   'use strict';
-  const Z = window.ZA, VERSION = '1.5.5';
+  const Z = window.ZA, VERSION = '1.5.6';
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -171,10 +171,11 @@
     const height = t => md.hasTide ? Z.heightAt(md.times, md.heights, t, off) : null;
     // For today, only score hours that have not started yet. Do not advertise a partly elapsed session as a future best time.
     const scoreable = key === dayKey(Date.now()) ? hours.filter(h => h.t > Date.now()) : hours;
-    const scored = Z.scoreHours(scoreable, { periods, sun, height });
+    const allHours = Z.scoreHours(hours, { periods, sun, height });
+    const scored = allHours.filter(h => scoreable.some(x => x.t === h.t));
     const windows = Z.bestWindows(scored, 3, Date.now());
     const exts = md.exts.map(e => ({ ...e, t: e.t + off * 60e3 })).filter(e => e.t >= start && e.t < end);
-    return { start, end, hours: scored, periods, sun, windows, exts, height, score: Z.dayScore(windows, scored) };
+    return { start, end, hours: scored, allHours, periods, sun, windows, exts, height, score: Z.dayScore(windows, scored) };
   }
 
   /* ---------- forecast view ---------- */
@@ -257,7 +258,7 @@
       <p class="muted">For ${isToday ? 'now' : clock(ref.t)}: ${tip.why.join(', ')}, wind ${Math.round(ref.wind)} km/h.</p>
       ${gearCheckReady ? `<p class="muted">Your rod: ${esc(gear.rod || 'Not specified')}, rated up to ${esc(gear.rodMax)} g. ${tip.capped ? 'Suggested jig weight reduced to stay within your rod rating.' : ''}</p>` : '<p class="muted">Add your rod maximum lure weight and typical lure weight in Gear to enable setup compatibility checks.</p>'}
       ${gearCheckReady && tip.over ? '<p class="warn">Even the lightest suggested jig head with this lure is over your rod rating. Choose a lighter lure or review your rod rating.</p>' : ''}${tip.windy ? '<p class="warn">Very windy. Casting will be hard and rocks or boats may be unsafe.</p>' : ''}</section>`;
-    out += `<section class="panel-activity"><h2>Activity by hour</h2><div class="bars">${d.hours.map(h => `<i class="${h.rough ? 'bad' : h.score >= 55 ? 'hi' : ''}" style="height:${h.score}%" title="${clock(h.t)}: ${h.score}"></i>`).join('')}</div><div class="axis"><span>12 am</span><span>6 am</span><span>12 pm</span><span>6 pm</span><span>12 am</span></div>
+    out += `<section class="panel-activity"><h2>Activity by hour</h2><div class="bars">${d.allHours.map(h => `<i class="${h.rough ? 'bad' : h.score >= 55 ? 'hi' : ''}${isToday && h.t + Z.HOUR <= Date.now() ? ' past' : ''}" style="height:${h.score}%" title="${clock(h.t)}: ${h.score}"></i>`).join('')}</div><div class="axis"><span>12 am</span><span>6 am</span><span>12 pm</span><span>6 pm</span><span>12 am</span></div>
       <h3>Moon and sun</h3><p>${moon.name}, ${moon.lit}% lit. Sunrise ${d.sun[0] ? clock(d.sun[0]) : 'none'}, sunset ${d.sun[1] ? clock(d.sun[1]) : 'none'}.</p>
       <table>${d.periods.map(p => `<tr><th>${p.kind === 'major' ? 'Major' : 'Minor'}</th><td>${clock(p.start)} to ${clock(p.end)}</td><td>${p.why}</td></tr>`).join('')}</table></section>`;
     out += '<section class="panel-map"><h2>Fishing spot map</h2><p class="muted">Explore the selected area, then tap the map to choose a more precise fishing location. Your exact spot stays saved on this device.</p><div class="map-actions"><button class="primary" data-act="map">Open interactive map</button><button data-act="loc">Change area</button></div><div class="map-preview-note">◎ <span>Map centered on ' + esc(place.name) + '</span></div></section>';

@@ -15,18 +15,18 @@
 <meta property="og:url" content="https://jcsorillo.github.io/ZeroAngler/">
 <meta property="og:title" content="ZeroAngler | Fishing Forecasts, Tide & Weather Planner">
 <meta property="og:description" content="Plan fishing trips with local weather, modeled tides, moon phases, fishing windows and a private trip journal. Built for anglers in the Philippines.">
-<meta property="og:image" content="https://jcsorillo.github.io/ZeroAngler/og-zeroangler.png?v=1.4.2">
+<meta property="og:image" content="https://jcsorillo.github.io/ZeroAngler/og-zeroangler.png?v=1.4.4">
 <meta property="og:image:alt" content="ZeroAngler fish-shaped logo on a sea-blue background">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ZeroAngler | Fishing Forecasts, Tide & Weather Planner">
 <meta name="twitter:description" content="Plan fishing trips with local weather, modeled tides, moon phases, fishing windows and a private trip journal. Built for anglers in the Philippines.">
-<meta name="twitter:image" content="https://jcsorillo.github.io/ZeroAngler/og-zeroangler.png?v=1.4.2">
+<meta name="twitter:image" content="https://jcsorillo.github.io/ZeroAngler/og-zeroangler.png?v=1.4.4">
 <title>ZeroAngler | Fishing Forecasts, Tide & Weather Planner</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icon-192.png?v=1.4.2">
-<link rel="apple-touch-icon" href="icon-192.png?v=1.4.2">
+<link rel="icon" type="image/png" href="icon-192.png?v=1.4.4">
+<link rel="apple-touch-icon" href="icon-192.png?v=1.4.4">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
 <script type="application/ld+json">
 {
@@ -40,7 +40,7 @@
   "browserRequirements": "Requires a modern browser with JavaScript enabled.",
   "inLanguage": "en-PH",
   "isAccessibleForFree": true,
-  "softwareVersion": "1.4.2",
+  "softwareVersion": "1.5.4",
   "featureList": [
     "Location-aware fishing weather forecasts",
     "Modeled tide estimates and personal tide observations",
@@ -96,7 +96,7 @@ section{position:relative;padding:19px 18px;margin:16px 0;border:1px solid var(-
 .windows{list-style:none;padding:0;margin-top:9px}.windows li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.windows li span:first-child{font-weight:600}
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}svg{display:block;width:100%;height:auto;font:12px Barlow,system-ui,sans-serif}svg text{fill:var(--soft)}
 .tides{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px 14px;margin-top:10px}.tides>div{padding:11px 12px;border-radius:12px;background:var(--wash)}.tides b{display:block;font-size:1.05rem;color:var(--ink)}
-.bars{display:flex;align-items:flex-end;gap:3px;height:100px;padding-top:5px}.bars i{flex:1;background:var(--wash);border-radius:4px 4px 0 0;min-height:3px;transition:height .25s ease}.bars i.hi{background:var(--water)}.bars i.bad{background:var(--buoy)}.axis{display:flex;justify-content:space-between;font-size:.8rem;color:var(--soft)}
+.bars{display:flex;align-items:flex-end;gap:3px;height:100px;padding-top:5px}.bars i{flex:1;background:var(--wash);border-radius:4px 4px 0 0;min-height:3px;transition:height .25s ease}.bars i.hi{background:var(--water)}.bars i.bad{background:var(--buoy)}.bars i.past{opacity:.35}.axis{display:flex;justify-content:space-between;font-size:.8rem;color:var(--soft)}
 table{border-collapse:collapse;width:100%;font-size:.93rem;white-space:nowrap}td,th{padding:8px 10px 8px 0;border-bottom:1px solid var(--line);text-align:left}th{font-weight:700;color:var(--soft)}
 .warn{border-left:4px solid var(--buoy);background:color-mix(in srgb,var(--buoy) 9%,var(--raise));padding:12px 14px;margin:13px 0;border-radius:0 12px 12px 0}.tip{font-size:1.15rem}.tip b{color:var(--water)}
 nav{position:fixed;bottom:0;left:0;right:0;background:color-mix(in srgb,var(--raise) 94%,transparent);border-top:1px solid var(--line);display:flex;justify-content:center;padding:5px 0 env(safe-area-inset-bottom);z-index:1000;backdrop-filter:blur(18px);box-shadow:0 -8px 24px rgba(0,30,45,.08)}
@@ -716,6 +716,654 @@ nav[aria-label="Main navigation"] button:not(.home-nav){position:relative;z-inde
   #view:has(>.days) > .panel-weather,
   #view:has(>.days) > .panel-outlook { grid-column:1/-1; }
 }
+
+/* Adaptive reel profile form */
+#gearForm .gear-type-select{display:grid;gap:8px;max-width:520px;font-weight:600}
+#gearForm .gear-type-select select{width:100%;min-height:54px}
+#gearForm .gear-profile-heading{margin-top:6px}
+#gearForm .gear-profile-heading h3{margin:0 0 5px}
+#gearForm .gear-profile-heading p{margin:0}
+#gearForm .gear-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#gearForm .gear-fields>label{display:flex;flex-direction:column;min-width:0;gap:7px;line-height:1.35}
+#gearForm .gear-fields input,#gearForm .gear-fields select,#gearForm .gear-fields textarea{box-sizing:border-box;width:100%;min-width:0;min-height:52px;margin:0}
+#gearForm .gear-fields textarea{min-height:88px;resize:vertical}
+#gearForm .gear-fields .gear-notes{grid-column:1/-1}
+header .brand-row #themeToggle svg{display:block;width:22px;height:22px}
+@media(max-width:560px){#gearForm .gear-fields{grid-template-columns:minmax(0,1fr);gap:12px}}
+
+/* Footer actions stay on one line: information left, install right. */
+.footer-inner>.footer-links{display:flex;flex:1 1 auto;align-items:center;justify-content:space-between;gap:16px;min-width:min(100%,280px)}
+.footer-inner>.footer-brand{flex:1 1 100%}
+.footer-inner>.copyright{flex:1 1 100%}
+.auth-reset{display:inline-flex;min-height:32px;padding:2px 0;border:0;background:transparent;color:var(--water);text-decoration:underline;text-underline-offset:3px;align-self:flex-start}
+@media(max-width:420px){.footer-inner>.footer-links{gap:8px}.footer-links button{font-size:.78rem}}
+
+/* Desktop Gear bento: keep setup and reel reference side by side at equal top alignment. */
+@media(min-width:1280px){
+  #view.view-gear{display:grid;grid-template-columns:minmax(0,7fr) minmax(320px,5fr);align-items:start;gap:18px}
+  #view.view-gear>section:has(#gearForm){grid-column:1;grid-row:1;min-width:0;margin:0;align-self:start}
+  #view.view-gear>.gear-guide{grid-column:2;grid-row:1;min-width:0;margin:0;align-self:start}
+}
+
+/* Community recovery, retry and moderation details */
+.community-error,.reported-content{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:var(--raise)}
+.reported-content{margin:12px 0;background:var(--wash)}
+.reported-content h3{margin:6px 0}
+.community-actions .danger,.admin-item .danger{border-color:#b94b3a;color:#b94b3a}
+#passwordRecoveryForm{display:grid;gap:12px;max-width:480px}
+#passwordRecoveryForm label{display:grid;gap:6px}
+
+/* Gear weight converter is a full-width utility card. */
+#view.view-gear>.weight-converter{min-width:0}
+#view.view-gear>.weight-converter .row{align-items:start;max-width:720px}
+#view.view-gear>.weight-converter label{min-width:0;flex:1}
+@media(min-width:1280px){#view.view-gear>.weight-converter{grid-column:1/-1}}
+
+/* Shop landing page */
+#view.view-shop{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.85fr);align-items:start;gap:16px}
+.view-shop .shop-hero{grid-column:1/-1;background:linear-gradient(125deg,var(--deep),#0b6570 70%,#168b91);color:#f5ffff;border:1px solid #ffffff22;border-radius:22px;padding:clamp(22px,4vw,38px);box-shadow:var(--shadow)}
+.shop-hero .eyebrow,.shop-section-head .eyebrow{color:#a8dadd;letter-spacing:.16em;font-weight:800;font-size:.72rem}
+.shop-hero h1{font-size:clamp(2rem,4vw,3.1rem);line-height:1.08;margin:.35rem 0 .65rem;max-width:760px}
+.shop-hero>p:not(.eyebrow){max-width:690px;color:#d0e5e7;font-size:1.05rem}
+.shop-hero-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:20px}
+.shop-status{font-size:.85rem;color:#d0e5e7;display:inline-flex;align-items:center;gap:8px}
+.shop-status i{width:8px;height:8px;border-radius:50%;background:#f4c64e;box-shadow:0 0 0 4px #f4c64e25}
+.shop-categories{grid-column:1/-1;min-width:0}
+.shop-section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:4px 2px 14px}
+.shop-section-head h2{margin:.2rem 0 0}
+.shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.shop-category{min-width:0;border:1px solid var(--line);background:var(--paper);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.shop-category-top{display:flex;justify-content:space-between;align-items:center}
+.shop-category-top>small{font-weight:800;color:var(--soft);letter-spacing:.12em}
+.shop-category-icon{width:44px;height:44px;border-radius:14px;background:var(--wash);color:var(--teal);display:grid;place-items:center}
+.shop-category-icon svg{width:25px;height:25px}
+.shop-category h3{margin:15px 0 5px;font-size:1.08rem}
+.shop-category p{margin:0;color:var(--soft);font-size:.9rem;line-height:1.5}
+.shop-note{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:18px;border:1px solid var(--line);background:var(--paper);border-radius:18px;padding:20px}
+.shop-note h2{margin:0 0 5px;font-size:1.2rem}.shop-note p{margin:0;max-width:720px}
+@media(max-width:760px){#view.view-shop{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.shop-category{padding:14px}.shop-note{align-items:flex-start;flex-direction:column}}
+@media(max-width:420px){.shop-grid{grid-template-columns:1fr 1fr}.shop-category h3{font-size:.98rem}.shop-category p{font-size:.82rem}.shop-hero-actions{align-items:flex-start;flex-direction:column}.shop-section-head{align-items:flex-start;flex-direction:column}}
+
+/* People and project credits */
+.creator-credit{display:inline-flex;align-items:center;color:var(--water)!important;font-weight:800;text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:2px;text-underline-offset:3px;padding:1px 4px;border-radius:5px;background:color-mix(in srgb,var(--water) 10%,transparent);transition:background .18s ease,color .18s ease}
+.creator-credit:hover{background:color-mix(in srgb,var(--water) 18%,transparent);color:var(--ink)!important}
+.creator-credit:focus-visible,.tester-credits a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.tester-credits{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tester-credits li{min-width:0;display:grid;gap:4px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--wash)}
+.tester-credits a{width:fit-content;color:var(--water);font-weight:800;text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:3px}
+.tester-credits span{color:var(--soft);font-size:.84rem;line-height:1.4}
+@media(max-width:560px){.tester-credits{grid-template-columns:1fr}}
+
+/* v1.5.0 — admin control room and live affiliate catalog */
+#view.view-admin{display:block;max-width:1440px}
+#view.view-admin>section{margin:0 0 16px;min-width:0}
+.admin-hero{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:clamp(22px,3vw,36px)!important;background:linear-gradient(125deg,#062d42,#075c69 72%,#12858a)!important;color:#f2ffff;border:1px solid #ffffff24}
+.admin-hero .eyebrow{color:#a9e4df;letter-spacing:.16em;font-size:.72rem;font-weight:800}
+.admin-hero h1{font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.08;margin:6px 0}
+.admin-hero p:not(.eyebrow){color:#d0e5e7;max-width:650px}
+.admin-hero-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.admin-secure-pill{font-size:.78rem;color:#c6f2d5;border:1px solid #b5f1cf55;background:#ffffff12;border-radius:999px;padding:8px 12px;white-space:nowrap}
+.admin-hero-actions button{color:white;border-color:#ffffff55;background:#ffffff12}
+.admin-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.admin-metric{display:grid;gap:5px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--raise);box-shadow:var(--shadow)}
+.admin-metric small{color:var(--soft);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.68rem}
+.admin-metric b{font-size:clamp(1.7rem,2.8vw,2.25rem);line-height:1.1;color:var(--water);font-variant-numeric:tabular-nums}
+.admin-metric span{font-size:.88rem;color:var(--soft)}
+.admin-workspace{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;align-items:start}
+.admin-workspace-nav,.admin-card{border:1px solid var(--line);border-radius:18px;background:var(--raise);box-shadow:var(--shadow);min-width:0}
+.admin-workspace-nav{padding:16px;position:sticky;top:14px;display:grid;gap:8px}
+.admin-workspace-nav .eyebrow{padding:3px 7px;font-size:.68rem;letter-spacing:.15em}
+.admin-workspace-nav button{display:flex;align-items:center;gap:10px;text-align:left;min-height:46px;border:1px solid transparent;background:transparent;color:var(--soft);font-weight:700}
+.admin-workspace-nav button span{font-size:1.1rem;width:22px;text-align:center}
+.admin-workspace-nav button.active{background:var(--wash);color:var(--ink);border-color:var(--line)}
+.admin-workspace-note{font-size:.75rem;color:var(--soft);line-height:1.45;border-top:1px solid var(--line);padding:13px 5px 2px;margin-top:6px}
+.admin-workspace-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start;min-width:0}
+.admin-workspace-content>section{margin:0!important;min-width:0;height:auto!important}
+.admin-workspace-content>section:first-child{grid-column:1/-1}
+.admin-workspace-content:has(.admin-product-editor){grid-template-columns:minmax(0,1fr)}
+.admin-workspace-content>section:nth-child(n+2){grid-column:span 1}
+.admin-workspace-content>section h2{font-size:1.15rem!important}
+.admin-card{padding:clamp(16px,2vw,24px)}
+.admin-card-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:18px}
+.admin-card-heading h2{margin:3px 0}
+.admin-card-heading .eyebrow{font-size:.68rem;letter-spacing:.14em;color:var(--water);font-weight:800}
+.admin-card-heading .muted{margin:0;font-size:.86rem}
+.admin-count{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:99px;background:var(--wash);font-size:.75rem}
+.admin-notice{margin:0 0 14px;padding:10px 12px;border-radius:10px;background:var(--wash);color:var(--ink)}
+.admin-product-form{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(220px,.7fr);gap:16px;max-width:none!important}
+.admin-form-main{display:grid;gap:12px;min-width:0}
+.admin-product-form label{display:grid;gap:6px;min-width:0;color:var(--soft);font-size:.86rem;font-weight:650}
+.admin-product-form input,.admin-product-form textarea,.admin-product-form select{width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:var(--paper);color:var(--ink);font:inherit;font-size:.92rem}
+.admin-product-form textarea{resize:vertical;min-height:100px}
+.admin-wide{grid-column:1/-1}
+.admin-field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.admin-check{display:flex!important;align-items:center;gap:10px!important;align-self:end;min-height:44px}
+.admin-check input{width:18px;height:18px;min-height:18px;accent-color:var(--water)}
+.admin-image-panel{display:grid;align-content:start;gap:12px;padding:12px;border:1px dashed var(--line);border-radius:14px;background:color-mix(in srgb,var(--wash) 28%,transparent)}
+.admin-product-preview{width:100%;max-height:230px;object-fit:contain;border-radius:10px;background:white}
+.admin-product-placeholder{min-height:170px;display:grid;place-content:center;gap:4px;text-align:center;border-radius:10px;background:var(--wash);color:var(--soft)}
+.admin-product-placeholder span{font-size:2rem;color:var(--water)}
+.admin-product-placeholder small{font-size:.8rem}
+.admin-image-panel>small{font-size:.74rem;line-height:1.45}
+.admin-form-actions{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.admin-form-actions .primary{min-width:180px}
+.admin-product-totals{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.admin-product-totals span{border:1px solid var(--line);border-radius:999px;padding:6px 9px;color:var(--soft);font-size:.73rem;white-space:nowrap}
+.admin-product-totals b{color:var(--ink)}
+.admin-product-table-wrap{width:100%;overflow-x:auto}
+.admin-product-table{width:100%;border-collapse:collapse;min-width:650px;font-size:.84rem}
+.admin-product-table th,.admin-product-table td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.admin-product-table th{font-size:.7rem;color:var(--soft);font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.admin-product-cell{display:flex;align-items:center;gap:10px;min-width:180px}
+.admin-product-cell img,.admin-thumb-empty{width:48px;height:48px;object-fit:contain;border-radius:9px;background:var(--wash);flex:none}
+.admin-product-cell div{display:grid;gap:3px;min-width:0}
+.admin-product-cell b{overflow-wrap:anywhere}
+.admin-product-cell small{font-size:.74rem;color:var(--soft)}
+.admin-status{display:inline-flex;border-radius:999px;padding:5px 9px;font-size:.7rem;font-weight:800;text-transform:capitalize}
+.status-published{background:#d9f5e5;color:#176b3d}.status-draft{background:#eceff1;color:#52616a}.status-archived{background:#ffeadf;color:#98482c}
+.admin-row-actions{display:flex;gap:5px;flex-wrap:wrap}
+.admin-row-actions button{padding:6px 9px;min-height:32px;font-size:.72rem}
+.admin-row-actions .danger{color:#b84a3a;border-color:#e3b2a9}
+.admin-empty,.admin-access-denied{padding:28px;text-align:center;border:1px dashed var(--line);border-radius:14px;background:var(--paper)}
+.admin-access-denied{margin:20px auto!important;max-width:700px}
+.admin-access-denied .eyebrow{color:var(--water);font-weight:800;letter-spacing:.15em}
+.shop-catalog,.shop-disclosure,.shop-empty{grid-column:1/-1;min-width:0}
+.shop-filter-row{display:flex;align-items:end;gap:12px;margin:16px 0}
+.shop-filter-row label{display:grid;gap:5px;min-width:190px;color:var(--soft);font-size:.8rem;font-weight:700}
+.shop-filter-row input,.shop-filter-row select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--raise);color:var(--ink);font:inherit}
+.shop-filter-row .shop-search-label{flex:1}
+.shop-product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.shop-product-card{overflow:hidden;display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:18px;background:var(--raise);box-shadow:var(--shadow)}
+.shop-product-card[hidden]{display:none}
+.shop-product-image{position:relative;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;background:var(--wash)}
+.shop-product-image img{width:100%;height:100%;object-fit:contain;padding:12px}
+.shop-product-image-empty{color:var(--soft);font-weight:900;letter-spacing:.16em}
+.shop-featured{position:absolute;top:10px;left:10px;padding:5px 9px;border-radius:99px;background:var(--sun);color:#3d321a;font-size:.68rem;font-weight:800}
+.shop-product-copy{display:flex;flex-direction:column;gap:7px;padding:16px;height:100%}
+.shop-product-category{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--water);font-weight:800}
+.shop-product-copy h3{font-size:1.04rem;line-height:1.3}
+.shop-product-brand,.shop-product-description{color:var(--soft);font-size:.84rem;line-height:1.5}
+.shop-product-description{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:3.7em}
+.shop-product-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px}
+.shop-product-bottom span{font-size:.75rem;color:var(--soft)}
+.shop-price{font-size:1.04rem}
+.shop-product-link{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding:11px 13px;border-radius:10px;background:var(--deep);color:#fff;text-decoration:none;font-weight:800;font-size:.85rem}
+.shop-product-link:hover{background:var(--water)}
+.shop-empty{padding:clamp(24px,5vw,54px);text-align:center;border:1px solid var(--line);border-radius:20px;background:var(--raise)}
+.shop-empty h2{margin:8px 0}.shop-empty p{margin:0 auto 18px;max-width:560px}
+.shop-empty-icon{font-size:3rem;color:var(--water)}
+.shop-disclosure{padding:14px 16px;border-left:3px solid var(--sun);background:var(--raise);border-radius:10px}
+.shop-disclosure p{margin:4px 0 0;font-size:.82rem}
+.shop-note{min-width:0}
+@media(max-width:980px){.admin-workspace{grid-template-columns:190px minmax(0,1fr)}.admin-product-form{grid-template-columns:1fr}.admin-image-panel{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.admin-product-preview,.admin-product-placeholder{grid-row:span 3}.shop-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.admin-hero{align-items:flex-start;flex-direction:column}.admin-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-workspace{grid-template-columns:minmax(0,1fr)}.admin-workspace-nav{position:static;grid-template-columns:1fr 1fr}.admin-workspace-nav .eyebrow,.admin-workspace-note{grid-column:1/-1}.admin-workspace-content{grid-template-columns:minmax(0,1fr)}.admin-workspace-content>section{grid-column:1/-1!important}.admin-card-heading{flex-direction:column}.admin-product-totals{justify-content:flex-start}.shop-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.shop-filter-row{align-items:stretch;flex-direction:column}.shop-filter-row label{min-width:0;width:100%}}
+@media(max-width:460px){.admin-field-grid{grid-template-columns:1fr}.admin-image-panel{grid-template-columns:1fr}.admin-product-preview,.admin-product-placeholder{grid-row:auto}.admin-form-actions{align-items:stretch;flex-direction:column}.admin-form-actions .primary{width:100%}.shop-product-grid{gap:10px}.shop-product-copy{padding:12px}.shop-product-copy h3{font-size:.92rem}.shop-product-description{font-size:.78rem}.shop-product-bottom{align-items:flex-start;flex-direction:column}}
+
+
+/* Admin overview dashboard */
+.admin-overview-content{display:block!important}
+.admin-overview-intro{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:0!important;padding:6px 2px 2px}
+.admin-overview-intro h2{font-size:clamp(1.35rem,2vw,1.75rem)!important;margin:2px 0 5px}
+.admin-overview-intro p{margin:0}
+.admin-overview-actions{display:flex;gap:9px;flex-wrap:wrap}
+.admin-metrics-six{grid-template-columns:repeat(6,minmax(0,1fr))}
+.admin-overview-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;align-items:start}
+.admin-overview-card{grid-column:span 6;min-width:0}
+.admin-community-pulse{grid-column:span 7}
+.admin-moderation-pulse{grid-column:span 5}
+.admin-shop-pulse{grid-column:span 5}
+.admin-recent-products{grid-column:span 7}
+.admin-recent-community{grid-column:span 7}
+.admin-activity-card{grid-column:span 5}
+.admin-overview-card .admin-card-heading{align-items:center;margin-bottom:15px}
+.admin-overview-card .admin-card-heading button{white-space:nowrap;font-size:.76rem;padding:8px 10px}
+.admin-stat-pair{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0 20px}
+.admin-stat-pair>div{display:grid;gap:3px;padding:11px;border-radius:12px;background:var(--wash)}
+.admin-stat-pair b,.admin-shop-total b{font-size:1.35rem;font-variant-numeric:tabular-nums;color:var(--water)}
+.admin-stat-pair span,.admin-shop-total span{font-size:.72rem;color:var(--soft)}
+.admin-mini-heading{font-size:.85rem!important;margin:0 0 9px}
+.admin-bar-row{display:grid;gap:5px;margin:10px 0}
+.admin-bar-row>div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:.78rem}
+.admin-bar-row>div:first-child span{color:var(--soft)}
+.admin-bar-track,.admin-stacked-track{height:8px;border-radius:99px;background:var(--wash);overflow:hidden}
+.admin-bar-track i,.admin-stacked-track i{display:block;height:100%;border-radius:99px}
+.bar-approved{background:#299b77}.bar-pending{background:#e6ad42}.bar-rejected{background:#d36a54}.bar-hidden{background:#87949b}
+.admin-attention-count{display:grid;place-items:center;min-width:42px;height:42px;padding:0 10px;border-radius:14px;background:var(--wash);color:var(--water);font-size:1.2rem;font-weight:850}
+.admin-attention-list{display:grid;gap:7px}
+.admin-attention-list button{display:flex;align-items:center;gap:11px;text-align:left;width:100%;padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+.admin-attention-list button>span:nth-child(2){display:grid;gap:2px;flex:1}
+.admin-attention-list small,.admin-recent-row small,.admin-timeline-row small{display:block;color:var(--soft);font-size:.73rem;margin-top:3px}
+.admin-attention-icon,.admin-recent-symbol{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:10px;background:var(--wash);color:var(--water);font-weight:800}
+.admin-overview-footnote,.admin-featured-note{font-size:.75rem;color:var(--soft);padding-top:13px;margin-top:13px;border-top:1px solid var(--line)}
+.admin-shop-total{display:grid;gap:1px;margin:8px 0 12px}
+.admin-shop-total b{font-size:2rem}
+.admin-stacked-track{display:flex;height:12px}
+.admin-stacked-track i{border-radius:0}
+.admin-shop-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:13px}
+.admin-shop-legend span{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:.68rem;color:var(--soft)}
+.admin-shop-legend i{width:8px;height:8px;border-radius:50%}
+.admin-shop-legend b{color:var(--ink)}
+.admin-recent-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line);min-width:0}
+.admin-recent-row>div{flex:1;min-width:0}
+.admin-recent-row>div>b{display:block;overflow-wrap:anywhere;font-size:.83rem}
+.admin-recent-row .admin-status{flex:none}
+.admin-overview-empty{padding:18px;border:1px dashed var(--line);border-radius:12px;color:var(--soft);font-size:.84rem}
+.admin-timeline-row{display:flex;gap:11px;position:relative;padding:0 0 15px 2px}
+.admin-timeline-row:before{content:"";position:absolute;left:5px;top:13px;bottom:-1px;width:1px;background:var(--line)}
+.admin-timeline-row:last-child:before{display:none}
+.admin-timeline-row>i{width:9px;height:9px;margin-top:5px;flex:none;border-radius:50%;background:var(--water);z-index:1}
+.admin-timeline-row>div{display:grid;gap:2px;min-width:0}
+.admin-timeline-row b{text-transform:capitalize;font-size:.82rem}
+@media(max-width:1100px){.admin-metrics-six{grid-template-columns:repeat(3,minmax(0,1fr))}.admin-community-pulse,.admin-moderation-pulse,.admin-shop-pulse,.admin-recent-products,.admin-recent-community,.admin-activity-card{grid-column:span 6}}
+@media(max-width:760px){.admin-overview-intro{align-items:flex-start;flex-direction:column}.admin-metrics-six{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-overview-grid{grid-template-columns:minmax(0,1fr)}.admin-community-pulse,.admin-moderation-pulse,.admin-shop-pulse,.admin-recent-products,.admin-recent-community,.admin-activity-card{grid-column:1/-1}.admin-stat-pair{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-shop-legend{grid-template-columns:1fr}.admin-overview-card .admin-card-heading{align-items:flex-start;flex-direction:column}}
+
+/* Private admin route sign-in */
+.admin-login{max-width:560px!important;margin:clamp(36px,8vh,90px) auto!important;text-align:left;padding:clamp(24px,5vw,42px)!important;background:var(--raise)!important}
+.admin-login h1{font-size:clamp(1.8rem,4vw,2.5rem);margin:6px 0 10px}
+.admin-login .community-auth{max-width:none;width:100%}
+.admin-login .community-auth label{display:grid;gap:7px;margin:14px 0}
+.admin-login .community-auth input{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit}
+.admin-login .community-auth button{width:100%;margin-top:8px}
+
+/* Admin workspace refinement: fluid grid, aligned cards and draggable sidebar */
+#view.view-admin{width:min(100% - 28px,1560px);padding-top:clamp(14px,2vw,26px);padding-bottom:40px}
+.admin-hero{align-items:center;min-height:154px;border-radius:20px}
+.admin-hero>div:first-child{min-width:0;max-width:760px}
+.admin-hero-actions{justify-content:flex-end}
+.admin-metrics-six{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));align-items:stretch}
+.admin-metric{min-height:112px;align-content:start}
+.admin-workspace{--admin-sidebar-width:236px;grid-template-columns:minmax(190px,var(--admin-sidebar-width)) 10px minmax(0,1fr);gap:0;align-items:stretch}
+.admin-workspace-nav{position:sticky;top:14px;align-self:start;min-width:0}
+.admin-resize-handle{position:relative;z-index:2;align-self:stretch;min-height:220px;cursor:col-resize;touch-action:none;display:grid;place-items:center;outline:none}
+.admin-resize-handle:before{content:"";width:3px;height:48px;border-radius:9px;background:var(--line);transition:background .15s,width .15s}
+.admin-resize-handle:hover:before,.admin-resize-handle:focus-visible:before,.admin-workspace.is-resizing .admin-resize-handle:before{width:5px;background:var(--water)}
+.admin-resize-handle:focus-visible{outline:2px solid var(--water);outline-offset:-2px;border-radius:8px}
+.admin-workspace.is-resizing,.admin-workspace.is-resizing *{user-select:none;cursor:col-resize!important}
+.admin-workspace-content{grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;padding-left:6px}
+.admin-workspace-content>section{min-width:0}
+.admin-overview-grid{grid-template-columns:repeat(12,minmax(0,1fr));align-items:stretch}
+.admin-overview-card{height:100%;min-width:0;overflow-wrap:anywhere}
+.admin-community-pulse{grid-column:span 7}
+.admin-moderation-pulse{grid-column:span 5}
+.admin-shop-pulse{grid-column:span 5}
+.admin-recent-products{grid-column:span 7}
+.admin-recent-community{grid-column:span 7}
+.admin-activity-card{grid-column:span 5}
+.admin-product-form{grid-template-columns:minmax(0,1.55fr) minmax(230px,.75fr);align-items:start}
+.admin-product-list{min-width:0}
+.admin-product-table-wrap{border:1px solid var(--line);border-radius:12px}
+.admin-overview-card .admin-card-heading{min-height:54px}
+.admin-passphrase-card{max-width:520px!important;margin:clamp(44px,10vh,110px) auto!important;padding:clamp(26px,4vw,42px)!important;border-radius:22px!important;box-shadow:var(--shadow)}
+.admin-passphrase-card h1{font-size:clamp(2rem,5vw,2.8rem);line-height:1.05;margin:6px 0 12px}
+.admin-passphrase-card .community-auth{max-width:none;width:100%;margin-top:24px}
+.admin-passphrase-card .community-auth label{display:grid;gap:8px;color:var(--soft);font-weight:700}
+.admin-passphrase-card .community-auth input{width:100%;min-height:50px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit}
+.admin-passphrase-card .community-auth button{width:100%;min-height:48px;margin-top:14px}
+.admin-lock-mark{display:grid;place-items:center;width:48px;height:48px;margin-bottom:20px;border-radius:15px;background:var(--wash);color:var(--water);font-size:1.7rem}
+.admin-security-note{margin:20px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:.75rem;color:var(--soft)}
+@media(max-width:1050px){.admin-workspace{--admin-sidebar-width:208px}.admin-metrics-six{grid-template-columns:repeat(3,minmax(0,1fr))}.admin-overview-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.admin-community-pulse,.admin-moderation-pulse,.admin-shop-pulse,.admin-recent-products,.admin-recent-community,.admin-activity-card{grid-column:span 3}}
+@media(max-width:760px){#view.view-admin{width:min(100% - 20px,100%);padding-top:10px}.admin-workspace{grid-template-columns:minmax(0,1fr);gap:10px}.admin-resize-handle{display:none}.admin-workspace-nav{position:static;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.admin-workspace-nav .eyebrow,.admin-workspace-note{grid-column:1/-1}.admin-workspace-nav button{justify-content:center;text-align:center;padding:8px 6px;font-size:.76rem;min-width:0}.admin-workspace-nav button span{display:none}.admin-workspace-content{padding-left:0;grid-template-columns:minmax(0,1fr)}.admin-workspace-content>section{grid-column:1/-1!important}.admin-overview-grid{grid-template-columns:minmax(0,1fr)}.admin-community-pulse,.admin-moderation-pulse,.admin-shop-pulse,.admin-recent-products,.admin-recent-community,.admin-activity-card{grid-column:1/-1}.admin-hero-actions{justify-content:flex-start}.admin-product-form{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.admin-metrics-six{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.admin-metric{padding:13px;min-height:100px}.admin-metric b{font-size:1.65rem}.admin-stat-pair{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-shop-legend{grid-template-columns:1fr}.admin-product-totals{justify-content:flex-start}.admin-overview-intro{gap:12px}}
+
+/* Keep the private admin route separate from public site chrome */
+body.admin-route header,body.admin-route .site-footer,body.admin-route>nav,body.admin-route nav[aria-label="Main navigation"]{display:none!important}
+body.admin-route{padding-bottom:env(safe-area-inset-bottom)}
+body.admin-route #view{margin-inline:auto}
+
+/* Account data controls: compact, accessible action cards */
+.data-management-section{display:grid;gap:18px}
+.data-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px}
+.data-section-heading h2{margin:2px 0 0}
+.data-section-heading>p{max-width:380px;margin:0;font-size:.86rem;line-height:1.55}
+.data-management-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.data-action-card{position:relative;display:flex;align-items:center;gap:13px;min-width:0;min-height:92px;width:100%;padding:16px;text-align:left;border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer;transition:border-color .18s ease,background .18s ease,transform .18s ease}
+.data-action-card:hover{border-color:var(--water);background:var(--raise);transform:translateY(-1px)}
+.data-action-card:focus-visible{outline:3px solid color-mix(in srgb,var(--water) 38%,transparent);outline-offset:3px}
+.data-action-icon{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:13px;background:var(--wash);color:var(--water);font-size:1.45rem;font-weight:700}
+.data-action-copy{display:grid;gap:4px;min-width:0;flex:1}
+.data-action-copy strong{font-size:.94rem;line-height:1.3}
+.data-action-copy small{font-size:.76rem;line-height:1.45;color:var(--soft);font-weight:400}
+.data-action-arrow{flex:none;color:var(--water);font-size:1rem}
+.data-restore-card{cursor:pointer}
+.data-restore-card input{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%);border:0}
+.data-restore-card:focus-within{outline:3px solid color-mix(in srgb,var(--water) 38%,transparent);outline-offset:3px}
+.data-delete-card{grid-column:1/-1;min-height:76px;border-color:color-mix(in srgb,#c75a50 28%,var(--line))}
+.data-delete-card .data-action-icon{background:color-mix(in srgb,#c75a50 10%,var(--paper));color:#b94c44}
+.data-delete-card .data-action-copy strong{color:#b94c44}
+.data-delete-card:hover{border-color:#c75a50}
+.data-management-status{min-height:0;margin:0;font-size:.82rem}
+.data-management-status:empty{display:none}
+@media(max-width:620px){.data-section-heading{align-items:flex-start;flex-direction:column;gap:6px}.data-section-heading>p{max-width:none}.data-management-grid{grid-template-columns:minmax(0,1fr)}.data-delete-card{grid-column:auto}.data-action-card{min-height:82px;padding:13px}.data-action-icon{width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){.data-action-card{transition:none}.data-action-card:hover{transform:none}}
+
+/* Refined account data panel: consistent action rows and responsive stacking */
+.data-management-section{
+  gap:16px;
+  padding:clamp(17px,3vw,24px);
+}
+.data-section-heading{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-items:start;
+  gap:6px;
+}
+.data-section-heading h2{margin:0}
+.data-section-heading>p{
+  max-width:52ch;
+  margin:0;
+  font-size:.88rem;
+  line-height:1.5;
+}
+.data-management-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  align-items:stretch;
+}
+.data-action-card{
+  display:grid;
+  grid-template-columns:42px minmax(0,1fr) auto;
+  align-items:center;
+  gap:12px;
+  min-height:88px;
+  padding:14px;
+  border-radius:14px;
+  background:var(--raise);
+}
+.data-action-copy{min-width:0;overflow-wrap:anywhere}
+.data-action-copy strong{font-size:.96rem;line-height:1.25}
+.data-action-copy small{font-size:.78rem;line-height:1.4}
+.data-action-arrow{align-self:center}
+.data-restore-card{min-width:0}
+.data-restore-card input{
+  display:block!important;
+  position:absolute!important;
+  inset:auto auto 10px 14px!important;
+  width:1px!important;
+  height:1px!important;
+  padding:0!important;
+  margin:0!important;
+  opacity:0!important;
+  overflow:hidden!important;
+  clip-path:inset(50%)!important;
+  white-space:nowrap!important;
+}
+.data-restore-card .data-action-copy strong,
+.data-restore-card .data-action-copy small{pointer-events:none}
+.data-delete-card{
+  grid-column:1/-1;
+  min-height:78px;
+  background:color-mix(in srgb,#c75a50 3%,var(--raise));
+}
+.data-management-status{padding-top:2px}
+@media(max-width:760px){
+  .data-management-section{gap:14px}
+  .data-management-grid{grid-template-columns:minmax(0,1fr);gap:9px}
+  .data-action-card{min-height:78px;padding:12px 13px}
+  .data-delete-card{grid-column:auto;margin-top:2px}
+}
+@media(max-width:380px){
+  .data-action-card{grid-template-columns:36px minmax(0,1fr) auto;gap:10px}
+  .data-action-icon{width:36px;height:36px;border-radius:11px;font-size:1.2rem}
+  .data-action-copy strong{font-size:.91rem}
+  .data-action-copy small{font-size:.73rem}
+}
+
+/* Your data — clear, balanced backup actions */
+.data-management-section{min-width:0}
+.data-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:18px}
+.data-section-heading h2{margin:0}
+.data-section-heading>p{max-width:440px;margin:0;color:var(--soft);font-size:.9rem;line-height:1.5}
+.data-management-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+.data-action-card{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr) 20px;align-items:center;gap:12px;min-width:0;min-height:104px;padding:17px;text-align:left;border:1px solid var(--line);border-radius:16px;background:var(--raise);color:var(--ink);box-shadow:none;cursor:pointer;transition:border-color .16s ease,background .16s ease,transform .16s ease}
+.data-action-card:hover{border-color:var(--water);background:var(--wash);transform:translateY(-1px)}
+.data-action-card:focus-visible{outline:3px solid var(--water);outline-offset:3px}
+.data-action-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:var(--wash);color:var(--water);font-size:1.35rem;font-weight:800}
+.data-action-copy{display:grid;gap:5px;min-width:0}
+.data-action-copy strong{font-size:.98rem;line-height:1.25}
+.data-action-copy small{color:var(--soft);font-size:.8rem;line-height:1.4;font-weight:500}
+.data-action-arrow{justify-self:end;color:var(--soft);font-size:1rem}
+.data-restore-card{cursor:pointer}
+.data-restore-card input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.data-restore-card:focus-within{outline:3px solid var(--water);outline-offset:3px}
+.data-delete-card{grid-column:1/-1;min-height:82px;border-color:color-mix(in srgb,#bd5548 35%,var(--line))}
+.data-delete-card .data-action-icon{background:color-mix(in srgb,#bd5548 12%,transparent);color:#b94b3a}
+.data-delete-card:hover{border-color:#b94b3a;background:color-mix(in srgb,#b94b3a 5%,var(--raise))}
+.data-management-status{min-height:1.3em;margin:12px 2px 0;font-size:.84rem}
+#gearForm .gear-fields input::placeholder,#gearForm .gear-fields textarea::placeholder{color:var(--soft);opacity:.68}
+#gearForm .gear-fields input:not(:placeholder-shown),#gearForm .gear-fields textarea:not(:placeholder-shown){color:var(--ink)}
+@media(max-width:600px){
+ .data-section-heading{align-items:flex-start;flex-direction:column;gap:7px}
+ .data-management-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+ .data-action-card,.data-delete-card{grid-column:1;min-height:88px;padding:14px}
+ .data-action-icon{width:38px;height:38px}
+}
+
+/* v1.5.3 whole-site layout cleanup */
+body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+main.wrap{flex:1 0 auto;width:100%}
+.site-footer{margin-top:auto;flex:0 0 auto}
+#view.view-grid{align-items:start!important}
+#view.view-grid>section{height:auto!important;align-self:start;min-height:0}
+#view.view-forecast{align-items:start!important}
+#view.view-forecast>section{height:auto!important;align-self:start;min-height:0}
+#view.view-community,#view.view-trips,#view.view-about,#view.view-admin{align-items:start!important}
+#view.view-community>*,#view.view-trips>*,#view.view-about>*,#view.view-admin>*{height:auto!important;align-self:start}
+#view.view-community>.community-empty{min-height:210px;height:auto!important}
+#view.view-trips>.intelligence{min-height:0}
+#view.view-gear{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;align-items:start!important}
+#view.view-gear>section{height:auto!important;min-width:0;align-self:start}
+#view.view-gear>section:has(#gearForm){grid-column:1/span 7!important;grid-row:1!important}
+#view.view-gear>.gear-guide{grid-column:8/span 5!important;grid-row:1!important}
+#view.view-gear>.weight-converter{grid-column:1/-1!important;grid-row:2!important;width:100%;min-width:0}
+#view.view-gear>.weight-converter .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:720px}
+#view.view-gear>.weight-converter label{min-width:0;width:100%}
+#view.view-shop{align-items:start!important}
+#view.view-shop>*{height:auto!important;align-self:start}
+#view:has(#import){align-items:start!important}
+#view:has(#import)>section{height:auto!important;align-self:start}
+#view.view-admin{align-items:start!important;min-width:0}
+#view.view-admin>section{height:auto!important;align-self:start}
+.admin-overview-grid{align-items:start!important}
+.admin-overview-card{height:auto!important;align-self:start}
+.admin-workspace{align-items:start!important}
+.admin-workspace-nav{height:auto!important}
+.admin-workspace-content>section{height:auto!important}
+#view.view-admin:has(.admin-passphrase-card){min-height:calc(100svh - 24px);display:flex!important;align-items:center!important;justify-content:center!important}
+.admin-passphrase-card{width:min(100%,560px)!important;max-width:560px!important;margin:24px auto!important}
+#view.view-admin:has(.admin-passphrase-card) .admin-passphrase-card{align-self:center}
+@media(min-width:761px) and (max-width:1050px){
+  #view.view-gear{grid-template-columns:minmax(0,1fr)!important}
+  #view.view-gear>section:has(#gearForm),#view.view-gear>.gear-guide,#view.view-gear>.weight-converter{grid-column:1/-1!important;grid-row:auto!important}
+  #view.view-gear>section:has(#gearForm){max-width:none!important}
+}
+@media(max-width:760px){
+  body{padding-bottom:calc(98px + env(safe-area-inset-bottom))}
+  main.wrap{min-height:0}
+  #view.view-gear{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  #view.view-gear>section:has(#gearForm),#view.view-gear>.gear-guide,#view.view-gear>.weight-converter{grid-column:1/-1!important;grid-row:auto!important}
+  #view.view-gear>.weight-converter .row{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){
+  #view.view-forecast{grid-template-columns:minmax(0,1fr)!important}
+  #view.view-forecast>section{grid-column:1/-1!important}
+}
+
+/* Make desktop-site mode on a physical phone behave like the phone-sized layout. */
+html.touch-compact body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+html.touch-compact header{padding:12px 0 14px}
+html.touch-compact header .wrap{padding-left:14px;padding-right:14px}
+html.touch-compact header .brand-row .brand-logo{width:min(250px,62vw);max-width:250px;max-height:82px}
+html.touch-compact header .place{margin-top:10px;gap:10px}
+html.touch-compact header .place b{font-size:1.08rem}
+html.touch-compact header .place button{min-height:42px;padding:8px 12px;font-size:.84rem}
+html.touch-compact main.wrap{width:100%;max-width:100%;padding-left:14px;padding-right:14px}
+html.touch-compact #view.view-grid,
+html.touch-compact #view:has(>.days),
+html.touch-compact #view:has(#tripForm),
+html.touch-compact #view:has(.community-hero),
+html.touch-compact #view:has(#gearForm),
+html.touch-compact #view:has(#import),
+html.touch-compact #view.view-shop,
+html.touch-compact #view.view-admin{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important;align-items:start!important;padding:12px 14px 24px!important}
+html.touch-compact #view.view-grid>*,
+html.touch-compact #view:has(>.days)>*,
+html.touch-compact #view:has(#tripForm)>*,
+html.touch-compact #view:has(.community-hero)>*,
+html.touch-compact #view:has(#gearForm)>*,
+html.touch-compact #view:has(#import)>*,
+html.touch-compact #view.view-shop>*,
+html.touch-compact #view.view-admin>*{grid-column:1/-1!important;grid-row:auto!important;width:100%;height:auto!important;min-width:0;max-width:100%;align-self:start}
+html.touch-compact #view.view-grid>section{padding:16px 15px;border-radius:16px}
+html.touch-compact #view.view-community>.community-auth-panel{display:block!important}
+html.touch-compact #view.view-community>.community-feed{display:block!important}
+html.touch-compact #view.view-trips #tripForm>.row{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.touch-compact #view.view-gear{grid-template-columns:minmax(0,1fr)!important}
+html.touch-compact #view.view-gear>section:has(#gearForm),
+html.touch-compact #view.view-gear>.gear-guide,
+html.touch-compact #view.view-gear>.weight-converter{grid-column:1/-1!important;grid-row:auto!important}
+html.touch-compact #view.view-gear .gear-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.touch-compact #view.view-gear>.weight-converter .row{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
+html.touch-compact .admin-workspace{grid-template-columns:minmax(0,1fr)!important;gap:10px}
+html.touch-compact .admin-resize-handle{display:none!important}
+html.touch-compact .admin-workspace-nav{position:static;grid-template-columns:repeat(3,minmax(0,1fr))}
+html.touch-compact .admin-overview-grid{grid-template-columns:minmax(0,1fr)}
+html.touch-compact .admin-overview-grid>.admin-overview-card{grid-column:1/-1!important}
+html.touch-compact nav[aria-label="Main navigation"]{width:min(620px,calc(100% - 24px));left:50%;right:auto;bottom:10px;transform:translateX(-50%);padding:6px 8px;gap:2px}
+html.touch-compact nav[aria-label="Main navigation"] button{min-width:0;padding:6px 3px;font-size:.72rem}
+html.touch-compact nav[aria-label="Main navigation"] .home-nav{width:58px;height:58px;min-height:58px}
+html.touch-compact .site-footer{padding-left:14px;padding-right:14px}
+@media(prefers-reduced-motion:reduce){html.touch-compact *{scroll-behavior:auto!important}}
+
+/* v1.5.4 — X-inspired Community timeline, built around ZeroAngler's brand */
+#view.view-community{align-items:start!important}
+#view.view-community>.community-x-layout{grid-column:1/-1!important;width:100%;max-width:1280px;margin:0 auto!important;display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,300px);gap:20px;align-items:start}
+.community-x-main{display:grid;gap:14px;min-width:0}
+.community-x-main>.community-hero{padding:18px 20px;border-radius:17px}
+.community-x-main>.community-hero .community-top h2{margin:2px 0 5px;font-size:clamp(1.4rem,2vw,1.9rem)}
+.community-x-main>.community-hero .community-top p.muted{margin:0;font-size:.9rem}
+.community-x-main>.community-hero .community-userline{margin-top:12px;padding-top:10px}
+.community-x-main>.community-auth-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,.95fr);gap:24px;align-items:center;min-height:260px;padding:24px}
+.community-x-main>.community-auth-panel .community-intro h2{font-size:clamp(1.8rem,3vw,2.6rem)}
+.community-x-main>.community-compose{padding:18px 20px;border:1px solid var(--line);border-radius:17px;background:var(--raise);box-shadow:var(--shadow)}
+.community-compose-heading{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.community-compose-heading h2{margin:0;font-size:1.28rem}
+.community-compose-heading p{margin:2px 0 0;font-size:.86rem}
+.community-compose-avatar{width:42px;height:42px;flex:0 0 42px}
+.community-compose form{max-width:none;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.community-compose form label{margin:0;min-width:0}
+.community-compose form input:not([type=file]),.community-compose form select,.community-compose form textarea{width:100%;min-width:0}
+.community-compose form textarea{min-height:100px}
+.community-photo-field{display:grid!important;gap:6px}
+.community-compose-actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.community-compose-actions small{color:var(--soft);font-size:.78rem;line-height:1.4}
+.community-compose-actions button{min-width:104px}
+.community-compose #communityMsg{min-height:1.2em;margin:0}
+.community-x-aside{display:grid;gap:12px;min-width:0;position:sticky;top:14px}
+.community-x-aside>section{padding:18px;border:1px solid var(--line);border-radius:17px;background:var(--raise);min-width:0}
+.community-x-aside .eyebrow{color:var(--water)}
+.community-x-aside h2{margin:3px 0 9px;font-size:1.35rem}
+.community-x-aside ul{padding-left:18px;margin:12px 0 0;color:var(--soft);font-size:.88rem}
+.community-x-aside li{padding:5px 0;line-height:1.4}
+.community-aside-note{background:var(--wash)!important}
+.community-aside-note b{font-size:.95rem}
+.community-aside-note p{margin:5px 0 0;font-size:.84rem}
+.community-x-main>.community-feed{padding:0;border:1px solid var(--line);border-radius:17px;overflow:hidden;background:var(--raise);box-shadow:var(--shadow)}
+.community-feed-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 18px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--wash) 36%,var(--raise))}
+.community-feed-heading h2{margin:0;font-size:1.2rem}
+.community-feed-heading>span{padding:5px 10px;border-radius:99px;background:var(--wash);color:var(--water);font-size:.76rem;font-weight:700}
+.community-post-list{min-width:0}
+.community-post{padding:17px 18px;border-top:1px solid var(--line);background:var(--raise)}
+.community-post:first-child{border-top:0}
+.community-post-meta{align-items:center;margin-bottom:9px}
+.community-post-meta .avatar-dot{width:42px;height:42px;flex:0 0 42px;font-size:1rem;border:1px solid var(--line)}
+.community-author{flex:1;min-width:0}
+.community-author>b{display:block;overflow-wrap:anywhere}
+.community-author small{display:block;color:var(--soft);font-size:.8rem;overflow-wrap:anywhere}
+.community-post h3{font-size:1.05rem;line-height:1.3;margin:4px 0 7px}
+.community-post .community-body{margin:0;line-height:1.6;overflow-wrap:anywhere;white-space:normal}
+.community-category{flex:0 0 auto;max-width:38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.community-post .community-photo{width:100%;max-height:480px;object-fit:cover;border:1px solid var(--line);border-radius:15px}
+.community-post-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--line) 75%,transparent)}
+.community-post-actions details{min-width:0;color:var(--soft);font-size:.83rem}
+.community-post-actions summary{display:flex;align-items:center;gap:7px;min-height:34px;padding:4px 7px;border-radius:9px;cursor:pointer;list-style:none}
+.community-post-actions summary::-webkit-details-marker{display:none}
+.community-post-actions summary:hover{background:var(--wash);color:var(--water)}
+.community-action-symbol{font-size:1.05rem;color:var(--water)}
+.community-replies summary b{font-size:.78rem;font-weight:600;color:var(--soft)}
+.community-replies-content{padding:10px 4px 4px}
+.community-comments{border-top:1px solid var(--line);margin:0;padding:8px 0}
+.community-comments>p{margin:0;padding:7px 2px;line-height:1.45}
+.community-comment-form{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;margin-top:8px}
+.community-comment-form input{min-width:0;width:100%}
+.community-comment-form button{min-width:78px}
+.community-report{margin:0}
+.community-report-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;margin-top:8px}
+.community-report-form input,.community-report-form select{min-width:0;width:100%}
+.community-empty{min-height:0!important}
+.community-empty-state{display:grid;justify-items:center;text-align:center;max-width:440px;margin:0 auto;padding:44px 22px}
+.community-empty-mark{width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:var(--wash);color:var(--water);font-size:1.5rem;font-weight:700;margin-bottom:12px}
+.community-empty-state h2{margin:0 0 6px;font-size:1.25rem}
+.community-empty-state p{margin:0}
+.community-profile-setup{padding:22px!important;border:1px solid var(--line);border-radius:17px;background:var(--raise)}
+@media(max-width:1050px){
+  #view.view-community>.community-x-layout{grid-template-columns:minmax(0,1fr) 240px;gap:14px}
+  .community-x-aside{position:static}
+  .community-x-aside>section{padding:15px}
+}
+@media(max-width:760px){
+  #view.view-community>.community-x-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+  .community-x-aside{position:static;grid-row:2}
+  .community-x-main{gap:10px}
+  .community-x-main>.community-auth-panel{display:block;padding:17px}
+  .community-x-main>.community-auth-panel .community-auth{display:block;margin-top:16px;padding:0;border:0;background:transparent}
+  .community-x-main>.community-auth-panel .community-auth label{margin:10px 0}
+  .community-x-main>.community-auth-panel .community-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .community-x-main>.community-compose{padding:15px}
+  .community-post{padding:15px}
+  .community-feed-heading{padding:13px 15px}
+  .community-post-meta{align-items:flex-start;gap:9px}
+  .community-category{font-size:.68rem;padding:4px 7px}
+  .community-photo{max-height:360px!important}
+  .community-report-form{grid-template-columns:minmax(0,1fr)}
+  .community-compose-actions{align-items:flex-start;flex-direction:column}
+  .community-compose-actions button{width:100%}
+}
+@media(max-width:420px){
+  .community-x-main>.community-auth-panel .community-actions{grid-template-columns:minmax(0,1fr)}
+  .community-post{padding:13px 12px}
+  .community-feed-heading{padding:12px}
+}
+html.touch-compact #view.view-community>.community-x-layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+html.touch-compact .community-x-main{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+html.touch-compact .community-x-aside{position:static;grid-row:auto}
+html.touch-compact .community-x-main>.community-auth-panel{display:block!important}
+html.touch-compact .community-x-main>.community-auth-panel .community-auth{display:block!important;margin-top:16px;padding:0;border:0;background:transparent}
+html.touch-compact .community-x-main>.community-compose{padding:15px}
+html.touch-compact .community-x-main>.community-feed{display:block!important}
+
+/* v1.5.5 — reliable desktop-site recovery and content-sized responsive grids */
+html.touch-compact #view:has(>.days){display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:min-content!important;align-items:start!important;gap:12px!important}
+html.touch-compact #view:has(>.days)>*{grid-column:1/-1!important;grid-row:auto!important;width:100%;max-width:100%;min-width:0;height:auto!important;min-height:0!important;align-self:start!important}
+html.touch-compact #view:has(>.days)>section{height:auto!important;min-height:0!important}
+html.touch-compact #view.view-gear,html.touch-compact #view.view-shop,html.touch-compact #view.view-community,html.touch-compact #view.view-trips,html.touch-compact #view.view-admin{grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:min-content!important;align-items:start!important}
+html.touch-compact #view.view-gear>.weight-converter{grid-column:1/-1!important;width:100%!important;min-width:0!important}
+html.touch-compact #view.view-gear>.weight-converter .row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%;max-width:none!important}
+html.touch-compact #view.view-community>.community-x-layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%;max-width:100%;align-items:start!important}
+html.touch-compact .community-x-main,html.touch-compact .community-x-aside,html.touch-compact .community-x-main>.community-feed{min-width:0;width:100%;height:auto!important;min-height:0!important;align-self:start!important}
+html.touch-compact #view.view-grid>section,html.touch-compact #view.view-admin>section,html.touch-compact .admin-overview-card{height:auto!important;min-height:0;align-self:start!important}
+@media(min-width:900px) and (max-width:1199px){
+  #view.view-gear>.weight-converter{grid-column:1/-1!important;width:100%;min-width:0}
+  #view.view-gear>.weight-converter .row{max-width:760px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #view:has(>.days)>section{height:auto!important;min-height:0;align-self:start!important}
+}
+@media(min-width:1200px){
+  #view.view-forecast{grid-auto-rows:min-content;align-items:start!important}
+  #view.view-forecast>section{height:auto!important;min-height:0;align-self:start!important}
+  #view.view-gear{grid-auto-rows:min-content;align-items:start!important}
+  #view.view-gear>.weight-converter{grid-column:1/-1!important}
+  #view.view-gear>.weight-converter .row{max-width:760px}
+}
 </style>
 </head>
 <body>
@@ -723,7 +1371,7 @@ nav[aria-label="Main navigation"] button:not(.home-nav){position:relative;z-inde
 <div class="place"><div><b id="placeName"></b><small id="placeSub"></small></div><button data-act="loc">Change location</button></div></div></header>
 <div id="launchSplash" class="launch-splash" role="status" aria-label="Loading ZeroAngler"><div class="splash-card"><img src="logo-horizontal.svg" alt="ZeroAngler" class="splash-logo"><p class="splash-tagline">FISH SMARTER. RESPECT THE WATER.</p><div class="splash-wave" aria-hidden="true"><span></span></div><small>Preparing your fishing dashboard…</small></div></div>
 <main class="wrap" id="view"><section class="seo-intro"><h2>Fishing forecasts and trip planning for anglers</h2><p>ZeroAngler brings local weather, modeled tide estimates, moon phases and solunar windows together to help anglers plan fishing sessions. Save private fishing spots, record trips, review gear setups and learn from an angler community. Forecast scores are planning guidance, not a promise of a catch or a substitute for official marine safety information.</p></section></main>
-<footer class="site-footer wrap"><div class="footer-inner"><div class="footer-brand"><b>ZeroAngler</b><small>Fish smarter. Respect the water.</small><p>Plan better sessions with local weather, modeled tides, moon phases, fishing windows and a private trip journal — built to help anglers make informed decisions on the water.</p></div><div class="footer-links"><button type="button" data-tab="about">About · Privacy · Safety</button><button type="button" id="footerInstall" class="footer-install-link" data-act="install">Install ZeroAngler</button></div><small class="copyright">© 2026 Jolan Clark Sorillo. All rights reserved.</small></div></footer>
+<footer class="site-footer wrap"><div class="footer-inner"><div class="footer-brand"><b>ZeroAngler</b><small>Fish smarter. Respect the water.</small><p>Plan better sessions with local weather, modeled tides, moon phases, fishing windows and a private trip journal — built to help anglers make informed decisions on the water.</p></div><div class="footer-links"><button type="button" data-tab="about">About · Privacy · Safety</button><button type="button" id="footerInstall" class="footer-install-link" data-act="install">Install ZeroAngler</button></div><small class="copyright">© 2027 <a class="creator-credit" href="https://jolanclarksorillo.site/" target="_blank" rel="noopener noreferrer">Jolan Clark Sorillo</a>. All rights reserved.</small></div></footer>
 <dialog id="locDlg" aria-label="Choose location">
   <div class="row"><button class="primary" data-act="detect">Use my location</button><button data-act="close">Close</button></div>
   <form id="searchForm"><h3>Search a town or city</h3><div class="row"><input name="q" placeholder="Carles" aria-label="Place name"><button>Search</button></div></form>
@@ -732,16 +1380,15 @@ nav[aria-label="Main navigation"] button:not(.home-nav){position:relative;z-inde
   <label>Save current location as<input id="spotName" maxlength="60"></label><button data-act="save">Save spot</button>
   <p id="locMsg" class="muted" role="status"></p>
 </dialog>
-<dialog id="mapDlg" class="map-dialog" aria-label="Interactive fishing spot map"><div class="map-dialog-head"><div><b>Explore fishing spots</b><small>Tap anywhere to place a pin.</small></div><button type="button" data-act="mapClose" aria-label="Close map">×</button></div><div class="map-toolbar"><button type="button" data-act="mapCenter">◎ Center on my location</button><span id="mapStatus" class="muted" role="status"></span></div><div id="map"></div><div class="map-dialog-foot"><span class="muted">© OpenStreetMap contributors</span><button id="usePin" class="primary" hidden>Use this pin</button></div></dialog>
+<dialog id="mapDlg" class="map-dialog" aria-label="Interactive fishing spot map"><div class="map-dialog-head"><div><b>Explore fishing spots</b><small>Tap anywhere to place a pin.</small></div><button type="button" data-act="mapClose" aria-label="Close map">×</button></div><div class="map-toolbar"><button type="button" data-act="mapCenter">◎ Center on my location</button><span id="mapStatus" class="muted" role="status"></span></div><div id="map"></div><div class="map-dialog-foot"><button id="usePin" class="primary" hidden>Use this pin</button></div></dialog>
 <div id="themeWave" class="theme-wave" aria-hidden="true"></div>
 <dialog id="installDlg" class="install-dialog" aria-labelledby="installTitle"><div class="install-dialog-head"><div><p class="eyebrow">YOUR FISHING COMPANION</p><h2 id="installTitle">Install ZeroAngler</h2></div><button type="button" data-act="installClose" aria-label="Close install dialog">×</button></div><p class="muted">Add ZeroAngler to your device for a focused, standalone app experience. No browser branding is added to the app itself.</p><div class="install-actions"><button type="button" class="primary" id="installConfirm" data-act="installConfirm">Install browser app</button><button type="button" data-act="installClose">Maybe later</button></div><p id="installHelp" class="muted" role="status">Your browser may offer a direct installation prompt.</p></dialog>
 <nav aria-label="Main navigation">
-<button type="button" data-tab="forecast" aria-label="Forecast"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .2-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 2v2m-7 1 1.5 1.5M2 12h2m16 0h2m-3.5-5.5L20 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="nav-label">Forecast</span></button>
+<button type="button" data-tab="shop" aria-label="Shop"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h16l-1.2 12H5.2L4 8.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 9V6a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="nav-label">Shop</span></button>
 <button type="button" data-tab="trips" aria-label="Trips"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m2 0h3m-8 3h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="nav-label">Trips</span></button>
-<button type="button" class="home-nav" data-home aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button type="button" class="home-nav" data-home aria-label="Home — Forecast" title="Home — Forecast"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <button type="button" data-tab="community" aria-label="Community"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5.2a3.2 3.2 0 0 1 0 6.2m1.3 2.5a6 6 0 0 1 4.2 5.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="nav-label">Community</span></button>
 <button type="button" data-tab="gear" aria-label="Gear"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 18.2 4.8M5.2 17.8l3 3M7.8 15.2l3 3M10.4 12.6l3 3M13 10l3 3M15.6 7.4l3 3M18.2 4.8l1.2-2.1 2.1 1.2-1.2 2.1M18.2 4.8l2.7 1.6M19.3 3.5c1.7-.1 2.7.9 2.6 2.6-.1 1.4-1.2 2.2-2.5 2.1-1.2-.1-1.8.7-1.7 1.8.1 1.2 1.1 1.8 2.1 1.4" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nav-label">Gear</span></button>
-<button id="adminNav" data-tab="admin" hidden>Admin</button>
 </nav>
 <noscript><p>ZeroAngler needs JavaScript.</p></noscript>
 <script>/*
@@ -1180,18 +1827,28 @@ else window.SunCalc = SunCalc;
       s += rates[i] != null && max ? 35 * rates[i] / max : 15;
       if (ctx.sun.some(t => Math.abs(mid - t) <= HOUR)) s += 15;
       if (h.wind > 35) s -= 25; else if (h.wind > 25) s -= 12;
-      const storm = h.code >= 95, rough = storm || h.gust >= 40;
+      const storm = h.code >= 95;
+      const wave = Number.isFinite(h.wave) ? h.wave : null;
+      if (wave != null) {
+        if (wave >= 4) s -= 60;
+        else if (wave >= 3) s -= 45;
+        else if (wave >= 2.5) s -= 35;
+        else if (wave >= 2) s -= 25;
+        else if (wave >= 1.5) s -= 15;
+      }
+      const rough = storm || h.gust >= 40 || (wave != null && wave >= 2.5);
       if (storm) s = Math.min(s, 10);
       return { ...h, score: Math.round(Math.max(0, Math.min(100, s))), storm, rough };
     });
   }
 
   /* Best non-overlapping 2-hour windows; never recommends rough or storm hours. */
-  function bestWindows(scored, n = 3) {
+  function bestWindows(scored, n = 3, now = -Infinity) {
     const c = [];
     for (let i = 0; i < scored.length - 1; i++) {
       const a = scored[i], b = scored[i + 1];
-      if (a.rough || b.rough) continue;
+      // Recommend only windows that have not started yet; an in-progress window is not a future recommendation.
+      if (a.rough || b.rough || a.t <= now || b.t + HOUR <= now) continue;
       c.push({ i, start: a.t, end: b.t + HOUR, score: Math.round((a.score + b.score) / 2) });
     }
     c.sort((x, y) => y.score - x.score);
@@ -1199,16 +1856,26 @@ else window.SunCalc = SunCalc;
     for (const w of c) { if (out.every(o => Math.abs(o.i - w.i) >= 2)) out.push(w); if (out.length === n) break; }
     return out;
   }
-  const dayScore = w => w.length ? Math.round(w.reduce((s, x) => s + x.score, 0) / w.length) : 0;
+  function dayScore(w, hours = []) {
+    const average = w.length ? Math.round(w.reduce((s, x) => s + x.score, 0) / w.length) : 0;
+    const waves = hours.map(h => h.wave).filter(Number.isFinite);
+    if (!waves.length) return average;
+    const peak = Math.max(...waves);
+    // A calm-looking solunar/tide window must not mask a hazardous marine forecast.
+    if (peak >= 4) return Math.min(average, 25);
+    if (peak >= 3) return Math.min(average, 35);
+    if (peak >= 2.5) return Math.min(average, 45);
+    return average;
+  }
   const verdict = s => s >= 70 ? 'Very good' : s >= 55 ? 'Good' : s >= 40 ? 'Fair' : 'Slow';
 
   /* Spinning jig-head advice. A starting point, not a rule. */
   function rigTip({ depth, wind, gust, moving, rodMax, lureG }) {
     const sizes = [2, 3, 5, 7, 10, 14, 18, 21];
     let i = depth === 'deep' ? 4 : depth === 'mid' ? 2 : 1;
-    const why = [depth === 'deep' ? 'water over 5 m' : depth === 'mid' ? 'water 2 to 5 m' : 'water under 2 m'];
+    const why = [depth === 'deep' ? 'water over 5 m' : depth === 'mid' ? 'water 2 to 5 m' : depth === 'shallow' ? 'water under 2 m' : 'depth not selected (light starting rig)'];
     if (wind >= 25) { i += 2; why.push('strong wind'); } else if (wind >= 14) { i += 1; why.push('moderate wind'); }
-    if (moving && depth !== 'shallow') { i += 1; why.push('moving tide'); }
+    if (moving && (depth === 'mid' || depth === 'deep')) { i += 1; why.push('moving tide'); }
     i = Math.min(i, sizes.length - 1);
     const wanted = sizes[i];
     while (i > 0 && sizes[i] + lureG > rodMax) i--;
@@ -1242,7 +1909,7 @@ else window.SunCalc = SunCalc;
 <script>/* ZeroAngler UI */
 (function () {
   'use strict';
-  const Z = window.ZA, VERSION = '1.4.2';
+  const Z = window.ZA, VERSION = '1.5.6';
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -1253,17 +1920,32 @@ else window.SunCalc = SunCalc;
     set(k, v) { mem[k] = v; try { localStorage.setItem('za.' + k, JSON.stringify(v)); } catch { /* storage blocked or full: keep in memory */ } }
   };
   let themeMode = store.get('theme', 'system');
-  const themeLabel = () => themeMode === 'system' ? '◐' : themeMode === 'light' ? '☀' : '☾';
+  const themeIcon = () => themeMode === 'light'
+    ? '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>'
+    : themeMode === 'dark'
+      ? '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.8 8.8 0 1 0 20.2 15.2Z"/></svg>'
+      : '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16Z" fill="currentColor" stroke="none"/></svg>';
   function applyTheme() {
     if (themeMode === 'system') document.documentElement.removeAttribute('data-theme');
     else document.documentElement.dataset.theme = themeMode;
     const toggle = document.getElementById('themeToggle');
     if (toggle) {
-      toggle.textContent = themeLabel();
+      toggle.innerHTML = themeIcon();
       toggle.setAttribute('aria-label', 'Color theme: ' + themeMode + '. Tap to change.');
     }
   }
   applyTheme();
+  // Some mobile browsers keep a wide desktop layout viewport when "Request desktop site" is enabled.
+  // Restore the physical-device viewport for touch devices so the responsive layout remains usable.
+  const coarseTouch = navigator.maxTouchPoints > 0 && (window.matchMedia?.('(pointer: coarse)').matches || window.matchMedia?.('(hover: none)').matches);
+  const layoutScreenWidth = window.screen?.width || window.innerWidth;
+  // Android desktop-site mode can report a wide 980px screen even on a phone.
+  const compactTouchDevice = coarseTouch && layoutScreenWidth <= 1100;
+  if (compactTouchDevice) {
+    document.documentElement.classList.add('touch-compact');
+    const viewportMeta = document.querySelector('meta[name="viewport"]');
+    if (viewportMeta) viewportMeta.setAttribute('content', 'width=device-width, initial-scale=1, viewport-fit=cover');
+  }
   function animateThemeWave() {
     const wave = $('#themeWave');
     if (!wave) return;
@@ -1325,7 +2007,16 @@ else window.SunCalc = SunCalc;
   let place = store.get('place', { name: 'Iloilo City', lat: 10.6969, lon: 122.5644 });
   let spots = store.get('spots', []);
   let gear = { rod: '', rodMax: '', reelType: '', reel: '', line: '', leader: '', lureG: '', ...store.get('gear', {}) };
-  let depth = store.get('depth', 'shallow');
+  // One early demo profile shipped with example values saved as real inputs.
+  // Clear only that exact known sample so examples remain placeholders, not user data.
+  const gearDemo = { reelType: 'baitcasting', rod: 'ML', rodMax: '18', lureG: '3', line: '22lb', leader: '20 lb fluoro' };
+  const legacyGearDemo = { reelType: 'spinning', reel: '3000', rod: 'ML', rodMax: '18', lureG: '3', line: 'PE 0.8', leader: '20 lb fluoro' };
+  if (Object.entries(gearDemo).every(([key, value]) => String(gear[key] ?? '') === value) ||
+      Object.entries(legacyGearDemo).every(([key, value]) => String(gear[key] ?? '') === value)) {
+    gear = { ...gear, reel: '', rod: '', rodMax: '', lureG: '', line: '', leader: '' };
+    store.set('gear', gear);
+  }
+  let depth = store.get('depth', '');
   let data = null, dayIx = 0, loadSeq = 0, msg = '', loadingForecast = false;
 
   const spotNear = p => spots.find(s => Z.km(s, p) <= 1);
@@ -1386,10 +2077,13 @@ else window.SunCalc = SunCalc;
     const s = window.SunCalc.getTimes(new Date(start + 12 * Z.HOUR), place.lat, place.lon);
     const sun = [s.sunrise.getTime(), s.sunset.getTime()].filter(Number.isFinite);
     const height = t => md.hasTide ? Z.heightAt(md.times, md.heights, t, off) : null;
-    const scored = Z.scoreHours(hours, { periods, sun, height });
-    const windows = Z.bestWindows(scored);
+    // For today, only score hours that have not started yet. Do not advertise a partly elapsed session as a future best time.
+    const scoreable = key === dayKey(Date.now()) ? hours.filter(h => h.t > Date.now()) : hours;
+    const allHours = Z.scoreHours(hours, { periods, sun, height });
+    const scored = allHours.filter(h => scoreable.some(x => x.t === h.t));
+    const windows = Z.bestWindows(scored, 3, Date.now());
     const exts = md.exts.map(e => ({ ...e, t: e.t + off * 60e3 })).filter(e => e.t >= start && e.t < end);
-    return { start, end, hours: scored, periods, sun, windows, exts, height, score: Z.dayScore(windows) };
+    return { start, end, hours: scored, allHours, periods, sun, windows, exts, height, score: Z.dayScore(windows, scored) };
   }
 
   /* ---------- forecast view ---------- */
@@ -1408,8 +2102,13 @@ else window.SunCalc = SunCalc;
     for (const w of d.windows) s += `<rect x="${x(w.start)}" y="14" width="${x(w.end) - x(w.start)}" height="180" fill="var(--sun)" opacity=".22"/>`;
     s += `<path d="${line}L${x(pts[pts.length - 1][0])} 194L${x(pts[0][0])} 194Z" fill="var(--wash)" opacity=".85"/><path d="${line}" fill="none" stroke="var(--water)" stroke-width="3"/>`;
     for (const e of d.exts) {
-      const px = x(e.t), tx = Math.max(34, Math.min(W - 34, px));
-      s += `<circle cx="${px}" cy="${y(e.h)}" r="4" fill="var(--water)"/><text x="${tx}" y="${e.type === 'high' ? y(e.h) - 11 : y(e.h) + 20}" text-anchor="middle">${clock(e.t)}</text>`;
+      const px = x(e.t), nowX = x(now);
+      const nearNow = now >= d.start && now < d.end && Math.abs(px - nowX) < 48;
+      const preferredX = nearNow ? (px > W / 2 ? px - 42 : px + 42) : px;
+      const tx = Math.max(36, Math.min(W - 36, preferredX));
+      const ty = e.type === 'high' ? y(e.h) - 11 : y(e.h) + 20;
+      const label = clock(e.t);
+      s += `<circle cx="${px}" cy="${y(e.h)}" r="4" fill="var(--water)"/><rect x="${tx - 34}" y="${ty - 14}" width="68" height="19" rx="8" fill="var(--raise)" stroke="var(--line)" stroke-width=".7"/><text x="${tx}" y="${ty}" text-anchor="middle">${label}</text>`;
     }
     if (now >= d.start && now < d.end && nh != null) s += `<line x1="${x(now)}" x2="${x(now)}" y1="14" y2="194" stroke="var(--buoy)" stroke-width="2"/><circle cx="${x(now)}" cy="${y(nh)}" r="7" fill="var(--buoy)" stroke="var(--raise)" stroke-width="2"/>`;
     for (let i = 0; i <= 4; i++) s += `<text x="${Math.max(2, Math.min(W - 2, i * W / 4))}" y="214" text-anchor="${i === 0 ? 'start' : i === 4 ? 'end' : 'middle'}">${['12 am', '6 am', '12 pm', '6 pm', '12 am'][i]}</text>`;
@@ -1434,16 +2133,25 @@ else window.SunCalc = SunCalc;
     dayIx = Math.min(dayIx, keys.length - 1);
     const d = dayData(md, keys[dayIx]), off = offset(), moon = Z.moonInfo(d.start + 12 * Z.HOUR);
     const isToday = keys[dayIx] === today;
-    const ref = isToday ? d.hours.filter(h => h.t <= Date.now()).pop() || d.hours[0]
-                        : d.hours.find(h => h.t === (d.windows[0] || {}).start) || d.hours[12] || d.hours[0];
+    const allDayHours = md.hours.filter(h => dayKey(h.t) === keys[dayIx]);
+    const ref = isToday ? allDayHours.filter(h => h.t <= Date.now()).pop() || allDayHours[0]
+                        : d.hours.find(h => h.t === (d.windows[0] || {}).start) || allDayHours[12] || allDayHours[0];
     const stg = md.hasTide ? Z.stage(md.exts, ref.t + Z.HOUR / 2, off) : null;
-    const tip = Z.rigTip({ depth, wind: ref.wind, gust: ref.gust, moving: stg === 'rising' || stg === 'falling', rodMax: +gear.rodMax, lureG: +gear.lureG });
+    const gearCheckReady = Number.isFinite(+gear.rodMax) && +gear.rodMax > 0 && gear.lureG !== '' && Number.isFinite(+gear.lureG) && +gear.lureG >= 0;
+    const tip = Z.rigTip({ depth, wind: ref.wind, gust: ref.gust, moving: stg === 'rising' || stg === 'falling', rodMax: gearCheckReady ? +gear.rodMax : Infinity, lureG: gearCheckReady ? +gear.lureG : 0 });
     const far = data.model && md.hasTide ? Z.km(place, data.model) : 0;
     let out = msg ? `<p class="warn" role="status">${esc(msg)}</p>` : '';
     out += `<div class="days">${keys.map((k, i) => { const t = md.hours.find(h => dayKey(h.t) === k).t; return `<button data-day="${i}" aria-pressed="${i === dayIx}">${k === today ? 'Today' : fmt(t, { weekday: 'short' })}<span>${fmt(t, { month: 'short', day: 'numeric' })}</span></button>`; }).join('')}</div>`;
-    if (d.hours.some(h => h.storm || h.gust >= 40)) out += '<p class="warn"><b>Rough conditions this day.</b> Storms or gusts of 40 km/h and up are forecast. Check PAGASA before you go.</p>';
+    const warningHours = d.hours.filter(h => h.storm || h.gust >= 40 || (Number.isFinite(h.wave) && h.wave >= 2.5));
+    if (warningHours.length) {
+      const peak = d.hours.reduce((best, h) => !best || h.gust > best.gust ? h : best, null);
+      const wavePeak = d.hours.filter(h => Number.isFinite(h.wave)).reduce((best, h) => !best || h.wave > best.wave ? h : best, null);
+      const times = warningHours.slice(0, 4).map(h => clock(h.t)).join(', ');
+      const waveText = wavePeak && wavePeak.wave >= 2.5 ? ` Significant waves: up to ${wavePeak.wave.toFixed(1)} m around ${clock(wavePeak.t)}.` : '';
+      out += `<p class="warn"><b>Rough conditions this day.</b> Forecast warning hours include ${times}${warningHours.length > 4 ? ' and more' : ''}. Peak wind gusts are around ${clock(peak.t)} (${Math.round(peak.gust)} km/h).${waveText} Check PAGASA marine forecasts before you go.</p>`;
+    }
     out += `<section class="panel-score"><div class="score"><span class="num">${d.score}</span><div><strong>${Z.verdict(d.score)}</strong><div class="muted">Planning score out of 100, not a chance of catching</div></div></div>
-      <ul class="windows">${d.windows.map(w => `<li><span>${clock(w.start)} to ${clock(w.end)}</span><span>${w.score}</span></li>`).join('') || '<li>No safe window this day.</li>'}</ul></section>`;
+      <ul class="windows">${d.windows.map(w => `<li data-window-start="${w.start}" data-window-end="${w.end}"><span>${clock(w.start)} to ${clock(w.end)}</span><span>${w.score}</span></li>`).join('') || '<li>No safe window this day.</li>'}</ul></section>`;
     out += '<section class="panel-tide"><h2>Tide</h2>';
     if (md.hasTide) {
       out += tideSvg(d) + `<div class="tides">${d.exts.map(e => `<div><b>${e.type === 'high' ? 'High' : 'Low'} ${clock(e.t)}</b><span class="muted">${e.h.toFixed(2)} m</span></div>`).join('')}</div>
@@ -1453,11 +2161,12 @@ else window.SunCalc = SunCalc;
         <div class="row"><button data-obs="high">It was high tide</button><button data-obs="low">It was low tide</button></div>
         ${obs().length ? '<button data-act="undoObs">Remove last observation</button>' : ''}<p id="obsMsg" class="muted" role="status"></p>`;
     } else out += '<p>No tide data here. This looks inland or the tide service did not answer. Weather and moon times still work.</p>';
-    out += `</section><section class="panel-rig"><h2>What to tie on</h2><label>Water depth where you cast<select id="depth">${[['shallow', 'Under 2 m'], ['mid', '2 to 5 m'], ['deep', 'Over 5 m']].map(([v, n]) => `<option value="${v}"${v === depth ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
+    out += `</section><section class="panel-rig"><h2>What to tie on</h2><label>Water depth where you cast<select id="depth"><option value=""${depth ? '' : ' selected'} disabled>Choose depth</option>${[['shallow', 'Under 2 m'], ['mid', '2 to 5 m'], ['deep', 'Over 5 m']].map(([v, n]) => `<option value="${v}"${v === depth ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
       <p class="tip">Start with a <b>${tip.jig} g jig head</b> and a paddle tail (about ${tip.total} g total).</p>
-      <p class="muted">For ${isToday ? 'now' : clock(ref.t)}: ${tip.why.join(', ')}, wind ${Math.round(ref.wind)} km/h. Your rod: ${esc(gear.rod)}, up to ${esc(gear.rodMax)} g.${tip.capped ? ' Reduced to stay within your rod rating.' : ''}</p>
-      ${tip.over ? '<p class="warn">Even the lightest jig head with this lure is over your rod rating.</p>' : ''}${tip.windy ? '<p class="warn">Very windy. Casting will be hard and rocks or boats may be unsafe.</p>' : ''}</section>`;
-    out += `<section class="panel-activity"><h2>Activity by hour</h2><div class="bars">${d.hours.map(h => `<i class="${h.rough ? 'bad' : h.score >= 55 ? 'hi' : ''}" style="height:${h.score}%" title="${clock(h.t)}: ${h.score}"></i>`).join('')}</div><div class="axis"><span>12 am</span><span>6 am</span><span>12 pm</span><span>6 pm</span><span>12 am</span></div>
+      <p class="muted">For ${isToday ? 'now' : clock(ref.t)}: ${tip.why.join(', ')}, wind ${Math.round(ref.wind)} km/h.</p>
+      ${gearCheckReady ? `<p class="muted">Your rod: ${esc(gear.rod || 'Not specified')}, rated up to ${esc(gear.rodMax)} g. ${tip.capped ? 'Suggested jig weight reduced to stay within your rod rating.' : ''}</p>` : '<p class="muted">Add your rod maximum lure weight and typical lure weight in Gear to enable setup compatibility checks.</p>'}
+      ${gearCheckReady && tip.over ? '<p class="warn">Even the lightest suggested jig head with this lure is over your rod rating. Choose a lighter lure or review your rod rating.</p>' : ''}${tip.windy ? '<p class="warn">Very windy. Casting will be hard and rocks or boats may be unsafe.</p>' : ''}</section>`;
+    out += `<section class="panel-activity"><h2>Activity by hour</h2><div class="bars">${d.allHours.map(h => `<i class="${h.rough ? 'bad' : h.score >= 55 ? 'hi' : ''}${isToday && h.t + Z.HOUR <= Date.now() ? ' past' : ''}" style="height:${h.score}%" title="${clock(h.t)}: ${h.score}"></i>`).join('')}</div><div class="axis"><span>12 am</span><span>6 am</span><span>12 pm</span><span>6 pm</span><span>12 am</span></div>
       <h3>Moon and sun</h3><p>${moon.name}, ${moon.lit}% lit. Sunrise ${d.sun[0] ? clock(d.sun[0]) : 'none'}, sunset ${d.sun[1] ? clock(d.sun[1]) : 'none'}.</p>
       <table>${d.periods.map(p => `<tr><th>${p.kind === 'major' ? 'Major' : 'Minor'}</th><td>${clock(p.start)} to ${clock(p.end)}</td><td>${p.why}</td></tr>`).join('')}</table></section>`;
     out += '<section class="panel-map"><h2>Fishing spot map</h2><p class="muted">Explore the selected area, then tap the map to choose a more precise fishing location. Your exact spot stays saved on this device.</p><div class="map-actions"><button class="primary" data-act="map">Open interactive map</button><button data-act="loc">Change area</button></div><div class="map-preview-note">◎ <span>Map centered on ' + esc(place.name) + '</span></div></section>';
@@ -1499,8 +2208,8 @@ else window.SunCalc = SunCalc;
       ? `<p class="muted">${p.n} trip${p.n === 1 ? '' : 's'} with saved conditions · ${p.withFish} with fish · ${p.zero} zero-catch · ${p.fish} fish recorded.</p>`
       : '<p class="muted">Condition comparisons appear as you save trips while forecast data is available. Trips without conditions are still kept in your journal.</p>';
     return `<section><h2>Log a trip at ${esc(place.name)}</h2><p class="muted">Zero-catch sessions matter just as much. Record what you tried so your own history can become useful.</p>
-      <form id="tripForm"><div class="row"><label>When<input type="datetime-local" name="when" required value="${localInput(Date.now())}"></label><label>Fish caught<input type="number" name="count" min="0" max="999" step="1" value="0" required></label></div>
-      <div class="row"><label>Fishing method<select name="method"><option value="spinning">Spinning</option><option value="baitcasting">Baitcasting</option><option value="other">Other</option></select></label><label>Approach<select name="approach"><option value="lure">Lure fishing</option><option value="bait-and-wait">Bait and wait</option><option value="other">Other</option></select></label></div>
+      <form id="tripForm"><div class="row"><label>When<input type="datetime-local" name="when" required value="${localInput(Date.now())}"></label><label>Fish caught<input type="number" name="count" min="0" max="999" step="1" placeholder="e.g. 0" required></label></div>
+      <div class="row"><label>Fishing method<select name="method" required><option value="" selected disabled>Choose method</option><option value="spinning">Spinning</option><option value="baitcasting">Baitcasting</option><option value="other">Other</option></select></label><label>Approach<select name="approach" required><option value="" selected disabled>Choose approach</option><option value="lure">Lure fishing</option><option value="bait-and-wait">Bait and wait</option><option value="other">Other</option></select></label></div>
       <div class="row"><label>Species<input name="species" maxlength="60" placeholder="e.g. snapper"></label><label>Lure or bait<input name="lure" maxlength="60" placeholder="Name or type"></label></div>
       <label>Notes<textarea name="notes" rows="2" maxlength="500" placeholder="Retrieve, rig, depth, structure, what changed…"></textarea></label><label>Photo (optional)<input type="file" name="photo" accept="image/*"></label>
       <button class="primary">Save trip</button><p id="tripMsg" class="muted" role="status"></p></form></section>
@@ -1517,26 +2226,130 @@ else window.SunCalc = SunCalc;
 
   /* ---------- gear and about ---------- */
   const gearView = () => {
-    const reelTypes = [['spinning','Spinning reel'],['baitcasting','Baitcasting reel'],['conventional','Conventional / overhead reel'],['spincast','Spincast reel'],['fly','Fly fishing reel'],['centerpin','Centerpin / float reel'],['handline','Handline / hand spool (no rod)'],['other','Other']];
-    const isHandline = gear.reelType === 'handline';
-    return `<section><h2>Your setup</h2><p class="muted">Save the gear you actually use. Examples are shown as placeholders, not saved values.</p><form id="gearForm">
-    <div class="row"><label>Reel type<select name="reelType"><option value="">Choose reel type</option>${reelTypes.map(([v,n]) => `<option value="${v}"${v === gear.reelType ? ' selected' : ''}>${n}</option>`).join('')}</select></label><label>${isHandline ? 'Handline / spool size (optional)' : 'Reel size'}<input name="reel" maxlength="30" value="${esc(gear.reel)}" placeholder="${isHandline ? 'e.g. hand spool size or leave blank' : 'e.g. 2500, 3000, 4000'}"></label></div>
-    <div class="row"><label>Rod power<select name="rod"><option value="">${isHandline ? 'Not applicable for handline' : 'Choose rod power'}</option>${['UL', 'L', 'ML', 'M', 'MH', 'H', 'XH'].map(v => `<option${v === gear.rod ? ' selected' : ''}>${v}</option>`).join('')}</select></label><label>Max lure weight on rod (g)<input type="number" name="rodMax" min="0" max="300" step="0.5" value="${esc(gear.rodMax)}" placeholder="e.g. 18"></label></div>
-    <div class="row"><label>Soft bait weight (g)<input type="number" name="lureG" min="0" max="100" step="0.5" value="${esc(gear.lureG)}" placeholder="e.g. 3"></label><label>Main line<input name="line" maxlength="30" value="${esc(gear.line)}" placeholder="e.g. PE 0.8"></label></div>
-    <div class="row"><label>Leader<input name="leader" maxlength="30" value="${esc(gear.leader)}" placeholder="e.g. 20 lb fluorocarbon"></label></div>
-    <button class="primary">Save setup</button><p id="gearMsg" class="muted" role="status"></p></form></section><section class="gear-guide"><h2>Choose the right setup</h2><p class="muted">A quick reference for recording your equipment accurately.</p><ul class="list"><li><div><b>Spinning</b><div class="muted">Open-face reel mounted below the rod.</div></div></li><li><div><b>Baitcasting</b><div class="muted">Low-profile or round reel mounted above the rod.</div></div></li><li><div><b>Fly / centerpin</b><div class="muted">Specialist reels for fly and float presentations.</div></div></li><li><div><b>Handline</b><div class="muted">A hand spool or line held directly, without a rod.</div></div></li></ul><p class="muted">Only enter the specifications you know. The examples in the form are hints, not required values.</p></section>`;
+    const reelTypes = [
+      ['spinning','Spinning reel'],['baitcasting','Baitcasting reel'],
+      ['conventional','Conventional / overhead reel'],['spincast','Spincast reel'],
+      ['fly','Fly fishing reel'],['centerpin','Centerpin / float reel'],
+      ['handline','Handline / hand spool (no rod)'],['other','Other']
+    ];
+    const selected = gear.reelType || 'spinning';
+    const profiles = {
+      spinning: { title:'Spinning reel specifications', intro:'Open-face reel mounted below the rod. Add the reel, rod and line details you know.', fields:[
+        {name:'reel',label:'Reel size',placeholder:'e.g. 2500, 3000, 4000'},
+        {name:'gearRatio',label:'Gear ratio',placeholder:'e.g. 5.2:1'},
+        {name:'maxDrag',label:'Maximum drag (kg)',type:'number',placeholder:'e.g. 10'},
+        {name:'retrieve',label:'Retrieve hand',options:['Right','Left','Interchangeable']},
+        {name:'rod',label:'Rod power',options:['UL','L','ML','M','MH','H','XH']},
+        {name:'rodLength',label:'Rod length',placeholder:'e.g. 7 ft / 2.1 m'},
+        {name:'rodMax',label:'Max rod lure weight (g)',type:'number',placeholder:'e.g. 18'},
+        {name:'lureG',label:'Typical soft-bait weight (g)',type:'number',placeholder:'e.g. 3'},
+        {name:'line',label:'Main line',placeholder:'e.g. PE 0.8'},
+        {name:'leader',label:'Leader',placeholder:'e.g. 20 lb fluorocarbon'}
+      ]},
+      baitcasting: { title:'Baitcasting reel specifications', intro:'Low-profile or round casting reel mounted above the rod. Casting rod and reel details are shown below.', fields:[
+        {name:'reelProfile',label:'Baitcaster style',options:['Low-profile','Round']},
+        {name:'gearRatio',label:'Gear ratio',placeholder:'e.g. 7.2:1'},
+        {name:'maxDrag',label:'Maximum drag (kg)',type:'number',placeholder:'e.g. 8'},
+        {name:'retrieve',label:'Retrieve hand',options:['Right','Left']},
+        {name:'rod',label:'Casting rod power',options:['UL','L','ML','M','MH','H','XH']},
+        {name:'rodLength',label:'Casting rod length',placeholder:'e.g. 6 ft 6 in / 1.98 m'},
+        {name:'rodMax',label:'Max rod lure weight (g)',type:'number',placeholder:'e.g. 30'},
+        {name:'lureG',label:'Typical lure weight (g)',type:'number',placeholder:'e.g. 10'},
+        {name:'line',label:'Main line',placeholder:'e.g. 20 lb braid'},
+        {name:'leader',label:'Leader',placeholder:'e.g. 16 lb fluorocarbon'}
+      ]},
+      conventional: { title:'Conventional / overhead reel specifications', intro:'For boat, trolling and heavier-duty overhead setups.', fields:[
+        {name:'reel',label:'Reel size / model',placeholder:'e.g. 20, 30 or model name'},
+        {name:'gearRatio',label:'Gear ratio',placeholder:'e.g. 4.8:1'},
+        {name:'maxDrag',label:'Maximum drag (kg)',type:'number',placeholder:'e.g. 15'},
+        {name:'lineCapacity',label:'Line capacity',placeholder:'e.g. 300 m of 30 lb'},
+        {name:'retrieve',label:'Retrieve hand',options:['Right','Left']},
+        {name:'rod',label:'Rod power / class',options:['L','ML','M','MH','H','XH','XXH']},
+        {name:'rodLength',label:'Rod length',placeholder:'e.g. 6 ft / 1.8 m'},
+        {name:'rodMax',label:'Rod rating / sinker weight (g)',type:'number',placeholder:'e.g. 150'},
+        {name:'line',label:'Main line',placeholder:'e.g. 30 lb braid'},
+        {name:'leader',label:'Leader',placeholder:'e.g. 50 lb mono'}
+      ]},
+      spincast: { title:'Spincast reel specifications', intro:'Closed-face push-button reel, usually paired with a light or general-purpose rod.', fields:[
+        {name:'reel',label:'Reel size / model',placeholder:'e.g. model name'},
+        {name:'gearRatio',label:'Gear ratio',placeholder:'e.g. 3.6:1'},
+        {name:'lineCapacity',label:'Line capacity',placeholder:'e.g. 100 m of 10 lb'},
+        {name:'rod',label:'Rod power',options:['UL','L','ML','M','MH','H']},
+        {name:'rodLength',label:'Rod length',placeholder:'e.g. 6 ft / 1.8 m'},
+        {name:'rodMax',label:'Max rod lure weight (g)',type:'number',placeholder:'e.g. 20'},
+        {name:'line',label:'Main line',placeholder:'e.g. 10 lb mono'},
+        {name:'leader',label:'Leader (optional)',placeholder:'e.g. 12 lb mono'}
+      ]},
+      fly: { title:'Fly fishing reel specifications', intro:'Fly reels are matched by line weight, not the spinning-reel 1000/2000/3000 size system.', fields:[
+        {name:'flyReelSize',label:'Fly reel / weight class',options:['#3–4',' #5–6','#7–8','#9–10','#11–12','Other']},
+        {name:'flyLineWeight',label:'Fly line weight',placeholder:'e.g. WF-6-F'},
+        {name:'backing',label:'Backing',placeholder:'e.g. 20 lb Dacron'},
+        {name:'rod',label:'Fly rod weight',options:['#3','#4','#5','#6','#7','#8','#9','#10','#11','#12']},
+        {name:'rodLength',label:'Fly rod length',placeholder:'e.g. 9 ft / 2.7 m'},
+        {name:'leader',label:'Leader',placeholder:'e.g. 9 ft 3X'},
+        {name:'tippet',label:'Tippet',placeholder:'e.g. 4X fluorocarbon'},
+        {name:'line',label:'Line / notes',placeholder:'e.g. floating line'}
+      ]},
+      centerpin: { title:'Centerpin / float reel specifications', intro:'Large-diameter free-spooling reel for float fishing; pair it with a suitable float rod.', fields:[
+        {name:'spoolDiameter',label:'Spool diameter',placeholder:'e.g. 4.5 in / 115 mm'},
+        {name:'lineCapacity',label:'Line capacity',placeholder:'e.g. 150 m of 8 lb'},
+        {name:'retrieve',label:'Retrieve hand',options:['Right','Left','Either']},
+        {name:'rod',label:'Float rod power',options:['L','ML','M','MH']},
+        {name:'rodLength',label:'Rod length',placeholder:'e.g. 13 ft / 4 m'},
+        {name:'line',label:'Main line',placeholder:'e.g. 8 lb mono'},
+        {name:'leader',label:'Leader',placeholder:'e.g. 6 lb fluorocarbon'}
+      ]},
+      handline: { title:'Handline / hand spool specifications', intro:'For line held directly or wound on a hand spool. No rod or reel is required.', fields:[
+        {name:'spoolType',label:'Hand spool type',options:['Plastic hand spool','Wooden hand spool','Handline coil','Direct handline','Other']},
+        {name:'lineCapacity',label:'Line length / capacity',placeholder:'e.g. 100 m'},
+        {name:'line',label:'Main line / strength',placeholder:'e.g. 20 lb mono'},
+        {name:'leader',label:'Leader (optional)',placeholder:'e.g. 30 lb mono'},
+        {name:'sinkerG',label:'Typical sinker weight (g)',type:'number',placeholder:'e.g. 30'},
+        {name:'hookSize',label:'Hook size / type',placeholder:'e.g. 1/0 circle hook'},
+        {name:'notes',label:'Notes',type:'textarea',placeholder:'e.g. target species, rig or handline method'}
+      ]},
+      other: { title:'Other reel / setup specifications', intro:'Use this option for a reel type not listed above, or for a non-standard setup.', fields:[
+        {name:'customType',label:'Reel type / model',placeholder:'Describe your reel'},
+        {name:'reel',label:'Size / capacity',placeholder:'e.g. model, size or line capacity'},
+        {name:'gearRatio',label:'Gear ratio (optional)',placeholder:'e.g. 5.2:1'},
+        {name:'rod',label:'Rod power (optional)',placeholder:'e.g. Medium'},
+        {name:'rodLength',label:'Rod length (optional)',placeholder:'e.g. 7 ft'},
+        {name:'line',label:'Main line',placeholder:'e.g. PE 1.0'},
+        {name:'leader',label:'Leader',placeholder:'e.g. 20 lb fluorocarbon'},
+        {name:'notes',label:'Notes',type:'textarea',placeholder:'Any other useful specifications'}
+      ]}
+    };
+    const profile = profiles[selected] || profiles.spinning;
+    const fieldHtml = f => {
+      const value = esc(gear[f.name] ?? '');
+      if (f.options) return `<label>${f.label}<select name="${f.name}"><option value="">Choose / not set</option>${f.options.map(o => `<option value="${o.trim()}"${gear[f.name] === o.trim() ? ' selected' : ''}>${o.trim()}</option>`).join('')}</select></label>`;
+      if (f.type === 'textarea') return `<label class="gear-notes">${f.label}<textarea name="${f.name}" rows="2" maxlength="300" placeholder="${f.placeholder || ''}">${value}</textarea></label>`;
+      return `<label>${f.label}<input name="${f.name}" type="${f.type || 'text'}"${f.type === 'number' ? ' min="0" step="0.1"' : ' maxlength="60"'} value="${value}" placeholder="${f.placeholder || ''}"></label>`;
+    };
+    return `<section><h2>Your setup</h2><p class="muted">Choose your reel type first. The specifications below change to match the gear you use. Examples are placeholders only.</p><form id="gearForm">
+      <label class="gear-type-select">Reel type<select name="reelType" aria-label="Reel type">${reelTypes.map(([v,n]) => `<option value="${v}"${v === selected ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
+      <div class="gear-profile-heading"><h3>${profile.title}</h3><p class="muted">${profile.intro}</p></div>
+      <div class="gear-fields">${profile.fields.map(fieldHtml).join('')}</div>
+      <button class="primary">Save setup</button><p id="gearMsg" class="muted" role="status"></p></form></section>
+      <section class="gear-guide"><h2>Reel types</h2><p class="muted">Pick the closest match to your equipment. You can change it any time without losing the other saved specifications.</p><ul class="list"><li><div><b>Spinning</b><div class="muted">Open-face reel mounted below the rod.</div></div></li><li><div><b>Baitcasting</b><div class="muted">Low-profile or round reel mounted above the rod.</div></div></li><li><div><b>Conventional / overhead</b><div class="muted">A stronger overhead reel for boat and trolling setups.</div></div></li><li><div><b>Spincast</b><div class="muted">Closed-face reel with a push-button release.</div></div></li><li><div><b>Fly / centerpin</b><div class="muted">Specialist reels for fly and float presentations.</div></div></li><li><div><b>Handline</b><div class="muted">A hand spool or line held directly, without a rod.</div></div></li></ul></section>
+      <section class="weight-converter"><h2>Weight converter</h2><p class="muted">Convert lure, sinker and catch weights between grams and ounces.</p><div class="row"><label>Grams (g)<input id="g" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 28.35"></label><label>Ounces (oz)<input id="oz" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 1"></label></div></section>`;
   };
   const aboutView = () => `<section><h2>Safety</h2><p>Forecasts, wind, waves and tides are estimates for planning a fishing trip. They are not nautical charts or marine warnings. Follow PAGASA advisories and your LGU and BFAR rules.</p></section>
-    <section><h2>Privacy</h2><p>No account, ads or tracking. Saved spots, trips and photos stay in this browser. To get a forecast, the location you choose is sent to Open-Meteo. Place search is also sent to Open-Meteo. Opening the map loads tiles from OpenStreetMap and map code from cdnjs, and fonts come from Google Fonts. Those services can see your IP address.</p></section>
-    <section><h2>Your data</h2><div class="row"><button data-act="export">Download backup</button><label>Restore from backup<input type="file" id="import" accept="application/json"></label></div><p id="dataMsg" class="muted" role="status"></p><button data-act="reset">Delete all my data</button></section>
-    <section><h2>Credits</h2><p class="muted">Weather and marine data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0), free for non-commercial use. Map © OpenStreetMap contributors. Sun and moon math: SunCalc by Vladimir Agafonkin (BSD-2-Clause).</p><p class="muted">ZeroAngler v${VERSION}. © 2026 Jolan Clark Sorillo (xLarck). All rights reserved.</p></section>`;
+    <section><h2>Privacy</h2><p>ZeroAngler does not use advertising trackers. Your saved fishing spots, trip journal, setup and local trip photos are stored in this browser. Community is optional and uses Supabase for account authentication, public angler profiles, posts, comments, moderation reports and uploaded community photos. Community data is sent to and stored by the Supabase project that operates this feature. Your chosen forecast location is sent to Open-Meteo for weather and marine data; place searches are sent to Open-Meteo geocoding. Opening the map loads Leaflet code from cdnjs and map tiles from OpenStreetMap. Google Fonts may also load. These external services can receive your IP address and the requests needed to provide their services. Do not post private fishing coordinates or identifying details in public Community content.</p></section>
+    <section class="data-management-section"><div class="data-section-heading"><div><p class="eyebrow">YOUR INFORMATION</p><h2>Your data</h2></div><p class="muted">Keep a copy of your fishing records or restore a previous backup.</p></div><div class="data-management-grid"><button class="data-action-card" type="button" data-act="export"><span class="data-action-icon" aria-hidden="true">↓</span><span class="data-action-copy"><strong>Download backup</strong><small>Save your spots, trips and settings as a file.</small></span><span class="data-action-arrow" aria-hidden="true">↗</span></button><label class="data-action-card data-restore-card"><span class="data-action-icon" aria-hidden="true">↑</span><span class="data-action-copy"><strong>Restore from backup</strong><small>Choose a ZeroAngler backup file to restore.</small></span><span class="data-action-arrow" aria-hidden="true">↗</span><input type="file" id="import" accept="application/json"></label><button class="data-action-card data-delete-card" type="button" data-act="reset"><span class="data-action-icon" aria-hidden="true">×</span><span class="data-action-copy"><strong>Delete all my data</strong><small>Permanently clear locally saved fishing data from this browser.</small></span><span class="data-action-arrow" aria-hidden="true">→</span></button></div><p id="dataMsg" class="data-management-status muted" role="status" aria-live="polite"></p></section>
+    <section><h2>Credits</h2><p class="muted">Weather and marine data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0), free for non-commercial use. Map © OpenStreetMap contributors. Sun and moon math: SunCalc by Vladimir Agafonkin (BSD-2-Clause).</p><p class="muted">ZeroAngler v${VERSION}. © 2027 <a class="creator-credit" href="https://jolanclarksorillo.site/" target="_blank" rel="noopener noreferrer">Jolan Clark Sorillo</a>. All rights reserved.</p><h3>Community testers</h3><ul class="tester-credits"><li><a href="https://www.instagram.com/chrisdanvillaco/" target="_blank" rel="noopener noreferrer">Dan Christian Villaco</a><span>Testing, feedback and quality assurance</span></li><li><a href="https://johnpaulbantillo.site/" target="_blank" rel="noopener noreferrer">John Paul Ferrer Bantillo</a><span>Testing, feedback and quality assurance</span></li></ul></section>`;
 
 
   const COMMUNITY_URL='https://nvtlofdxzqrhzhvuetlr.supabase.co', COMMUNITY_KEY='sb_publishable_gQ8ZzEEWsqwLYCDz8DHhkg_vNDFJn7j';
-  let communityClient=null,communityUser=null,communityProfile=null;
-  function communityDb(){if(!communityClient&&window.supabase?.createClient){communityClient=window.supabase.createClient(COMMUNITY_URL,COMMUNITY_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});communityClient.auth.onAuthStateChange((_e,s)=>{communityUser=s?.user||null;});}return communityClient;}
-  async function communityAuth(mode){const c=communityDb(),email=($('#communityEmail').value||'').trim(),password=$('#communityPassword').value||'';if(!c){$('#communityMsg').textContent='Community service is loading. Refresh and try again.';return;}if(!email||password.length<8){$('#communityMsg').textContent='Enter an email and a password of at least 8 characters.';return;}$('#communityMsg').textContent='Please wait…';const r=mode==='signup'?await c.auth.signUp({email,password}):await c.auth.signInWithPassword({email,password});if(r.error){$('#communityMsg').textContent=r.error.message;return;}communityUser=r.data.user||r.data.session?.user||null;if(mode==='signup'&&r.data.session&&communityUser){const username=($('#communityUsername').value||'').trim(),display=($('#communityDisplay').value||'').trim();if(username.length>=3&&display.length){const p=await c.from('community_profiles').insert({user_id:communityUser.id,username,display_name:display});if(p.error){$('#communityMsg').textContent=p.error.message;return;}}}if(mode==='signup'&&!r.data.session){$('#communityMsg').textContent='Check your email to confirm your account, then sign in.';return;}render();}
-  async function communityView(){const c=communityDb();if(!c)return '<section><h2>ZeroAngler Community</h2><p>Community service is loading…</p></section>';const s=await c.auth.getSession();communityUser=s.data.session?.user||null;if(!communityUser)return '<section class="community-hero community-auth-panel"><div class="community-intro"><p class="eyebrow">ZEROANGLER COMMUNITY</p><h2>Good catches. Better company.</h2><p class="muted">Share catches, compare gear and learn from anglers. New posts and comments stay private until approved.</p></div><div class="community-auth"><label>Email<input id="communityEmail" type="email" autocomplete="email"></label><label>Password<input id="communityPassword" type="password" minlength="8" autocomplete="current-password"></label><label>Username for new accounts<input id="communityUsername" maxlength="24" placeholder="e.g. LarckAngler"></label><label>Display name for new accounts<input id="communityDisplay" maxlength="48"></label><div class="community-actions"><button class="primary" type="button" data-auth="signin">Sign in</button><button type="button" data-auth="signup">Create account</button></div><p id="communityMsg" class="muted" role="status">Browsing is public. Sign in to post, comment or report.</p></div></section>'+await communityFeed(c,null);const pr=await c.from('community_profiles').select('*').eq('user_id',communityUser.id).maybeSingle();communityProfile=pr.data||null;if(!communityProfile)return '<section class="community-profile-setup"><p class="eyebrow">ONE LAST STEP</p><h2>Finish your angler profile</h2><p class="muted">Choose a public username and the name other anglers will see. Your email address is not your username.</p><form id="communityProfileForm" novalidate><label>Username<input name="username" type="text" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" autocomplete="nickname" autocapitalize="none" spellcheck="false" placeholder="e.g. LarckAngler" required><small>3–24 characters: letters, numbers and underscores.</small></label><label>Display name<input name="display_name" type="text" minlength="1" maxlength="48" autocomplete="name" placeholder="How other anglers will see you" required></label><button class="primary" type="submit">Save profile</button><p id="communityMsg" class="muted" role="status" aria-live="polite"></p></form><button class="community-profile-signout" type="button" data-community="signout">Sign out</button></section>'+await communityFeed(c,communityUser);return '<section class="community-hero"><div class="community-top"><div><p class="eyebrow">THE ANGLER COMMUNITY</p><h2>Share the water.</h2><p class="muted">Catch reports, tackle setups, techniques and questions.</p></div><button data-community="signout">Sign out</button></div><div class="community-userline">Signed in as <b>'+esc(communityProfile.display_name)+'</b> · @'+esc(communityProfile.username)+'</div></section><section class="community-compose"><h2>Share an update</h2><form id="communityPostForm"><label>Post type<select name="category"><option value="catch">Catch report</option><option value="gear">Gear & equipment</option><option value="technique">Technique</option><option value="spot">Fishing spot</option><option value="question">Question</option></select></label><label>Title<input name="title" maxlength="120" minlength="4" required></label><label>Your story<textarea name="body" maxlength="4000" rows="4" required></textarea></label><label>Photo (optional, JPG/PNG/WebP, max 5 MB)<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label><button class="primary">Submit for review</button><p id="communityMsg" class="muted" role="status">Posts are held for human review before publication.</p></form></section>'+await communityFeed(c,communityUser);}
+  let communityClient=null,communityUser=null,communityProfile=null,passwordRecovery=false;
+  function communityDb(){if(!communityClient&&window.supabase?.createClient){communityClient=window.supabase.createClient(COMMUNITY_URL,COMMUNITY_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});communityClient.auth.onAuthStateChange((event,s)=>{communityUser=s?.user||null;if(event==='PASSWORD_RECOVERY'){passwordRecovery=true;if(tab==='community')render();}if(event==='SIGNED_OUT')passwordRecovery=false;});}return communityClient;}
+  async function ensureCommunityDb(){
+    if(!window.supabase?.createClient) await addTag('script',{src:'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/dist/umd/supabase.min.js'});
+    return communityDb();
+  }
+  function setCommunityAuthMode(mode){const signup=mode==='signup';for(const id of ['communityUsername','communityDisplay']){const input=document.getElementById(id);if(input&&input.closest('label'))input.closest('label').hidden=!signup;}}
+  async function communityAuth(mode){const c=await ensureCommunityDb(),email=($('#communityEmail')?.value||'').trim(),password=$('#communityPassword')?.value||'';if(!c){$('#communityMsg').textContent='Community service is loading. Refresh and try again.';return;}if(mode==='reset'){if(!email){$('#communityMsg').textContent='Enter your email address first.';return;}$('#communityMsg').textContent='Sending password reset email…';try{const reset=await c.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});$('#communityMsg').textContent=reset.error?reset.error.message:'If an account exists for that email, a password reset link has been sent.';}catch(error){$('#communityMsg').textContent=error?.message||'Could not send the reset email. Check your connection and try again.';}return;}if(!email||password.length<8){$('#communityMsg').textContent='Enter an email and a password of at least 8 characters.';return;}$('#communityMsg').textContent='Please wait…';const r=mode==='signup'?await c.auth.signUp({email,password}):await c.auth.signInWithPassword({email,password});if(r.error){$('#communityMsg').textContent=r.error.message;return;}communityUser=r.data.user||r.data.session?.user||null;if(mode==='signup'&&r.data.session&&communityUser){const username=($('#communityUsername').value||'').trim(),display=($('#communityDisplay').value||'').trim();if(username.length>=3&&display.length){const p=await c.from('community_profiles').insert({user_id:communityUser.id,username,display_name:display});if(p.error){$('#communityMsg').textContent=p.error.message;return;}}}if(mode==='signup'&&!r.data.session){$('#communityMsg').textContent='Check your email to confirm your account, then sign in.';return;}render();}
+  async function communityView(){const c=await ensureCommunityDb();if(!c)return '<section class="community-error"><h2>Community could not load</h2><p class="muted">The Community service script did not load. Check your connection and retry. Your local fishing data is unaffected.</p><button class="primary" type="button" data-community="retry">Retry Community</button></section>';const s=await c.auth.getSession();communityUser=s.data.session?.user||null;if(passwordRecovery)return '<section class="community-auth-panel"><h2>Set a new password</h2><p class="muted">Choose a new password for your ZeroAngler Community account.</p><form id="passwordRecoveryForm"><label>New password<input name="password" type="password" minlength="8" autocomplete="new-password" required></label><label>Confirm new password<input name="confirm" type="password" minlength="8" autocomplete="new-password" required></label><button class="primary">Update password</button><p id="passwordRecoveryMsg" class="muted" role="status"></p></form></section>';if(!communityUser)return '<section class="community-hero community-auth-panel"><div class="community-intro"><p class="eyebrow">ZEROANGLER COMMUNITY</p><h2>Good catches. Better company.</h2><p class="muted">Share catches, compare gear and learn from anglers. New posts and comments stay private until approved.</p></div><div class="community-auth"><label>Email<input id="communityEmail" type="email" autocomplete="email"></label><label>Password<input id="communityPassword" type="password" minlength="8" autocomplete="current-password"></label><label hidden>Username for new accounts<input id="communityUsername" maxlength="24" placeholder="e.g. LarckAngler"></label><label hidden>Display name for new accounts<input id="communityDisplay" maxlength="48" placeholder="How other anglers will see you"></label><div class="community-actions"><button class="primary" type="button" data-auth="signin">Sign in</button><button type="button" data-auth="signup">Create account</button></div><button type="button" class="auth-reset" data-auth="reset">Forgot password?</button><p id="communityMsg" class="muted" role="status">Browsing is public. Sign in to post, comment or report.</p></div></section>'+await communityFeed(c,null);const pr=await c.from('community_profiles').select('*').eq('user_id',communityUser.id).maybeSingle();communityProfile=pr.data||null;if(!communityProfile)return '<section class="community-profile-setup"><p class="eyebrow">ONE LAST STEP</p><h2>Finish your angler profile</h2><p class="muted">Choose a public username and the name other anglers will see. Your email address is not your username.</p><form id="communityProfileForm" novalidate><label>Username<input name="username" type="text" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" autocomplete="nickname" autocapitalize="none" spellcheck="false" placeholder="e.g. LarckAngler" required><small>3–24 characters: letters, numbers and underscores.</small></label><label>Display name<input name="display_name" type="text" minlength="1" maxlength="48" autocomplete="name" placeholder="How other anglers will see you" required></label><button class="primary" type="submit">Save profile</button><p id="communityMsg" class="muted" role="status" aria-live="polite"></p></form><button class="community-profile-signout" type="button" data-community="signout">Sign out</button></section>'+await communityFeed(c,communityUser);return '<section class="community-hero"><div class="community-top"><div><p class="eyebrow">THE ANGLER COMMUNITY</p><h2>Share the water.</h2><p class="muted">Catch reports, tackle setups, techniques and questions.</p></div><button data-community="signout">Sign out</button></div><div class="community-userline">Signed in as <b>'+esc(communityProfile.display_name)+'</b> · @'+esc(communityProfile.username)+'</div></section><section class="community-compose"><h2>Share an update</h2><form id="communityPostForm"><label>Post type<select name="category"><option value="catch">Catch report</option><option value="gear">Gear & equipment</option><option value="technique">Technique</option><option value="spot">Fishing spot</option><option value="question">Question</option></select></label><label>Title<input name="title" maxlength="120" minlength="4" required></label><label>Your story<textarea name="body" maxlength="4000" rows="4" required></textarea></label><label>Photo (optional, JPG/PNG/WebP, max 5 MB)<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label><button class="primary">Submit for review</button><p id="communityMsg" class="muted" role="status">Posts are held for human review before publication.</p></form></section>'+await communityFeed(c,communityUser);}
   async function saveCommunityProfile(form){
     const c=communityDb(),status=$('#communityMsg'),button=form.querySelector('button[type="submit"]');
     if(!c||!communityUser){if(status)status.textContent='Your session is not ready. Sign in again and retry.';return;}
@@ -1560,32 +2373,370 @@ else window.SunCalc = SunCalc;
     }
   }
 
-  async function communityFeed(c,user){let q=c.from('community_posts').select('*').order('created_at',{ascending:false}).limit(30);q=user?q.or('status.eq.approved,author_id.eq.'+user.id):q.eq('status','approved');const r=await q;if(r.error)return '<section><h2>Community feed</h2><p class="muted">'+esc(r.error.message)+'</p></section>';if(!r.data?.length)return '<section class="community-empty"><h2>First cast, first story.</h2><p class="muted">No approved posts yet. Be the first to share a catch, gear setup or question.</p></section>';const ids=[...new Set(r.data.map(p=>p.author_id))],pr=await c.from('community_profiles').select('user_id,username,display_name').in('user_id',ids),profiles=Object.fromEntries((pr.data||[]).map(p=>[p.user_id,p]));let html='<section class="community-feed"><h2>Latest from anglers</h2>';for(const p of r.data){const who=profiles[p.author_id]||{display_name:'Angler',username:'angler'};let img='';if(p.image_path){const s=await c.storage.from('community-media').createSignedUrl(p.image_path,600);if(s.data?.signedUrl)img='<img class="community-photo" src="'+esc(s.data.signedUrl)+'" alt="Community catch or gear photo" loading="lazy">';}const cr=await c.from('community_comments').select('*').eq('post_id',p.id).order('created_at').limit(25),comments=(cr.data||[]).filter(x=>x.status==='approved'||(user&&x.author_id===user.id)),cp=comments.length?await c.from('community_profiles').select('user_id,display_name').in('user_id',[...new Set(comments.map(x=>x.author_id))]):{data:[]},cn=Object.fromEntries((cp.data||[]).map(x=>[x.user_id,x.display_name]));html+='<article class="community-post"><div class="community-post-meta"><div class="avatar-dot">'+esc(who.display_name.slice(0,1).toUpperCase())+'</div><div><b>'+esc(who.display_name)+'</b><small>@'+esc(who.username)+' · '+new Date(p.created_at).toLocaleDateString('en-PH')+'</small></div><span class="community-category">'+esc(p.category)+'</span></div><h3>'+esc(p.title)+'</h3><p class="community-body">'+esc(p.body).replace(/\n/g,'<br>')+'</p>'+img+(p.status==='pending'?'<span class="community-pending">Awaiting review</span>':'');if(user&&p.status==='approved')html+='<details class="community-report"><summary>Report post</summary><form class="community-report-form" data-post="'+p.id+'"><select name="reason"><option value="nudity">Nudity / sexual content</option><option value="violence">Violence</option><option value="harassment">Harassment</option><option value="spam">Spam</option><option value="dangerous_content">Dangerous content</option><option value="other">Other</option></select><input name="details" maxlength="1000" placeholder="Optional details"><button>Send report</button></form></details>';html+='<div class="community-comments"><b>Comments ('+comments.length+')</b>';for(const x of comments)html+='<p><strong>'+esc(cn[x.author_id]||'Angler')+':</strong> '+esc(x.body)+(x.status==='pending'?' <small>· awaiting review</small>':'')+'</p>';if(user&&p.status==='approved')html+='<form class="community-comment-form" data-post="'+p.id+'"><input name="body" maxlength="1500" placeholder="Add a comment…" required><button>Send</button></form>';html+='</div></article>';}return html+'</section>';}
-  async function communityAdminView(){const c=communityDb(),s=c?await c.auth.getSession():{data:{session:null}};communityUser=s.data.session?.user||null;if(!communityUser||communityUser.app_metadata?.role!=='admin')return '<section><h2>Admin access required</h2><p class="muted">Only accounts with server-managed admin metadata can open this queue.</p></section>';const [p,cm,r]=await Promise.all([c.from('community_posts').select('*').eq('status','pending').order('created_at'),c.from('community_comments').select('*').eq('status','pending').order('created_at'),c.from('community_reports').select('*').eq('status','open').order('created_at')]);let h='<section class="community-hero"><p class="eyebrow">PRIVATE MODERATION</p><h2>Community review desk</h2><p class="muted">Review posts, comments and user reports before publication.</p></section><section><h2>Pending posts ('+(p.data||[]).length+')</h2>';for(const x of p.data||[]){const profile=await c.from('community_profiles').select('display_name,username').eq('user_id',x.author_id).maybeSingle();let photo='';if(x.image_path){const signed=await c.storage.from('community-media').createSignedUrl(x.image_path,600);if(signed.data?.signedUrl)photo='<img class="community-photo" src="'+esc(signed.data.signedUrl)+'" alt="Pending community photo">';}h+='<article class="admin-item"><b>'+esc(x.title)+'</b><small class="muted">by '+esc(profile.data?.display_name||'Angler')+' · @'+esc(profile.data?.username||'angler')+'</small><p>'+esc(x.body)+'</p>'+photo+'<div class="community-actions"><button class="primary" data-moderate="post" data-id="'+x.id+'" data-status="approved">Approve</button><button data-moderate="post" data-id="'+x.id+'" data-status="rejected">Reject</button></div></article>';}h+='</section><section><h2>Pending comments ('+(cm.data||[]).length+')</h2>';for(const x of cm.data||[])h+='<article class="admin-item"><p>'+esc(x.body)+'</p><div class="community-actions"><button class="primary" data-moderate="comment" data-id="'+x.id+'" data-status="approved">Approve</button><button data-moderate="comment" data-id="'+x.id+'" data-status="rejected">Reject</button></div></article>';h+='</section><section><h2>Open reports ('+(r.data||[]).length+')</h2>';for(const x of r.data||[])h+='<article class="admin-item"><b>'+esc(x.reason)+'</b><p>'+esc(x.details||'No extra details')+'</p><button data-moderate="report" data-id="'+x.id+'" data-status="dismissed">Dismiss report</button></article>';return h+'</section>';}
-  async function moderateCommunity(type,id,status){if(!communityUser||communityUser.app_metadata?.role!=='admin')return;const c=communityDb(),table=type==='post'?'community_posts':type==='comment'?'community_comments':'community_reports',r=await c.from(table).update({status,reviewed_at:new Date().toISOString(),reviewed_by:communityUser.id}).eq('id',id);if(r.error){alert(r.error.message);return;}await c.from('community_moderation_log').insert({moderator_id:communityUser.id,target_type:type,target_id:id,action:type==='report'?'dismiss_report':status==='approved'?'approve':'reject'});render();}
-  async function createCommunityPost(form){const c=communityDb(),fd=new FormData(form),file=fd.get('photo'),title=String(fd.get('title')||'').trim(),body=String(fd.get('body')||'').trim();if(title.length<4||title.length>120||!body||body.length>4000)throw new Error('Check the title and post text.');let image_path=null;if(file&&file.size){if(file.size>5*1024*1024||!['image/jpeg','image/png','image/webp'].includes(file.type))throw new Error('Choose JPG, PNG or WebP up to 5 MB.');const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';image_path=communityUser.id+'/'+crypto.randomUUID()+'.'+ext;const u=await c.storage.from('community-media').upload(image_path,file,{contentType:file.type,upsert:false});if(u.error)throw u.error;}const r=await c.from('community_posts').insert({author_id:communityUser.id,title,body,category:fd.get('category'),image_path,status:'pending'});if(r.error)throw r.error;render();}
+  async function communityFeed(c,user){
+    let q=c.from('community_posts').select('*').order('created_at',{ascending:false}).limit(30);
+    q=user?q.or('status.eq.approved,author_id.eq.'+user.id):q.eq('status','approved');
+    const r=await q;
+    if(r.error)return '<section class="community-feed community-empty"><h2>Community feed unavailable</h2><p class="muted">'+esc(r.error.message)+'</p></section>';
+    if(!r.data?.length)return '<section class="community-feed community-empty"><div class="community-feed-heading"><h2>Latest from anglers</h2><span>Latest</span></div><div class="community-empty-state"><div class="community-empty-mark">↗</div><h2>First cast, first story.</h2><p class="muted">No approved posts yet. Be the first to share a catch, gear setup or question.</p></div></section>';
+    const ids=[...new Set(r.data.map(p=>p.author_id))];
+    const pr=await c.from('community_profiles').select('user_id,username,display_name').in('user_id',ids);
+    const profiles=Object.fromEntries((pr.data||[]).map(p=>[p.user_id,p]));
+    let html='<section class="community-feed"><div class="community-feed-heading"><h2>Latest from anglers</h2><span>Latest</span></div><div class="community-post-list">';
+    for(const p of r.data){
+      const who=profiles[p.author_id]||{display_name:'Angler',username:'angler'};
+      const stamp=new Date(p.created_at);
+      const dateLabel=Number.isNaN(stamp.getTime())?'':stamp.toLocaleString('en-PH',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+      let img='';
+      if(p.image_path){
+        const s=await c.storage.from('community-media').createSignedUrl(p.image_path,600);
+        if(s.data?.signedUrl)img='<img class="community-photo" src="'+esc(s.data.signedUrl)+'" alt="Community catch or gear photo" loading="lazy">';
+      }
+      const cr=await c.from('community_comments').select('*').eq('post_id',p.id).order('created_at').limit(25);
+      const comments=(cr.data||[]).filter(x=>x.status==='approved'||(user&&x.author_id===user.id));
+      const cp=comments.length?await c.from('community_profiles').select('user_id,display_name').in('user_id',[...new Set(comments.map(x=>x.author_id))]):{data:[]};
+      const cn=Object.fromEntries((cp.data||[]).map(x=>[x.user_id,x.display_name]));
+      html+='<article class="community-post"><div class="community-post-meta"><div class="avatar-dot" aria-hidden="true">'+esc(who.display_name.slice(0,1).toUpperCase())+'</div><div class="community-author"><b>'+esc(who.display_name)+'</b><small>@'+esc(who.username)+' <span aria-hidden="true">·</span> <time datetime="'+esc(p.created_at)+'">'+esc(dateLabel)+'</time></small></div><span class="community-category">'+esc(p.category)+'</span></div><h3>'+esc(p.title)+'</h3><p class="community-body">'+esc(p.body).replace(/\n/g,'<br>')+'</p>'+img+(p.status==='pending'?'<span class="community-pending">Awaiting review</span>':'');
+      html+='<div class="community-post-actions"><details class="community-replies"><summary><span class="community-action-symbol" aria-hidden="true">↩</span><span>Reply</span><b>'+comments.length+'</b></summary><div class="community-replies-content"><div class="community-comments">';
+      for(const x of comments)html+='<p><strong>'+esc(cn[x.author_id]||'Angler')+':</strong> '+esc(x.body)+(x.status==='pending'?' <small>· awaiting review</small>':'')+'</p>';
+      if(!comments.length)html+='<p class="muted">No replies yet. Start a constructive conversation.</p>';
+      html+='</div>';
+      if(user&&p.status==='approved')html+='<form class="community-comment-form" data-post="'+p.id+'"><input name="body" maxlength="1500" placeholder="Write a reply…" required><button>Reply</button></form>';
+      html+='</div></details>';
+      if(user&&p.status==='approved')html+='<details class="community-report"><summary><span class="community-action-symbol" aria-hidden="true">⚑</span>Report</summary><form class="community-report-form" data-post="'+p.id+'"><select name="reason"><option value="nudity">Nudity / sexual content</option><option value="violence">Violence</option><option value="harassment">Harassment</option><option value="spam">Spam</option><option value="dangerous_content">Dangerous content</option><option value="other">Other</option></select><input name="details" maxlength="1000" placeholder="Optional details"><button>Send report</button></form></details>';
+      html+='</div></article>';
+    }
+    return html+'</div></section>';
+  }
+  function communityShell(content){
+    return '<div class="community-x-layout"><main class="community-x-main">'+content+'</main><aside class="community-x-aside"><section><p class="eyebrow">COMMUNITY NOTES</p><h2>Respect the water.</h2><p class="muted">A good community starts with useful, honest and respectful fishing reports.</p><ul><li>Keep conversations constructive.</li><li>Share gear details that help other anglers.</li><li>Protect private spots. Avoid exact GPS pins in public posts.</li><li>Only upload photos you have permission to share.</li></ul></section><section class="community-aside-note"><b>Posts are reviewed</b><p class="muted">New posts and replies are held for moderation before they appear publicly.</p></section></aside></div>';
+  }
+  async function communityView(){
+    const c=await ensureCommunityDb();
+    if(!c)return '<section class="community-error"><h2>Community could not load</h2><p class="muted">The Community service script did not load. Check your connection and retry. Your local fishing data is unaffected.</p><button class="primary" type="button" data-community="retry">Retry Community</button></section>';
+    const s=await c.auth.getSession();
+    communityUser=s.data.session?.user||null;
+    if(passwordRecovery)return '<section class="community-auth-panel"><h2>Set a new password</h2><p class="muted">Choose a new password for your ZeroAngler Community account.</p><form id="passwordRecoveryForm"><label>New password<input name="password" type="password" minlength="8" autocomplete="new-password" required></label><label>Confirm new password<input name="confirm" type="password" minlength="8" autocomplete="new-password" required></label><button class="primary">Update password</button><p id="passwordRecoveryMsg" class="muted" role="status"></p></form></section>';
+    if(!communityUser){
+      const auth='<section class="community-hero community-auth-panel"><div class="community-intro"><p class="eyebrow">ZEROANGLER COMMUNITY</p><h2>Good catches. Better company.</h2><p class="muted">Share catches, compare gear and learn from anglers. New posts and comments stay private until approved.</p></div><div class="community-auth"><label>Email<input id="communityEmail" type="email" autocomplete="email"></label><label>Password<input id="communityPassword" type="password" minlength="8" autocomplete="current-password"></label><label hidden>Username for new accounts<input id="communityUsername" maxlength="24" placeholder="e.g. LarckAngler"></label><label hidden>Display name for new accounts<input id="communityDisplay" maxlength="48" placeholder="How other anglers will see you"></label><div class="community-actions"><button class="primary" type="button" data-auth="signin">Sign in</button><button type="button" data-auth="signup">Create account</button></div><button type="button" class="auth-reset" data-auth="reset">Forgot password?</button><p id="communityMsg" class="muted" role="status">Browsing is public. Sign in to post, comment or report.</p></div></section>';
+      return communityShell(auth+await communityFeed(c,null));
+    }
+    const pr=await c.from('community_profiles').select('*').eq('user_id',communityUser.id).maybeSingle();
+    communityProfile=pr.data||null;
+    if(!communityProfile){
+      const setup='<section class="community-profile-setup"><p class="eyebrow">ONE LAST STEP</p><h2>Finish your angler profile</h2><p class="muted">Choose a public username and the name other anglers will see. Your email address is not your username.</p><form id="communityProfileForm" novalidate><label>Username<input name="username" type="text" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" autocomplete="nickname" autocapitalize="none" spellcheck="false" placeholder="e.g. LarckAngler" required><small>3–24 characters: letters, numbers and underscores.</small></label><label>Display name<input name="display_name" type="text" minlength="1" maxlength="48" autocomplete="name" placeholder="How other anglers will see you" required></label><button class="primary" type="submit">Save profile</button><p id="communityMsg" class="muted" role="status" aria-live="polite"></p></form><button class="community-profile-signout" type="button" data-community="signout">Sign out</button></section>';
+      return communityShell(setup+await communityFeed(c,communityUser));
+    }
+    const hero='<section class="community-hero"><div class="community-top"><div><p class="eyebrow">THE ANGLER COMMUNITY</p><h2>Share the water.</h2><p class="muted">Catch reports, tackle setups, techniques and questions.</p></div><button data-community="signout">Sign out</button></div><div class="community-userline">Signed in as <b>'+esc(communityProfile.display_name)+'</b> · @'+esc(communityProfile.username)+'</div></section>';
+    const compose='<section class="community-compose"><div class="community-compose-heading"><div class="avatar-dot community-compose-avatar" aria-hidden="true">'+esc(communityProfile.display_name.slice(0,1).toUpperCase())+'</div><div><h2>Share an update</h2><p class="muted">Start a conversation with other anglers.</p></div></div><form id="communityPostForm"><label>Post type<select name="category"><option value="catch">Catch report</option><option value="gear">Gear & equipment</option><option value="technique">Technique</option><option value="spot">Fishing spot</option><option value="question">Question</option></select></label><label>Title<input name="title" maxlength="120" minlength="4" placeholder="Give your update a clear title" required></label><label>Your story<textarea name="body" maxlength="4000" rows="4" placeholder="What happened on the water?" required></textarea></label><label class="community-photo-field">Photo (optional, JPG/PNG/WebP, max 5 MB)<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label><div class="community-compose-actions"><small>Posts are held for human review before publication.</small><button class="primary">Post</button></div><p id="communityMsg" class="muted" role="status" aria-live="polite"></p></form></section>';
+    return communityShell(hero+compose+await communityFeed(c,communityUser));
+  }
+  async function communityModerationView(c){
+    const [p,cm,r]=await Promise.all([
+      c.from('community_posts').select('*').eq('status','pending').order('created_at'),
+      c.from('community_comments').select('*').eq('status','pending').order('created_at'),
+      c.from('community_reports').select('*').eq('status','open').order('created_at')
+    ]);
+    const reportRows=r.data||[],postIds=[...new Set(reportRows.map(x=>x.post_id).filter(Boolean))],commentIds=[...new Set(reportRows.map(x=>x.comment_id).filter(Boolean))];
+    const [reportedPosts,reportedComments]=await Promise.all([
+      postIds.length?c.from('community_posts').select('*').in('id',postIds):Promise.resolve({data:[]}),
+      commentIds.length?c.from('community_comments').select('*').in('id',commentIds):Promise.resolve({data:[]})
+    ]);
+    const postsById=Object.fromEntries((reportedPosts.data||[]).map(x=>[x.id,x]));
+    const commentsById=Object.fromEntries((reportedComments.data||[]).map(x=>[x.id,x]));
+    let h='<section class="community-hero"><p class="eyebrow">PRIVATE MODERATION</p><h2>Community review desk</h2><p class="muted">Review posts, comments and user reports before publication.</p></section><section><h2>Pending posts ('+(p.data||[]).length+')</h2>';
+    for(const x of p.data||[]){
+      const profile=await c.from('community_profiles').select('display_name,username').eq('user_id',x.author_id).maybeSingle();
+      let photo='';if(x.image_path){const signed=await c.storage.from('community-media').createSignedUrl(x.image_path,600);if(signed.data?.signedUrl)photo='<img class="community-photo" src="'+esc(signed.data.signedUrl)+'" alt="Pending community photo">';}
+      h+='<article class="admin-item"><b>'+esc(x.title)+'</b><small class="muted">by '+esc(profile.data?.display_name||'Angler')+' · @'+esc(profile.data?.username||'angler')+'</small><p>'+esc(x.body)+'</p>'+photo+'<div class="community-actions"><button class="primary" data-moderate="post" data-id="'+x.id+'" data-status="approved">Approve</button><button data-moderate="post" data-id="'+x.id+'" data-status="rejected">Reject</button></div></article>';
+    }
+    h+='</section><section><h2>Pending comments ('+(cm.data||[]).length+')</h2>';
+    for(const x of cm.data||[])h+='<article class="admin-item"><p>'+esc(x.body)+'</p><div class="community-actions"><button class="primary" data-moderate="comment" data-id="'+x.id+'" data-status="approved">Approve</button><button data-moderate="comment" data-id="'+x.id+'" data-status="rejected">Reject</button></div></article>';
+    h+='</section><section><h2>Open reports ('+reportRows.length+')</h2>';
+    for(const x of reportRows){
+      const post=x.post_id?postsById[x.post_id]:null,comment=x.comment_id?commentsById[x.comment_id]:null;
+      h+='<article class="admin-item"><b>Report: '+esc(x.reason)+'</b><p>'+esc(x.details||'No extra details')+'</p>';
+      if(post)h+='<div class="reported-content"><small>Reported post</small><h3>'+esc(post.title)+'</h3><p>'+esc(post.body)+'</p><small class="muted">Post status: '+esc(post.status)+'</small><div class="community-actions"><button class="danger" data-moderate="post" data-id="'+post.id+'" data-status="hidden">Hide reported post</button></div></div>';
+      else if(comment)h+='<div class="reported-content"><small>Reported comment</small><p>'+esc(comment.body)+'</p><div class="community-actions"><button class="danger" data-moderate="comment" data-id="'+comment.id+'" data-status="hidden">Hide reported comment</button></div></div>';
+      else h+='<p class="muted">The reported content is no longer available.</p>';
+      h+='<button data-moderate="report" data-id="'+x.id+'" data-status="dismissed">Dismiss report</button></article>';
+    }
+    return h+'</section>';
+  }
+  const ADMIN_SECURITY_URL = COMMUNITY_URL + '/functions/v1/zeroangler-admin';
+  let adminSessionToken = '';
+  try { adminSessionToken = sessionStorage.getItem('za.admin.session') || ''; } catch {}
+  let adminGateVerified = false;
+  async function adminSecurityRequest(action, passphrase) {
+    const headers = { 'Content-Type': 'application/json', apikey: COMMUNITY_KEY };
+    if (adminSessionToken) headers['x-admin-session'] = adminSessionToken;
+    const response = await fetch(ADMIN_SECURITY_URL, { method: 'POST', headers, cache: 'no-store', body: JSON.stringify({ action, ...(passphrase ? { passphrase } : {}) }) });
+    let result = {};
+    try { result = await response.json(); } catch {}
+    if (!response.ok) throw new Error(result.error || 'Admin security service is unavailable.');
+    return result;
+  }
+  async function lockAdminWorkspace() {
+    try { if (adminSessionToken) await adminSecurityRequest('logout'); } catch {}
+    adminSessionToken = ''; adminGateVerified = false;
+    try { sessionStorage.removeItem('za.admin.session'); } catch {}
+    adminSection = 'overview'; editingProductId = null; adminNotice = '';
+    await render();
+  }
+  let adminSection='overview', editingProductId=null, adminNotice='';
+  const slugifyProduct = value => String(value||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,140) || ('product-'+Date.now());
+  function productImageUrl(c,path){
+    if(!path)return '';
+    const result=c.storage.from('shop-products').getPublicUrl(path);
+    return result.data?.publicUrl||'';
+  }
+  async function affiliateProductManager(c){
+    const result=await c.from('affiliate_products').select('*').order('is_featured',{ascending:false}).order('sort_order').order('updated_at',{ascending:false});
+    if(result.error)return '<section class="admin-card"><h2>Product catalog unavailable</h2><p class="muted">'+esc(result.error.message)+'</p><p class="muted">Check the affiliate catalog migration and table permissions.</p></section>';
+    const products=result.data||[],editing=products.find(x=>x.id===editingProductId)||null;
+    if(editingProductId&&!editing)editingProductId=null;
+    const value=(key)=>esc(editing?.[key]??'');
+    const image=editing?.image_path?'<img class="admin-product-preview" src="'+esc(productImageUrl(c,editing.image_path))+'" alt="'+esc(editing.image_alt||editing.name)+'">':'<div class="admin-product-placeholder"><span>＋</span><small>Product image preview</small></div>';
+    let h='<section class="admin-card admin-product-editor"><div class="admin-card-heading"><div><p class="eyebrow">CATALOG EDITOR</p><h2>'+(editing?'Edit product':'Add a product')+'</h2><p class="muted">Create a clean listing for the public ZeroAngler Shop.</p></div>'+(editing?'<button type="button" data-product-new>＋ New product</button>':'')+'</div>';
+    if(adminNotice)h+='<p class="admin-notice" role="status">'+esc(adminNotice)+'</p>';
+    h+='<form id="affiliateProductForm" class="admin-product-form" novalidate>'+
+      '<div class="admin-form-main"><label>Product name<input name="name" maxlength="120" required value="'+value('name')+'" placeholder="e.g. Shimano Sedona 3000"></label>'+
+      '<label>URL slug<input name="slug" maxlength="140" value="'+value('slug')+'" placeholder="auto-generated-from-name"></label>'+
+      '<label class="admin-wide">Description<textarea name="description" rows="4" maxlength="2000" placeholder="What makes this product useful for anglers?">'+value('description')+'</textarea></label>'+
+      '<div class="admin-field-grid"><label>Category<input name="category" list="affiliateCategories" maxlength="60" required value="'+value('category')+'" placeholder="Rods & reels"></label><label>Brand<input name="brand" maxlength="80" value="'+value('brand')+'" placeholder="e.g. Shimano"></label>'+
+      '<label>Merchant / store<input name="merchant_name" maxlength="80" required value="'+value('merchant_name')+'" placeholder="e.g. Shopee Mall"></label><label>Price (₱)<input name="price_php" type="number" min="0" step="0.01" value="'+value('price_php')+'" placeholder="Optional"></label>'+
+      '<label>Price note<input name="price_note" maxlength="80" value="'+value('price_note')+'" placeholder="e.g. Check current listing"></label><label>Sort order<input name="sort_order" type="number" min="-100000" max="100000" step="1" value="'+(editing?.sort_order??0)+'"></label></div>'+
+      '<label class="admin-wide">Affiliate product URL<input name="affiliate_url" type="url" inputmode="url" value="'+value('affiliate_url')+'" placeholder="https://..." required></label>'+
+      '<div class="admin-field-grid"><label>Publication status<select name="status"><option value="draft"'+(editing?.status==='draft'?' selected':'')+'>Draft</option><option value="published"'+(editing?.status==='published'?' selected':'')+'>Published</option><option value="archived"'+(editing?.status==='archived'?' selected':'')+'>Archived</option></select></label>'+
+      '<label class="admin-check"><input type="checkbox" name="is_featured"'+(editing?.is_featured?' checked':'')+'> Feature this product</label></div></div>'+
+      '<aside class="admin-image-panel">'+image+'<label>Product image<input name="image" type="file" accept="image/jpeg,image/png,image/webp"></label><small class="muted">JPG, PNG or WebP · max 5 MB. Images are public when the product is published.</small>'+
+      '<label>Image description<input name="image_alt" maxlength="180" value="'+value('image_alt')+'" placeholder="Describe the product image"></label>'+
+      (editing?.image_path?'<small class="muted">Current image is retained unless you upload a replacement.</small>':'')+
+      '</aside><div class="admin-form-actions"><button type="submit" class="primary">'+(editing?'Save changes':'Save product')+'</button>'+(editing?'<button type="button" data-product-new>Cancel edit</button>':'')+'<small id="affiliateProductMsg" class="muted" role="status"></small></div></form></section>';
+    h+='<section class="admin-card admin-product-list"><div class="admin-card-heading"><div><p class="eyebrow">PRODUCT LIBRARY</p><h2>All products <span class="admin-count">'+products.length+'</span></h2><p class="muted">Only published products appear in the public Shop.</p></div><div class="admin-product-totals"><span><b>'+products.filter(x=>x.status==='published').length+'</b> Published</span><span><b>'+products.filter(x=>x.status==='draft').length+'</b> Drafts</span><span><b>'+products.filter(x=>x.status==='archived').length+'</b> Archived</span></div></div>';
+    if(!products.length)h+='<div class="admin-empty"><b>Your catalog starts here.</b><p class="muted">Add a fishing product, attach its image and affiliate link, then publish it when it is ready.</p></div>';
+    else{
+      h+='<div class="admin-product-table-wrap"><table class="admin-product-table"><thead><tr><th>Product</th><th>Status</th><th>Merchant</th><th>Price</th><th>Actions</th></tr></thead><tbody>';
+      for(const x of products){
+        const img=x.image_path?'<img src="'+esc(productImageUrl(c,x.image_path))+'" alt="" loading="lazy">':'<span class="admin-thumb-empty">—</span>';
+        const price=x.price_php!==null&&x.price_php!==''?'₱'+Number(x.price_php).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2}):(x.price_note||'Not set');
+        h+='<tr><td><div class="admin-product-cell">'+img+'<div><b>'+esc(x.name)+'</b><small>'+esc(x.category)+(x.is_featured?' · Featured':'')+'</small></div></div></td><td><span class="admin-status status-'+esc(x.status)+'">'+esc(x.status)+'</span></td><td>'+esc(x.merchant_name)+'</td><td>'+esc(price)+'</td><td><div class="admin-row-actions"><button type="button" data-product-edit="'+x.id+'">Edit</button><button type="button" data-product-status="'+(x.status==='published'?'draft':'published')+'" data-id="'+x.id+'">'+(x.status==='published'?'Unpublish':'Publish')+'</button><button type="button" class="danger" data-product-delete="'+x.id+'">Delete</button></div></td></tr>';
+      }
+      h+='</tbody></table></div>';
+    }
+    return h+'</section>';
+  }
+  async function adminOverviewView(c){
+    const count = async (table, column, value) => {
+      let q=c.from(table).select('id',{count:'exact',head:true});
+      if(column)q=q.eq(column,value);
+      const r=await q;
+      return {value:r.count||0,error:r.error?.message||''};
+    };
+    const requests=[
+      count('community_profiles'),
+      count('community_posts'),count('community_posts','status','approved'),count('community_posts','status','pending'),count('community_posts','status','rejected'),count('community_posts','status','hidden'),
+      count('community_comments'),count('community_comments','status','approved'),count('community_comments','status','pending'),
+      count('community_reports'),count('community_reports','status','open'),
+      count('affiliate_products'),count('affiliate_products','status','published'),count('affiliate_products','status','draft'),count('affiliate_products','status','archived'),count('affiliate_products','is_featured',true)
+    ];
+    const values=await Promise.all(requests),v=values.map(x=>x.value);
+    const [members,totalPosts,approvedPosts,pendingPosts,rejectedPosts,hiddenPosts,totalComments,approvedComments,pendingComments,totalReports,openReports,totalProducts,published,drafts,archived,featured]=v;
+    const [recentPosts,recentProducts,activity]=await Promise.all([
+      c.from('community_posts').select('id,title,category,status,created_at').order('created_at',{ascending:false}).limit(5),
+      c.from('affiliate_products').select('id,name,category,status,updated_at,is_featured').order('updated_at',{ascending:false}).limit(5),
+      c.from('community_moderation_log').select('id,target_type,action,reason,created_at').order('created_at',{ascending:false}).limit(6)
+    ]);
+    const pct=(n,total)=>total?Math.round(n/total*100):0;
+    const bar=(label,n,total,cls)=>'<div class="admin-bar-row"><div><span>'+label+'</span><b>'+n+'</b></div><div class="admin-bar-track"><i class="'+cls+'" style="width:'+pct(n,total)+'%"></i></div></div>';
+    const metric=(label,note,sub,icon)=>'<article class="admin-metric"><small>'+icon+' '+sub+'</small><b>'+note+'</b><span>'+label+'</span></article>';
+    let h='<section class="admin-overview-intro"><div><p class="eyebrow">AT A GLANCE</p><h2>Operations overview</h2><p class="muted">A live snapshot of your community health and affiliate catalogue.</p></div><div class="admin-overview-actions"><button type="button" data-admin-section="community" class="primary">Review community</button><button type="button" data-admin-section="products">Manage products</button></div></section>';
+    h+='<section class="admin-metrics admin-metrics-six">'+metric('Registered anglers',members,'COMMUNITY','♙')+metric('Total posts',totalPosts,'COMMUNITY','▤')+metric('Awaiting review',pendingPosts+pendingComments,'MODERATION','◷')+metric('Open reports',openReports,'SAFETY','⚑')+metric('Published products',published,'SHOP','▧')+metric('Draft products',drafts,'SHOP','✎')+'</section>';
+    h+='<div class="admin-overview-grid">';
+    h+='<section class="admin-card admin-overview-card admin-community-pulse"><div class="admin-card-heading"><div><p class="eyebrow">COMMUNITY</p><h2>Community pulse</h2><p class="muted">Content and member activity at a glance.</p></div><button type="button" data-admin-section="community">Open moderation →</button></div><div class="admin-stat-pair"><div><b>'+members+'</b><span>Members</span></div><div><b>'+totalPosts+'</b><span>Posts</span></div><div><b>'+totalComments+'</b><span>Comments</span></div><div><b>'+totalReports+'</b><span>Reports submitted</span></div></div><h3 class="admin-mini-heading">Post status</h3>'+bar('Approved',approvedPosts,totalPosts,'bar-approved')+bar('Pending',pendingPosts,totalPosts,'bar-pending')+bar('Rejected',rejectedPosts,totalPosts,'bar-rejected')+bar('Hidden',hiddenPosts,totalPosts,'bar-hidden')+'</section>';
+    h+='<section class="admin-card admin-overview-card admin-moderation-pulse"><div class="admin-card-heading"><div><p class="eyebrow">MODERATION</p><h2>Needs attention</h2><p class="muted">Items waiting for an administrator.</p></div><span class="admin-attention-count">'+(pendingPosts+pendingComments+openReports)+'</span></div><div class="admin-attention-list"><button type="button" data-admin-section="community"><span class="admin-attention-icon">▤</span><span><b>'+pendingPosts+' posts</b><small>Waiting for approval</small></span><span>→</span></button><button type="button" data-admin-section="community"><span class="admin-attention-icon">☷</span><span><b>'+pendingComments+' comments</b><small>Waiting for approval</small></span><span>→</span></button><button type="button" data-admin-section="community"><span class="admin-attention-icon">⚑</span><span><b>'+openReports+' reports</b><small>Open safety reports</small></span><span>→</span></button></div><p class="admin-overview-footnote">Approved comments: <b>'+approvedComments+'</b> · Approved posts: <b>'+approvedPosts+'</b></p></section>';
+    h+='<section class="admin-card admin-overview-card admin-shop-pulse"><div class="admin-card-heading"><div><p class="eyebrow">AFFILIATE SHOP</p><h2>Product catalogue</h2><p class="muted">Publication status of your affiliate listings.</p></div><button type="button" data-admin-section="products">Open catalogue →</button></div><div class="admin-shop-total"><b>'+totalProducts+'</b><span>Total products</span></div><div class="admin-stacked-track"><i class="bar-approved" style="width:'+pct(published,totalProducts)+'%"></i><i class="bar-pending" style="width:'+pct(drafts,totalProducts)+'%"></i><i class="bar-hidden" style="width:'+pct(archived,totalProducts)+'%"></i></div><div class="admin-shop-legend"><span><i class="bar-approved"></i> Published <b>'+published+'</b></span><span><i class="bar-pending"></i> Drafts <b>'+drafts+'</b></span><span><i class="bar-hidden"></i> Archived <b>'+archived+'</b></span></div><div class="admin-featured-note"><b>'+featured+'</b> featured product'+(featured===1?'':'s')+' · only published listings appear in the public Shop.</div></section>';
+    h+='<section class="admin-card admin-overview-card admin-recent-products"><div class="admin-card-heading"><div><p class="eyebrow">CATALOG ACTIVITY</p><h2>Recently updated products</h2></div><button type="button" data-admin-section="products">View all →</button></div>';
+    if(recentProducts.error)h+='<p class="muted">Product activity could not be loaded.</p>';
+    else if(!recentProducts.data?.length)h+='<div class="admin-overview-empty">No products yet. Add your first affiliate listing to start the catalogue.</div>';
+    else for(const x of recentProducts.data)h+='<div class="admin-recent-row"><span class="admin-recent-symbol">▧</span><div><b>'+esc(x.name)+'</b><small>'+esc(x.category)+(x.is_featured?' · Featured':'')+'</small></div><span class="admin-status status-'+esc(x.status)+'">'+esc(x.status)+'</span></div>';
+    h+='</section>';
+    h+='<section class="admin-card admin-overview-card admin-recent-community"><div class="admin-card-heading"><div><p class="eyebrow">COMMUNITY ACTIVITY</p><h2>Latest posts</h2></div><button type="button" data-admin-section="community">Review queue →</button></div>';
+    if(recentPosts.error)h+='<p class="muted">Community activity could not be loaded.</p>';
+    else if(!recentPosts.data?.length)h+='<div class="admin-overview-empty">No community posts have been submitted yet.</div>';
+    else for(const x of recentPosts.data)h+='<div class="admin-recent-row"><span class="admin-recent-symbol">▤</span><div><b>'+esc(x.title)+'</b><small>'+esc(x.category)+' · '+new Date(x.created_at).toLocaleDateString('en-PH')+'</small></div><span class="admin-status status-'+esc(x.status)+'">'+esc(x.status)+'</span></div>';
+    h+='</section>';
+    h+='<section class="admin-card admin-overview-card admin-activity-card"><div class="admin-card-heading"><div><p class="eyebrow">AUDIT TRAIL</p><h2>Recent moderation activity</h2><p class="muted">Latest recorded administrator actions.</p></div></div>';
+    if(activity.error)h+='<p class="muted">Moderation history could not be loaded.</p>';
+    else if(!activity.data?.length)h+='<div class="admin-overview-empty">No moderation actions recorded yet.</div>';
+    else for(const x of activity.data)h+='<div class="admin-timeline-row"><i></i><div><b>'+esc(String(x.action).replace(/_/g,' '))+'</b><small>'+esc(x.target_type)+' · '+new Date(x.created_at).toLocaleString('en-PH')+(x.reason?' · '+esc(x.reason):'')+'</small></div></div>';
+    h+='</section></div>';
+    return h;
+  }
+  async function communityAdminView(){
+    const c=await ensureCommunityDb(),s=c?await c.auth.getSession():{data:{session:null}};
+    communityUser=s.data.session?.user||null;
+    if(!communityUser)return '<section class="admin-access-denied admin-login"><p class="eyebrow">PRIVATE ADMIN PORTAL</p><h1>Administrator sign in</h1><p class="muted">This workspace is restricted to authorized ZeroAngler administrators.</p><form class="community-auth" id="adminLoginForm"><label>Email<input id="communityEmail" type="email" autocomplete="username" required></label><label>Password<input id="communityPassword" type="password" autocomplete="current-password" required></label><button class="primary" type="button" data-auth="signin">Sign in securely</button><p id="communityMsg" class="muted" role="status"></p></form></section>';
+    if(communityUser.app_metadata?.role!=='admin')return '<section class="admin-access-denied"><p class="eyebrow">RESTRICTED AREA</p><h2>Administrator access required</h2><p class="muted">This account is signed in but does not have the server-managed admin role.</p><button type="button" data-community="signout">Sign out</button></section>';
+    if(!adminGateVerified){
+      if(adminSessionToken){try{await adminSecurityRequest('verify');adminGateVerified=true;}catch{adminSessionToken='';try{sessionStorage.removeItem('za.admin.session');}catch{}}}
+      if(!adminGateVerified)return '<section class="admin-access-denied admin-login admin-passphrase-card"><div class="admin-lock-mark" aria-hidden="true">⌑</div><p class="eyebrow">ZEROANGLER · PRIVATE CONTROL ROOM</p><h1>Welcome back.</h1><p class="muted">Enter your private admin passphrase to unlock the workspace. This is separate from your Community account session.</p><form id="adminPassphraseForm" class="community-auth" novalidate><label>Admin passphrase<input name="passphrase" type="password" minlength="20" maxlength="256" autocomplete="current-password" required placeholder="Enter your private passphrase"></label><button class="primary" type="submit">Unlock admin workspace <span aria-hidden="true">→</span></button><p id="adminPassphraseMsg" class="muted" role="status" aria-live="polite"></p></form><p class="admin-security-note">Protected session · Expires after 8 hours · Failed attempts are rate-limited</p></section>';
+    }
+    const [posts,comments,reports,products]=await Promise.all([
+      c.from('community_posts').select('id',{count:'exact',head:true}).eq('status','pending'),
+      c.from('community_comments').select('id',{count:'exact',head:true}).eq('status','pending'),
+      c.from('community_reports').select('id',{count:'exact',head:true}).eq('status','open'),
+      c.from('affiliate_products').select('id',{count:'exact',head:true}).eq('status','published')
+    ]);
+    const metrics=[['Pending posts',posts.count||0,'Community'],['Pending comments',comments.count||0,'Community'],['Open reports',reports.count||0,'Safety'],['Published products',products.count||0,'Shop']];
+    let h='<section class="admin-hero"><div><p class="eyebrow">ZEROANGLER CONTROL ROOM</p><h1>Admin workspace</h1><p>One place to monitor community health, moderate content and manage the affiliate shop.</p></div><div class="admin-hero-actions"><span class="admin-secure-pill">● Passphrase verified</span><button type="button" data-admin-lock>Lock workspace</button></div></section>'+
+      '<section class="admin-metrics">'+metrics.map(([label,note,sub])=>'<article class="admin-metric"><small>'+esc(sub)+'</small><b>'+note+'</b><span>'+esc(label)+'</span></article>').join('')+'</section>'+
+      '<section class="admin-workspace" id="adminWorkspace"><div class="admin-workspace-nav"><p class="eyebrow">WORKSPACE</p><button type="button" data-admin-section="overview" class="'+(adminSection==='overview'?'active':'')+'"><span>▦</span> Overview</button><button type="button" data-admin-section="community" class="'+(adminSection==='community'?'active':'')+'"><span>◫</span> Community moderation</button><button type="button" data-admin-section="products" class="'+(adminSection==='products'?'active':'')+'"><span>▧</span> Affiliate products</button><p class="admin-workspace-note">Changes are protected by Supabase row-level security.</p></div><div class="admin-resize-handle" id="adminResize" role="separator" aria-label="Resize admin sidebar" aria-orientation="vertical" aria-valuemin="190" aria-valuemax="380" tabindex="0"></div><div class="admin-workspace-content '+(adminSection==='overview'?'admin-overview-content':'')+'">'+(adminSection==='products'?await affiliateProductManager(c):adminSection==='community'?await communityModerationView(c):await adminOverviewView(c))+'</div></section>';
+    return h;
+  }
+  async function saveAffiliateProduct(form){
+    const c=communityDb(),fd=new FormData(form),status=$('#affiliateProductMsg'),button=form.querySelector('button[type="submit"]');
+    if(!communityUser||communityUser.app_metadata?.role!=='admin')throw new Error('Admin authorization is required.');
+    const name=String(fd.get('name')||'').trim(),category=String(fd.get('category')||'').trim(),merchant=String(fd.get('merchant_name')||'').trim(),url=String(fd.get('affiliate_url')||'').trim();
+    if(name.length<2||!category||!merchant)throw new Error('Enter a product name, category and merchant.');
+    let safeUrl='';if(url){try{const parsed=new URL(url);if(parsed.protocol!=='https:')throw 0;safeUrl=parsed.href;}catch{throw new Error('Use a valid HTTPS affiliate URL.');}}
+    if(fd.get('status')==='published'&&!safeUrl)throw new Error('Add a valid HTTPS affiliate URL before publishing.');
+    const id=editingProductId||crypto.randomUUID(),old=(await c.from('affiliate_products').select('image_path').eq('id',id).maybeSingle()).data?.image_path||'';
+    let imagePath=old,uploadedPath='';
+    const file=fd.get('image');
+    if(file&&file.size){
+      if(file.size>5*1024*1024||!['image/jpeg','image/png','image/webp'].includes(file.type))throw new Error('Choose a JPG, PNG or WebP image up to 5 MB.');
+      const safeDataUrl=await shrink(file),blob=await (await fetch(safeDataUrl)).blob(),path='products/'+id+'/'+crypto.randomUUID()+'.jpg';
+      const upload=await c.storage.from('shop-products').upload(path,blob,{contentType:'image/jpeg',upsert:false});
+      if(upload.error)throw upload.error;
+      imagePath=path;uploadedPath=path;
+    }
+    const payload={
+      name,slug:slugifyProduct(String(fd.get('slug')||'').trim()||name),description:String(fd.get('description')||'').trim(),
+      category,brand:String(fd.get('brand')||'').trim(),merchant_name:merchant,
+      price_php:fd.get('price_php')===''?null:Number(fd.get('price_php')),price_note:String(fd.get('price_note')||'').trim(),
+      affiliate_url:safeUrl,image_path:imagePath,image_alt:String(fd.get('image_alt')||'').trim(),
+      status:String(fd.get('status')||'draft'),is_featured:fd.get('is_featured')==='on',
+      sort_order:Number(fd.get('sort_order')||0),updated_at:new Date().toISOString()
+    };
+    if(!Number.isFinite(payload.sort_order)||!Number.isFinite(payload.price_php??0))throw new Error('Check the price and sort order fields.');
+    if(!old)payload.created_by=communityUser.id;
+    button.disabled=true;button.textContent='Saving…';if(status)status.textContent='Saving product securely…';
+    try{
+      const result=editingProductId?await c.from('affiliate_products').update(payload).eq('id',id).select().single():await c.from('affiliate_products').insert(payload).select().single();
+      if(result.error)throw result.error;
+      if(uploadedPath&&old&&old!==uploadedPath)await c.storage.from('shop-products').remove([old]);
+      editingProductId=null;adminNotice='Product saved successfully.';await render();
+    }catch(error){if(uploadedPath)await c.storage.from('shop-products').remove([uploadedPath]);throw error;}
+  }
+  async function changeAffiliateProductStatus(id,status){
+    if(!communityUser||communityUser.app_metadata?.role!=='admin')return;
+    const c=communityDb(),row=await c.from('affiliate_products').select('affiliate_url').eq('id',id).maybeSingle();
+    if(status==='published'&&!/^https:\/\//i.test(row.data?.affiliate_url||'')){alert('Add a valid HTTPS affiliate URL before publishing.');return;}
+    const r=await c.from('affiliate_products').update({status,updated_at:new Date().toISOString()}).eq('id',id);
+    if(r.error){alert(r.error.message);return;}adminNotice='Product status updated.';render();
+  }
+  async function deleteAffiliateProduct(id){
+    if(!communityUser||communityUser.app_metadata?.role!=='admin'||!confirm('Delete this product from the catalog? This cannot be undone.'))return;
+    const c=communityDb(),row=await c.from('affiliate_products').select('image_path').eq('id',id).maybeSingle();
+    const r=await c.from('affiliate_products').delete().eq('id',id);
+    if(r.error){alert(r.error.message);return;}
+    if(row.data?.image_path)await c.storage.from('shop-products').remove([row.data.image_path]);
+    adminNotice='Product deleted.';render();
+  }
+  async function moderateCommunity(type,id,status){if(!communityUser||communityUser.app_metadata?.role!=='admin')return;const c=communityDb(),table=type==='post'?'community_posts':type==='comment'?'community_comments':'community_reports',r=await c.from(table).update({status,reviewed_at:new Date().toISOString(),reviewed_by:communityUser.id}).eq('id',id);if(r.error){alert(r.error.message);return;}await c.from('community_moderation_log').insert({moderator_id:communityUser.id,target_type:type,target_id:id,action:type==='report'?'dismiss_report':status==='hidden'?'hide':status==='approved'?'approve':'reject'});render();}
+  async function createCommunityPost(form){const c=communityDb(),fd=new FormData(form),file=fd.get('photo'),title=String(fd.get('title')||'').trim(),body=String(fd.get('body')||'').trim();if(title.length<4||title.length>120||!body||body.length>4000)throw new Error('Check the title and post text.');let image_path=null;if(file&&file.size){if(file.size>5*1024*1024||!['image/jpeg','image/png','image/webp'].includes(file.type))throw new Error('Choose JPG, PNG or WebP up to 5 MB.');const safeDataUrl=await shrink(file),safeBlob=await (await fetch(safeDataUrl)).blob();image_path=communityUser.id+'/'+crypto.randomUUID()+'.jpg';const u=await c.storage.from('community-media').upload(image_path,safeBlob,{contentType:'image/jpeg',upsert:false});if(u.error)throw u.error;}const r=await c.from('community_posts').insert({author_id:communityUser.id,title,body,category:fd.get('category'),image_path,status:'pending'});if(r.error)throw r.error;render();}
+
+  async function shopView() {
+    const c=await ensureCommunityDb();
+    const result=c?await c.from('affiliate_products').select('*').eq('status','published').order('is_featured',{ascending:false}).order('sort_order').order('updated_at',{ascending:false}):{data:[],error:{message:'Shop service unavailable.'}};
+    const products=result.data||[];
+    const categories=[...new Set(products.map(x=>x.category).filter(Boolean))];
+    let h='<section class="shop-hero"><div><p class="eyebrow">ZEROANGLER SHOP</p><h1>Gear up for your next cast.</h1><p>Fishing essentials selected to help match your technique, target species and local conditions.</p></div><div class="shop-hero-aside"><span class="shop-status"><i></i> Curated angler gear</span><button type="button" class="primary" data-tab="gear">Build my gear setup</button></div></section>';
+    if(result.error)h+='<section class="shop-note"><h2>Shop temporarily unavailable</h2><p class="muted">'+esc(result.error.message)+'</p></section>';
+    else if(!products.length)h+='<section class="shop-empty"><div class="shop-empty-icon">⌁</div><p class="eyebrow">THE ZEROANGLER PICKS</p><h2>Curated fishing gear is on the way.</h2><p class="muted">We are preparing a useful catalog of rods, reels, lines, lures and fishing essentials. Check back soon.</p><button type="button" data-tab="gear">Explore your gear setup</button></section>';
+    else{
+      h+='<section class="shop-catalog"><div class="shop-section-head"><div><p class="eyebrow">THE CATALOG</p><h2>Fishing gear worth a closer look</h2><p class="muted">'+products.length+' curated '+(products.length===1?'product':'products')+'</p></div></div><div class="shop-filter-row"><label>Category <select id="shopCategory"><option value="">All categories</option>'+categories.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('')+'</select></label><label class="shop-search-label">Search <input id="shopSearch" type="search" placeholder="Search products, brands or stores"></label></div><div class="shop-product-grid">';
+      for(const x of products){
+        const image=productImageUrl(c,x.image_path);
+        const price=x.price_php!==null&&x.price_php!==''?'<b class="shop-price">₱'+Number(x.price_php).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})+'</b>':(x.price_note?'<b class="shop-price">'+esc(x.price_note)+'</b>':'<b class="shop-price">See store price</b>');
+        h+='<article class="shop-product-card" data-category="'+esc(x.category.toLowerCase())+'" data-search="'+esc([x.name,x.brand,x.merchant_name,x.description,x.category].join(' ').toLowerCase())+'">'+
+          '<div class="shop-product-image">'+(image?'<img src="'+esc(image)+'" alt="'+esc(x.image_alt||x.name)+'" loading="lazy">':'<div class="shop-product-image-empty">ZEROANGLER</div>')+(x.is_featured?'<span class="shop-featured">Featured</span>':'')+'</div>'+
+          '<div class="shop-product-copy"><small class="shop-product-category">'+esc(x.category)+'</small><h3>'+esc(x.name)+'</h3>'+(x.brand?'<p class="shop-product-brand">'+esc(x.brand)+'</p>':'')+'<p class="shop-product-description">'+esc(x.description)+'</p><div class="shop-product-bottom">'+price+'<span>'+esc(x.merchant_name)+'</span></div>'+
+          '<a class="shop-product-link" href="'+esc(x.affiliate_url)+'" target="_blank" rel="sponsored noopener noreferrer">'+esc('View at '+x.merchant_name)+' <span aria-hidden="true">↗</span></a></div></article>';
+      }
+      h+='</div><p id="shopNoResults" class="muted" hidden>No products match that search. Try another keyword or category.</p></section><section class="shop-disclosure"><b>Affiliate disclosure</b><p class="muted">Some links may be affiliate links. ZeroAngler may earn a commission if you make a qualifying purchase, at no additional cost to you. Product details and prices can change; confirm them with the seller before buying.</p></section>';
+    }
+    h+='<section class="shop-note"><div><h2>Not sure what fits your setup?</h2><p class="muted">Save your reel type, rod ratings and line details in Gear to make future product choices more relevant.</p></div><button type="button" data-tab="gear">Open Gear setup</button></section>';
+    return h;
+  }
 
   /* ---------- render ---------- */
-  let tab = 'forecast', renderSeq = 0, splashDismissed = false;
-  function hideLaunchSplash() {
+  const isAdminRoute = /(?:^|\/)admin\.html$/i.test(location.pathname);
+  if (isAdminRoute) document.body.classList.add('admin-route');
+  let tab = isAdminRoute ? 'admin' : 'forecast', renderSeq = 0, splashDismissed = false;
+    function hideLaunchSplash() {
     if (splashDismissed) return; splashDismissed = true;
     const splash = $('#launchSplash'); if (!splash) return;
     splash.classList.add('is-leaving');
     setTimeout(() => splash.remove(), 520);
   }
   setTimeout(hideLaunchSplash, 7000);
+  function initAdminResize() {
+    const workspace = $('#adminWorkspace'), handle = $('#adminResize');
+    if (!workspace || !handle) return;
+    const clamp = value => Math.max(190, Math.min(380, value));
+    let width = Number(store.get('adminSidebarWidth', 236));
+    if (!Number.isFinite(width)) width = 236;
+    width = clamp(width);
+    workspace.style.setProperty('--admin-sidebar-width', width + 'px');
+    handle.setAttribute('aria-valuenow', String(Math.round(width)));
+    let dragging = false;
+    handle.addEventListener('pointerdown', event => {
+      if (window.matchMedia('(max-width:760px)').matches) return;
+      dragging = true; handle.setPointerCapture(event.pointerId);
+      workspace.classList.add('is-resizing'); event.preventDefault();
+    });
+    handle.addEventListener('pointermove', event => {
+      if (!dragging) return;
+      const rect = workspace.getBoundingClientRect();
+      width = clamp(event.clientX - rect.left);
+      workspace.style.setProperty('--admin-sidebar-width', width + 'px');
+      handle.setAttribute('aria-valuenow', String(Math.round(width)));
+    });
+    const finish = () => {
+      if (!dragging) return;
+      dragging = false; workspace.classList.remove('is-resizing');
+      store.set('adminSidebarWidth', Math.round(width));
+    };
+    handle.addEventListener('pointerup', finish);
+    handle.addEventListener('pointercancel', finish);
+    handle.addEventListener('keydown', event => {
+      if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+      event.preventDefault();
+      width = event.key === 'Home' ? 190 : event.key === 'End' ? 380 : clamp(width + (event.key === 'ArrowRight' ? 12 : -12));
+      workspace.style.setProperty('--admin-sidebar-width', width + 'px');
+      handle.setAttribute('aria-valuenow', String(Math.round(width)));
+      store.set('adminSidebarWidth', Math.round(width));
+    });
+  }
   async function render() {
     const seq = ++renderSeq, t = tab;
     if (t === 'forecast' && loadingForecast) $('#view').innerHTML = forecastSkeleton();
     else if (t === 'trips') $('#view').innerHTML = tripsSkeleton();
-    const html = t === 'forecast' ? forecastView() : t === 'trips' ? await tripsView() : t === 'community' ? await communityView() : t === 'admin' ? await communityAdminView() : t === 'gear' ? gearView() : aboutView();
+    let html;
+    try { html = t === 'forecast' ? forecastView() : t === 'shop' ? await shopView() : t === 'trips' ? await tripsView() : t === 'community' ? await communityView() : t === 'admin' ? await communityAdminView() : t === 'gear' ? gearView() : aboutView(); }
+    catch (error) {
+      if (t !== 'community' && t !== 'admin' && t !== 'shop') throw error;
+      html = '<section class="community-error"><h2>Community could not load</h2><p class="muted">'+esc(error?.message||'The Community service did not respond.')+'</p><button class="primary" type="button" data-community="retry">Retry Community</button></section>';
+    }
     if (seq !== renderSeq) return;
     $('#view').className = 'wrap view-grid view-' + t;
     $('#view').innerHTML = html;
     $('#placeName').textContent = place.name;
     $('#placeSub').textContent = place.lat.toFixed(3) + ', ' + place.lon.toFixed(3) + (spotNear(place) ? ' · saved' : '');
-    document.querySelectorAll('nav button').forEach(b => (b.hasAttribute('data-home') ? t === 'forecast' : b.dataset.tab === t) ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
-    const adminNav = $('#adminNav'); if (adminNav) adminNav.hidden = !(communityUser && communityUser.app_metadata && communityUser.app_metadata.role === 'admin');
+    document.querySelectorAll('nav button').forEach(b => (b.hasAttribute('data-home') ? (t === 'forecast' || t === 'about') : b.dataset.tab === t) ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+    if (t === 'admin') initAdminResize();
     hideLaunchSplash();
   }
 
@@ -1617,8 +2768,15 @@ else window.SunCalc = SunCalc;
     } catch { list.innerHTML = '<li>Search failed. Check your connection and try again.</li>'; }
   }
   let map = null, pin = null, userLocationMarker = null;
-  const addTag = (tag, attrs) => new Promise((res, rej) => { const e = Object.assign(document.createElement(tag), attrs, { onload: res, onerror: () => { e.remove(); rej(); } }); document.head.appendChild(e); });
+  const addTag = (tag, attrs) => new Promise((res, rej) => {
+    const e = document.createElement(tag); let settled = false;
+    const finish = (error) => { if (settled) return; settled = true; clearTimeout(timer); e.onload = e.onerror = null; if (error) { e.remove(); rej(error); } else res(e); };
+    const timer = setTimeout(() => finish(new Error('External resource timed out. Check your connection or content blocker.')), 12000);
+    Object.assign(e, attrs, { onload: () => finish(), onerror: () => finish(new Error('External resource could not be loaded. Check your connection or content blocker.')) });
+    document.head.appendChild(e);
+  });
   async function showMap() {
+    $('#map').hidden = false;
     $('#mapDlg').showModal(); $('#mapStatus').textContent='Loading detailed map…';
     try {
       if(!window.L){const base='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/';await addTag('link',{rel:'stylesheet',href:base+'leaflet.min.css'});await addTag('script',{src:base+'leaflet.min.js'});}
@@ -1634,9 +2792,10 @@ else window.SunCalc = SunCalc;
     const d = b.dataset;
     if (b.id === 'themeToggle') {
       themeMode = themeMode === 'system' ? 'light' : themeMode === 'light' ? 'dark' : 'system';
-      store.set('theme', themeMode); applyTheme(); animateThemeWave(); return;
+      store.set('theme', themeMode); const header = document.querySelector('header'); if (header) header.scrollLeft = 0; applyTheme(); animateThemeWave(); return;
     }
-    if (b.hasAttribute('data-home')) { tab = 'forecast'; render(); scrollTo(0, 0); }
+    if (d.community === 'retry') { try { await ensureCommunityDb(); await render(); } catch { const status=$('#view .community-error'); if(status)status.querySelector('p').textContent='Still unable to load Community. Check your connection or content blocker, then retry.'; } }
+    else if (b.hasAttribute('data-home')) { tab = 'forecast'; render(); scrollTo(0, 0); }
     else if (d.tab) { tab = d.tab; render(); scrollTo(0, 0); }
     else if (d.day !== undefined) { dayIx = +d.day; render(); }
     else if (d.obs) {
@@ -1659,13 +2818,22 @@ else window.SunCalc = SunCalc;
     else if (d.act === 'install') openInstallDialog();
     else if (d.act === 'installClose') $('#installDlg').close();
     else if (d.act === 'installConfirm') await requestInstall();
-    else if (d.auth === 'signin' || d.auth === 'signup') communityAuth(d.auth);
-    else if (d.community === 'signout') {if(communityClient)await communityClient.auth.signOut();communityUser=null;communityProfile=null;render();}
+    else if (d.auth === 'signin' || d.auth === 'signup' || d.auth === 'reset') { setCommunityAuthMode(d.auth); communityAuth(d.auth); }
+    else if (d.community === 'signout') {await lockAdminWorkspace();if(communityClient)await communityClient.auth.signOut();communityUser=null;communityProfile=null;render();}
+    else if (b.hasAttribute('data-admin-lock')) await lockAdminWorkspace();
+    else if (d.adminSection) { adminSection=d.adminSection; editingProductId=null; adminNotice=''; render(); }
+    else if (b.hasAttribute('data-product-new')) { editingProductId=null; render(); }
+    else if (d.productEdit) { editingProductId=d.productEdit; adminNotice=''; render(); }
+    else if (d.productStatus) await changeAffiliateProductStatus(d.id,d.productStatus);
+    else if (d.productDelete) await deleteAffiliateProduct(d.productDelete);
     else if (d.moderate) moderateCommunity(d.moderate,d.id,d.status);
     else if (d.act === 'save') {
       const name = $('#spotName').value.trim(); if (!name) return;
       const s = spotNear(place); if (s) s.name = name.slice(0, 60); else spots.push({ ...place, name: name.slice(0, 60), obs: [] });
-      place.name = name.slice(0, 60); store.set('spots', spots); store.set('place', place); drawSpots(); render(); $('#locMsg').textContent = 'Spot saved.';
+      place.name = name.slice(0, 60); store.set('spots', spots); store.set('place', place); drawSpots();
+      $('#placeName').textContent = place.name;
+      $('#placeSub').textContent = place.lat.toFixed(3) + ', ' + place.lon.toFixed(3) + ' · saved';
+      $('#locMsg').textContent = 'Spot saved. Your current form entries were kept.';
     }
     else if (d.spot !== undefined) setPlace(spots[+d.spot]);
     else if (d.rm !== undefined) { if (confirm('Remove this spot and its tide observations?')) { spots.splice(+d.rm, 1); store.set('spots', spots); drawSpots(); render(); } }
@@ -1688,7 +2856,48 @@ else window.SunCalc = SunCalc;
     const f = e.target, v = Object.fromEntries(new FormData(f));
     if (f.id === 'searchForm') { if (v.q.trim().length > 1) search(v.q.trim()); }
     else if (f.id === 'communityProfileForm') { await saveCommunityProfile(f); }
-    else if (f.id === 'gearForm') { gear = v; store.set('gear', gear); $('#gearMsg').textContent = 'Setup saved.'; }
+    else if (f.id === 'passwordRecoveryForm') {
+      const password=String(v.password||''),confirmPassword=String(v.confirm||''),c=await ensureCommunityDb(),status=$('#passwordRecoveryMsg');
+      if(password.length<8||password!==confirmPassword){status.textContent=password.length<8?'Use at least 8 characters.':'The passwords do not match.';return;}
+      try {
+        const result=await c.auth.updateUser({password});
+        if(result.error){status.textContent=result.error.message;return;}
+        passwordRecovery=false;status.textContent='Password updated successfully. Your new password is ready to use.';f.querySelector('button').disabled=true;
+      } catch(error) { status.textContent=error?.message||'Could not update your password. Check your connection and try again.'; }
+    }
+    else if (f.id === 'adminPassphraseForm') {
+      const button=f.querySelector('button[type="submit"]'),status=$('#adminPassphraseMsg'),passphrase=String(v.passphrase||'');
+      if(passphrase.length<20){status.textContent='Use your full passphrase (at least 20 characters).';return;}
+      button.disabled=true;button.textContent='Verifying…';status.textContent='Checking your private admin credential…';
+      try{
+        const result=await adminSecurityRequest('login',passphrase);
+        adminSessionToken=result.token;adminGateVerified=true;
+        try{sessionStorage.setItem('za.admin.session',adminSessionToken);}catch{}
+        f.reset();await render();
+      }catch(error){status.textContent=error?.message||'Could not verify your passphrase.';button.disabled=false;button.textContent='Unlock admin workspace →';}
+    }
+    else if (f.id === 'affiliateProductForm') {
+      const button=f.querySelector('button[type=\"submit\"]'),status=$('#affiliateProductMsg');button.disabled=true;
+      try{await saveAffiliateProduct(f);}catch(error){if(status)status.textContent=error?.message||'Could not save this product. Please try again.';button.disabled=false;button.textContent=editingProductId?'Save changes':'Save product';}
+    }
+    else if (f.id === 'communityPostForm') {
+      const button=f.querySelector('button[type="submit"]'),status=$('#communityMsg');
+      button.disabled=true;button.textContent='Submitting…';
+      try { await createCommunityPost(f); }
+      catch(error) { status.textContent=error?.message||'The post could not be submitted. Please retry.';button.disabled=false;button.textContent='Submit for review'; }
+    }
+    else if (f.classList.contains('community-report-form')) {
+      const c=await ensureCommunityDb(),postId=f.dataset.post,reason=String(v.reason||'other'),details=String(v.details||'').trim();
+      const result=await c.from('community_reports').insert({reporter_id:communityUser.id,post_id:postId,reason,details:details||null,status:'open'});
+      if(result.error){const button=f.querySelector('button');button.disabled=false;button.textContent=result.error.code==='23505'?'Already reported':'Try report again';return;}
+      f.innerHTML='<p class="muted" role="status">Report sent to the moderation team. Thank you.</p>';
+    }
+    else if (f.classList.contains('community-comment-form')) {
+      const c=await ensureCommunityDb(),result=await c.from('community_comments').insert({post_id:f.dataset.post,author_id:communityUser.id,body:String(v.body||'').trim(),status:'pending'});
+      if(result.error){f.querySelector('button').disabled=false;f.querySelector('button').textContent='Try again';return;}
+      await render();
+    }
+    else if (f.id === 'gearForm') { gear = { ...gear, ...v, reelType: v.reelType || 'spinning' }; store.set('gear', gear); $('#gearMsg').textContent = 'Setup saved.'; }
     else if (f.id === 'tripForm') {
       const t = new Date(v.when).getTime(), count = Number(v.count), say = s => { $('#tripMsg').textContent = s; };
       if (!Number.isFinite(t) || t > Date.now() + 60e3) return say('Pick a time that has already happened.');
@@ -1696,14 +2905,16 @@ else window.SunCalc = SunCalc;
       const btn = f.querySelector('button'); btn.disabled = true;
       try {
         const photo = v.photo && v.photo.size ? await shrink(v.photo) : '';
-        await putTrip({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), t, count, species: v.species.trim(), lure: v.lure.trim(), method: v.method || 'spinning', approach: v.approach || 'lure', notes: v.notes.trim(), photo, spot: place.name, lat: place.lat, lon: place.lon, cond: conditions(t) });
+        await putTrip({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), t, count, species: v.species.trim(), lure: v.lure.trim(), method: v.method, approach: v.approach, notes: v.notes.trim(), photo, spot: place.name, lat: place.lat, lon: place.lon, cond: conditions(t) });
         render();
       } catch { say('Could not save. Try a different photo or free up storage.'); btn.disabled = false; }
     }
   });
   document.addEventListener('change', async e => {
     const el = e.target;
+    if(el.id==='shopSearch'||el.id==='shopCategory')filterShopProducts();
     if (el.id === 'depth') { depth = el.value; store.set('depth', depth); render(); }
+    if (el.name === 'reelType' && el.form?.id === 'gearForm') { gear = { ...gear, ...Object.fromEntries(new FormData(el.form)), reelType: el.value }; render(); }
     if (el.id === 'import' && el.files[0]) {
       try {
         const j = JSON.parse(await el.files[0].text());
@@ -1719,10 +2930,12 @@ else window.SunCalc = SunCalc;
   });
   document.addEventListener('input', e => {
     const el = e.target;
+    if(el.id==='shopSearch'||el.id==='shopCategory')filterShopProducts();
     if (el.id === 'g') $('#oz').value = el.value === '' ? '' : (el.value / 28.3495).toFixed(3);
     if (el.id === 'oz') $('#g').value = el.value === '' ? '' : (el.value * 28.3495).toFixed(1);
   });
 
+  function filterShopProducts(){const q=($('#shopSearch')?.value||'').trim().toLowerCase(),cat=($('#shopCategory')?.value||'').toLowerCase();let shown=0;document.querySelectorAll('.shop-product-card').forEach(card=>{const ok=(!q||card.dataset.search.includes(q))&&(!cat||card.dataset.category===cat);card.hidden=!ok;if(ok)shown++;});const empty=$('#shopNoResults');if(empty)empty.hidden=shown>0;}
   openDb().then(x => { db = x; load(); });
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.6 — photo moderation and hourly chart fixes
+
+- Community photos can no longer be deleted and re-uploaded under the same name after a post uses them (new Supabase migration, applied to the live project).
+- Today's Activity by hour chart shows the full day, with past hours faded, so bars line up with the 12 am to 12 am scale.
+
 ## 1.5.5 — desktop-site mobile and responsive cleanup
 
 - Improved touch-device detection for Android browsers that report a wide desktop-site viewport, including 980px layout-screen reports.
