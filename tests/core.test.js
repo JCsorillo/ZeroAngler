@@ -25,7 +25,14 @@ const roughSea = Z.scoreHours(hours.map(h => ({ ...h, wave: 4 })), { periods: p,
 assert(roughSea.every(h => h.rough), '4 m waves must mark every hour rough');
 assert(roughSea.some((h, i) => h.score < calmSea[i].score), '4 m waves must reduce at least one hourly score');
 assert.strictEqual(Z.bestWindows(roughSea).length, 0, 'rough sea must not produce recommended windows');
-assert(Z.bestWindows(sc, 3, t0 + 7 * H).every(w => w.end > t0 + 7 * H), 'ended windows must be excluded');
+const afterNow = Z.bestWindows(sc, 3, t0 + 7 * H);
+assert(afterNow.every(w => w.start > t0 + 7 * H), 'windows that have already started must be excluded');
+const severeWaveHours = hours.map(h => ({ ...h, wave: 4 }));
+assert(Z.dayScore([{ score: 90 }], severeWaveHours) <= 25, '4 m waves must cap the daily score at Slow');
+const highWaveHours = hours.map(h => ({ ...h, wave: 3.2 }));
+assert(Z.dayScore([{ score: 90 }], highWaveHours) <= 35, '3 m waves must prevent a Good daily score');
+const moderateWaveHours = hours.map(h => ({ ...h, wave: 2.6 }));
+assert(Z.dayScore([{ score: 90 }], moderateWaveHours) <= 45, '2.5 m waves must prevent a Very good daily score');
 const r = Z.rigTip({ depth: 'deep', wind: 30, gust: 45, moving: true, rodMax: 12, lureG: 3 });
 assert(r.total <= 12 && r.capped && r.windy);
 assert(Z.rigTip({ depth: 'shallow', wind: 0, gust: 0, rodMax: 3, lureG: 5 }).over);
