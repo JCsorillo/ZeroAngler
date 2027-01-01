@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#073b52">
-<meta name="application-name" content="ZeroAngler">
+
 <meta name="description" content="Plan fishing trips with local weather, modeled tides, moon phases, fishing windows and a private trip journal. Built for anglers in the Philippines.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="ZeroAngler">
 <meta property="og:locale" content="en_PH">
 <meta property="og:url" content="https://jcsorillo.github.io/ZeroAngler/">
-<meta property="og:title" content="ZeroAngler | Fishing Forecasts, Tide & Weather Planner">
+<meta property="og:title" content="ZeroAngler — Fish Smarter. Fish On! | Fishing Forecasts, Tide & Weather Planner">
 <meta property="og:description" content="Plan fishing trips with local weather, modeled tides, moon phases, fishing windows and a private trip journal. Built for anglers in the Philippines.">
 <meta property="og:image" content="https://jcsorillo.github.io/ZeroAngler/og-zeroangler.png?v=1.4.4">
 <meta property="og:image:alt" content="ZeroAngler fish-shaped logo on a sea-blue background">
@@ -24,23 +24,19 @@
 <meta name="twitter:description" content="Plan fishing trips with local weather, modeled tides, moon phases, fishing windows and a private trip journal. Built for anglers in the Philippines.">
 <meta name="twitter:image" content="https://jcsorillo.github.io/ZeroAngler/og-zeroangler.png?v=1.4.4">
 <title>ZeroAngler | Fishing Forecasts, Tide & Weather Planner</title>
-<link rel="manifest" href="manifest.webmanifest">
+
 <link rel="icon" type="image/png" href="icon-192.png?v=1.4.4">
-<link rel="apple-touch-icon" href="icon-192.png?v=1.4.4">
+
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "WebSite",
   "name": "ZeroAngler",
   "url": "https://jcsorillo.github.io/ZeroAngler/",
   "description": "Plan fishing trips with local weather, modeled tides, moon phases, fishing windows and a private trip journal. Built for anglers in the Philippines.",
-  "applicationCategory": "SportsApplication",
-  "operatingSystem": "Any",
-  "browserRequirements": "Requires a modern browser with JavaScript enabled.",
   "inLanguage": "en-PH",
   "isAccessibleForFree": true,
-  "softwareVersion": "1.5.4",
   "featureList": [
     "Location-aware fishing weather forecasts",
     "Modeled tide estimates and personal tide observations",
@@ -56,14 +52,15 @@
 }
 </script>
 <style>/*CSS*/</style>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(registrations=>registrations.forEach(registration=>registration.unregister())).catch(()=>{});}</script>
 </head>
 <body>
 <header><div class="wrap"><div class="brand-row"><h1><img class="brand-logo" src="zeroangler-logo.svg" alt="ZeroAngler"></h1><button id="themeToggle" type="button" aria-label="Change color theme">◐</button></div>
 <div class="place"><div><b id="placeName"></b><small id="placeSub"></small></div><button data-act="loc">Change location</button></div></div></header>
-<div id="launchSplash" class="launch-splash" role="status" aria-label="Loading ZeroAngler"><div class="splash-card"><img src="logo-horizontal.svg" alt="ZeroAngler" class="splash-logo"><p class="splash-tagline">FISH ON!</p><div class="splash-wave" aria-hidden="true"><span></span></div><small>Preparing your fishing dashboard…</small></div></div>
+<div id="launchSplash" class="launch-splash" role="status" aria-label="Loading ZeroAngler"><div class="splash-card"><img src="logo-horizontal.svg" alt="ZeroAngler" class="splash-logo"><p class="splash-tagline">Fish Smarter. Fish On!</p><div class="splash-wave" aria-hidden="true"><span></span></div><small>Preparing your fishing dashboard…</small></div></div>
 <noscript><style>#launchSplash{display:none!important}</style><p class="noscript-message" role="alert">ZeroAngler needs JavaScript to run. Please enable JavaScript and reload this page.</p></noscript>
 <main class="wrap" id="view"><section class="seo-intro"><h2>Fishing forecasts and trip planning for anglers</h2><p>ZeroAngler brings local weather, modeled tide estimates, moon phases and solunar windows together to help anglers plan fishing sessions. Save private fishing spots, record trips, review gear setups and learn from an angler community. Forecast scores are planning guidance, not a promise of a catch or a substitute for official marine safety information.</p></section></main>
-<footer class="site-footer wrap"><div class="footer-inner"><div class="footer-brand"><b>ZeroAngler</b><small>Fish On!</small><p>Plan better sessions with local weather, modeled tides, moon phases, fishing windows and a private trip journal — built to help anglers make informed decisions on the water.</p></div><div class="footer-links"><button type="button" data-tab="about">About · Privacy · Safety</button><button type="button" id="footerInstall" class="footer-install-link" data-act="install">Install ZeroAngler</button></div><small class="copyright">© 2027 <a class="creator-credit" href="https://jolanclarksorillo.site/" target="_blank" rel="noopener noreferrer">Jolan Clark Sorillo</a>. All rights reserved.</small></div></footer>
+<footer class="site-footer wrap"><div class="footer-inner"><div class="footer-brand"><b>ZeroAngler</b><small>Fish Smarter. Fish On!</small><p>Plan better sessions with local weather, modeled tides, moon phases, fishing windows and a private trip journal — built to help anglers make informed decisions on the water.</p></div><div class="footer-links"><button type="button" data-tab="about">About · Privacy · Safety</button></div><small class="copyright">© 2027 <a class="creator-credit" href="https://jolanclarksorillo.site/" target="_blank" rel="noopener noreferrer">Jolan Clark Sorillo</a>. All rights reserved.</small></div></footer>
 <dialog id="locDlg" aria-label="Choose location">
   <div class="row"><button class="primary" data-act="detect">Use my location</button><button data-act="close">Close</button></div>
   <form id="searchForm"><h3>Search a town or city</h3><div class="row"><input name="q" placeholder="Carles" aria-label="Place name"><button>Search</button></div></form>
@@ -74,7 +71,7 @@
 </dialog>
 <dialog id="mapDlg" class="map-dialog" aria-label="Interactive fishing spot map"><div class="map-dialog-head"><div><b>Explore fishing spots</b><small>Tap anywhere to place a pin.</small></div><button type="button" data-act="mapClose" aria-label="Close map">×</button></div><div class="map-toolbar"><button type="button" data-act="mapCenter">◎ Center on my location</button><span id="mapStatus" class="muted" role="status"></span></div><div id="map"></div><div class="map-dialog-foot"><button id="usePin" class="primary" hidden>Use this pin</button></div></dialog>
 <div id="themeWave" class="theme-wave" aria-hidden="true"></div>
-<dialog id="installDlg" class="install-dialog" aria-labelledby="installTitle"><div class="install-dialog-head"><div><p class="eyebrow">YOUR FISHING COMPANION</p><h2 id="installTitle">Install ZeroAngler</h2></div><button type="button" data-act="installClose" aria-label="Close install dialog">×</button></div><p class="muted">Add ZeroAngler to your device for a focused, standalone app experience. No browser branding is added to the app itself.</p><div class="install-actions"><button type="button" class="primary" id="installConfirm" data-act="installConfirm">Install browser app</button><button type="button" data-act="installClose">Maybe later</button></div><p id="installHelp" class="muted" role="status">Your browser may offer a direct installation prompt.</p></dialog>
+
 <nav aria-label="Main navigation">
 <button type="button" data-tab="trips" aria-label="Trips"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m2 0h3m-8 3h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="nav-label">Trips</span></button>
 <button type="button" data-tab="community" aria-label="Community"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5.2a3.2 3.2 0 0 1 0 6.2m1.3 2.5a6 6 0 0 1 4.2 5.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="nav-label">Community</span></button>
