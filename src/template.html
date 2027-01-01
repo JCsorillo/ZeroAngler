@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#073b52">
+<meta name="application-name" content="ZeroAngler">
 
 <meta name="description" content="Plan fishing trips with local weather, modeled tides, moon phases, fishing windows and a private trip journal. Built for anglers in the Philippines.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
@@ -60,7 +61,7 @@
 <div id="launchSplash" class="launch-splash" role="status" aria-label="Loading ZeroAngler"><div class="splash-card"><img src="logo-horizontal.svg" alt="ZeroAngler" class="splash-logo"><p class="splash-tagline">Fish Smarter. Fish On!</p><div class="splash-wave" aria-hidden="true"><span></span></div><small>Preparing your fishing dashboard…</small></div></div>
 <noscript><style>#launchSplash{display:none!important}</style><p class="noscript-message" role="alert">ZeroAngler needs JavaScript to run. Please enable JavaScript and reload this page.</p></noscript>
 <main class="wrap" id="view"><section class="seo-intro"><h2>Fishing forecasts and trip planning for anglers</h2><p>ZeroAngler brings local weather, modeled tide estimates, moon phases and solunar windows together to help anglers plan fishing sessions. Save private fishing spots, record trips, review gear setups and learn from an angler community. Forecast scores are planning guidance, not a promise of a catch or a substitute for official marine safety information.</p></section></main>
-<footer class="site-footer wrap"><div class="footer-inner"><div class="footer-brand"><b>ZeroAngler</b><small>Fish Smarter. Fish On!</small><p>Plan better sessions with local weather, modeled tides, moon phases, fishing windows and a private trip journal — built to help anglers make informed decisions on the water.</p></div><div class="footer-links"><button type="button" data-tab="about">About · Privacy · Safety</button></div><small class="copyright">© 2027 <a class="creator-credit" href="https://jolanclarksorillo.site/" target="_blank" rel="noopener noreferrer">Jolan Clark Sorillo</a>. All rights reserved.</small></div></footer>
+<footer class="site-footer wrap"><div class="footer-inner"><div class="footer-brand"><b>ZeroAngler</b><small>Fish Smarter. Fish On!</small><p>Plan better sessions with local weather, modeled tides, moon phases, fishing windows and a private trip journal — built to help anglers make informed decisions on the water.</p></div><div class="footer-links"><button type="button" data-tab="about">About · Privacy · Safety</button><button type="button" id="footerInstall" class="footer-install-link" data-act="install">Install ZeroAngler</button></div><small class="copyright">© 2027 <a class="creator-credit" href="https://jolanclarksorillo.site/" target="_blank" rel="noopener noreferrer">Jolan Clark Sorillo</a>. All rights reserved.</small></div></footer>
 <dialog id="locDlg" aria-label="Choose location">
   <div class="row"><button class="primary" data-act="detect">Use my location</button><button data-act="close">Close</button></div>
   <form id="searchForm"><h3>Search a town or city</h3><div class="row"><input name="q" placeholder="Carles" aria-label="Place name"><button>Search</button></div></form>
@@ -70,6 +71,7 @@
   <p id="locMsg" class="muted" role="status"></p>
 </dialog>
 <dialog id="mapDlg" class="map-dialog" aria-label="Interactive fishing spot map"><div class="map-dialog-head"><div><b>Explore fishing spots</b><small>Tap anywhere to place a pin.</small></div><button type="button" data-act="mapClose" aria-label="Close map">×</button></div><div class="map-toolbar"><button type="button" data-act="mapCenter">◎ Center on my location</button><span id="mapStatus" class="muted" role="status"></span></div><div id="map"></div><div class="map-dialog-foot"><button id="usePin" class="primary" hidden>Use this pin</button></div></dialog>
+<dialog id="installDlg" class="install-dialog" aria-labelledby="installTitle"><div class="install-dialog-head"><div><p class="eyebrow">YOUR FISHING COMPANION</p><h2 id="installTitle">Install ZeroAngler</h2></div><button type="button" data-act="installClose" aria-label="Close install dialog">×</button></div><p class="muted">Add the ZeroAngler website to your device for a focused, app-like experience. ZeroAngler remains a website; this simply adds a home-screen shortcut and supported browser features.</p><div class="install-actions"><button type="button" class="primary" id="installConfirm" data-act="installConfirm">Install ZeroAngler</button><button type="button" data-act="installClose">Maybe later</button></div><p id="installHelp" class="muted" role="status">Your browser may offer a direct installation prompt.</p></dialog>
 <div id="themeWave" class="theme-wave" aria-hidden="true"></div>
 
 <nav aria-label="Main navigation">
