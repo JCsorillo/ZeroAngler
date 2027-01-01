@@ -99,6 +99,10 @@ with sync_playwright() as p:
     pg.fill('#gearForm [name=gearRatio]', '5.2:1')
     pg.click('#gearForm button.primary')
     assert pg.locator('#gearMsg').inner_text() == 'Setup saved.'
+    pg.fill('#g', '28.35')
+    assert pg.input_value('#oz') == '1.000'
+    pg.fill('#oz', '2')
+    assert pg.input_value('#g') == '56.7'
     with pg.expect_download() as d: pg.click('[data-tab=about]'); pg.click('[data-act=export]')
     assert len(json.loads(pathlib.Path(d.value.path()).read_text())['trips']) == 5
     # offline: cached forecast
