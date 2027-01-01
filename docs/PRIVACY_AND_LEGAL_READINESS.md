@@ -54,7 +54,8 @@ Fish Scan sends the selected, processed JPEG to Fishial.AI through the `zeroangl
 
 - Client-side image re-encoding removes embedded EXIF/GPS metadata.
 - The Edge Function accepts only the ZeroAngler GitHub Pages origin, checks the public app key and per-scan consent header, validates JPEG content and limits the request body to 5 MB.
-- The Edge Function applies a best-effort per-IP scan limit and does not intentionally log image bytes, credentials or provider tokens.
+- The Edge Function applies a database-backed limit of eight scans per hashed source IP per rolling hour. The private rate-limit table stores a SHA-256 hash rather than the raw IP and removes rows older than 24 hours during subsequent scan requests. The function fails closed if the quota service is unavailable.
+- The Edge Function does not intentionally log image bytes, credentials or provider tokens.
 - Fishial's API documentation says an image may be added to an upload folder configured for the API key. Review the provider account's upload/retention settings and terms before enabling credentials.
 - Never send the user's fishing coordinates to the recognition API.
 - Do not send images containing people, faces, identity documents, registration numbers or unrelated personal information.
@@ -71,7 +72,7 @@ In Supabase Dashboard → Project `nvtlofdxzqrhzhvuetlr` → Edge Function Secre
 
 Do not put these values in GitHub or this document. The Edge Function is deployed, but recognition returns a safe configuration-unavailable response until both secrets are present. The key must be configured with an upload/retention policy acceptable to ZeroAngler before the feature is enabled for general users.
 
-The current Edge Function uses a best-effort in-memory IP limiter. This is not a durable, distributed abuse-control system. Before broad public launch, add a durable rate-limit store or gateway-level quota, CAPTCHA/anti-automation controls if abuse warrants them, and monitor provider quotas without logging personal image content.
+The current Edge Function uses a durable database-backed quota RPC and a private rate-limit table. It hashes the source IP before storage and retains the hash for up to 24 hours. This is a limited abuse-control measure, not identity verification or a complete bot defense. Before broad public launch, assess whether CAPTCHA/anti-automation controls or gateway-level quotas are warranted, and monitor provider quotas without logging personal image content.
 
 ## 4. Email, forms and account flows
 
