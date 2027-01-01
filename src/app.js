@@ -532,7 +532,7 @@
     ]);
     const metrics=[['Pending posts',posts.count||0,'Community'],['Pending comments',comments.count||0,'Community'],['Open reports',reports.count||0,'Safety'],['Published products',products.count||0,'Shop']];
     let h='<section class="admin-hero"><div><p class="eyebrow">ZEROANGLER CONTROL ROOM</p><h1>Admin workspace</h1><p>One place to moderate the angler community and manage the affiliate shop.</p></div><div class="admin-hero-actions"><span class="admin-secure-pill">● Admin verified</span><button type="button" data-community="signout">Sign out</button></div></section>'+
-      '<section class="admin-metrics">'+metrics.map(([label,note,sub])=>'<article class="admin-metric"><small>'+esc(sub)+'</small><b>'+n+'</b><span>'+esc(label)+'</span></article>').join('')+'</section>'+
+      '<section class="admin-metrics">'+metrics.map(([label,note,sub])=>'<article class="admin-metric"><small>'+esc(sub)+'</small><b>'+note+'</b><span>'+esc(label)+'</span></article>').join('')+'</section>'+
       '<section class="admin-workspace"><div class="admin-workspace-nav"><p class="eyebrow">WORKSPACE</p><button type="button" data-admin-section="community" class="'+(adminSection==='community'?'active':'')+'"><span>◫</span> Community moderation</button><button type="button" data-admin-section="products" class="'+(adminSection==='products'?'active':'')+'"><span>▧</span> Affiliate products</button><p class="admin-workspace-note">Changes are protected by Supabase row-level security.</p></div><div class="admin-workspace-content">'+(adminSection==='products'?await affiliateProductManager(c):await communityModerationView(c))+'</div></section>';
     return h;
   }
@@ -629,7 +629,7 @@
     let html;
     try { html = t === 'forecast' ? forecastView() : t === 'shop' ? await shopView() : t === 'trips' ? await tripsView() : t === 'community' ? await communityView() : t === 'admin' ? await communityAdminView() : t === 'gear' ? gearView() : aboutView(); }
     catch (error) {
-      if (t !== 'community' && t !== 'admin') throw error;
+      if (t !== 'community' && t !== 'admin' && t !== 'shop') throw error;
       html = '<section class="community-error"><h2>Community could not load</h2><p class="muted">'+esc(error?.message||'The Community service did not respond.')+'</p><button class="primary" type="button" data-community="retry">Retry Community</button></section>';
     }
     if (seq !== renderSeq) return;
@@ -802,6 +802,7 @@
   });
   document.addEventListener('change', async e => {
     const el = e.target;
+    if(el.id==='shopSearch'||el.id==='shopCategory')filterShopProducts();
     if (el.id === 'depth') { depth = el.value; store.set('depth', depth); render(); }
     if (el.name === 'reelType' && el.form?.id === 'gearForm') { gear = { ...gear, ...Object.fromEntries(new FormData(el.form)), reelType: el.value }; render(); }
     if (el.id === 'import' && el.files[0]) {
