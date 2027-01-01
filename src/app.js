@@ -686,7 +686,7 @@
   }
 
   /* ---------- render ---------- */
-  const isAdminRoute = /(?:^|\\/)admin\\.html$/i.test(location.pathname);
+  const isAdminRoute = /(?:^|\/)admin\.html$/i.test(location.pathname);
   if (isAdminRoute) document.body.classList.add('admin-route');
   let tab = isAdminRoute ? 'admin' : 'forecast', renderSeq = 0, splashDismissed = false;
     function hideLaunchSplash() {
