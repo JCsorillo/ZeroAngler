@@ -10,7 +10,7 @@ This review applies the useful themes in the supplied UI/UX and legal-risk video
 ### Implemented / verified in the repository
 - The current application and HTML template contain no PostHog, Hotjar, Microsoft Clarity, FullStory, Mixpanel, Google Analytics, Meta Pixel, session-replay, or keystroke-recording integration.
 - Local fishing spots, trip records, gear settings and trip photos are stored in the user's browser unless the user explicitly shares information through Community or an external provider.
-- Fish Scan requires a fresh, unchecked consent control for each scan. The selected image is resized and re-encoded in the browser, which removes EXIF/GPS metadata. The saved fishing coordinates are not sent to Fishial.
+- AI fish scanning is disabled; no external fish-recognition provider receives trip photos.
 - A scan image remains temporary in page memory unless the user separately chooses to attach it to a trip.
 - AI fish scanning is disabled; no Fishial API secret is used by the app.
 - Community posts and comments are queued for human moderation. Pending community media is private.
