@@ -313,8 +313,21 @@
   }
   const shrink = file => new Promise((res, rej) => {
     const url = URL.createObjectURL(file), img = new Image();
-    img.onload = () => { const k = Math.min(1, 900 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = img.width * k; c.height = img.height * k; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', 0.75)); };
-    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('image')); };
+    const fail = message => { URL.revokeObjectURL(url); rej(new Error(message)); };
+    img.onload = () => {
+      // Reject pathological dimensions before allocating a canvas; this also protects community uploads.
+      if (!img.naturalWidth || !img.naturalHeight || img.naturalWidth > 12000 || img.naturalHeight > 12000 || img.naturalWidth * img.naturalHeight > 40000000) return fail('image dimensions');
+      const k = Math.min(1, 900 / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(img.naturalWidth * k));
+      c.height = Math.max(1, Math.round(img.naturalHeight * k));
+      const context = c.getContext('2d', { alpha: false });
+      if (!context) return fail('image processing');
+      context.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      res(c.toDataURL('image/jpeg', 0.75)); // Canvas re-encoding strips EXIF/GPS metadata.
+    };
+    img.onerror = () => fail('image');
     img.src = url;
   });
 
@@ -932,7 +945,17 @@
     else if (d.act === 'close') dlg().close();
     else if (d.act === 'detect') detect();
     else if (d.scanFish) { const panel=$('#fishScanResult'); if(!$('#fishScanConsent')?.checked){if(panel){panel.hidden=false;panel.textContent='Please confirm that you want to send this photo to Fishial.AI before scanning.';}return;} $('#fishScanInput')?.click(); }
-    else if (d.scanUse !== undefined) { const panel=$('#fishScanResult'), matches=JSON.parse(panel?.dataset.matches||'[]'), match=matches[Number(d.scanUse)]; if(match){const field=$('#tripForm [name="species"]');if(field)field.value=match.commonName||match.scientificName||'';panel.querySelectorAll('.scan-candidate').forEach((el,i)=>{el.classList.toggle('selected',i===Number(d.scanUse));el.setAttribute('aria-pressed',i===Number(d.scanUse)?'true':'false');});const note=panel.querySelector('.scan-disclaimer');if(note)note.textContent='Selected as a suggestion. Confirm the species yourself before saving your trip.';} }
+    else if (d.scanUse !== undefined) {
+      const panel=$('#fishScanResult'), matches=JSON.parse(panel?.dataset.matches||'[]'), index=Number(d.scanUse), match=matches[index];
+      if(match){
+        const field=$('#tripForm [name="species"]');
+        if(field){field.value=match.commonName||match.scientificName||'';field.dispatchEvent(new Event('input',{bubbles:true}));}
+        panel.querySelectorAll('.scan-candidate').forEach((el,i)=>{el.classList.toggle('selected',i===index);el.setAttribute('aria-pressed',i===index?'true':'false');});
+        const note=panel.querySelector('.scan-disclaimer');
+        if(note)note.textContent='Suggestion selected and copied into Species. Check the fish carefully and edit the name if needed before saving.';
+        panel.classList.remove('scan-confirmed'); void panel.offsetWidth; panel.classList.add('scan-confirmed');
+      }
+    }
     else if (d.act === 'map') showMap();
     else if (d.act === 'mapCenter') centerMapOnUser();
     else if (d.act === 'mapClose') $('#mapDlg').close();
@@ -1033,7 +1056,18 @@
   });
   document.addEventListener('change', async e => {
     const el = e.target;
-    if (el.id === 'fishScanInput' && el.files?.[0]) { await runFishScan(el.files[0]); el.value = ''; }
+    if (el.id === 'fishScanInput' && el.files?.[0]) {
+      const consent = $('#fishScanConsent');
+      if (!consent?.checked) {
+        const panel = $('#fishScanResult');
+        if (panel) { panel.hidden = false; panel.textContent = 'Scan cancelled because photo-sharing consent was not active.'; }
+        el.value = '';
+        return;
+      }
+      consent.checked = false; // Consent is per scan, never silently reused.
+      await runFishScan(el.files[0]);
+      el.value = '';
+    }
     if(el.id==='shopSearch'||el.id==='shopCategory')filterShopProducts();
     if (el.id === 'depth') { depth = el.value; store.set('depth', depth); render(); }
     if (el.name === 'reelType' && el.form?.id === 'gearForm') { gear = { ...gear, ...Object.fromEntries(new FormData(el.form)), reelType: el.value }; render(); }
