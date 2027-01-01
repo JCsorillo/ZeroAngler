@@ -695,3 +695,9 @@ header .brand-row #themeToggle svg{display:block;width:22px;height:22px}
 .community-actions .danger,.admin-item .danger{border-color:#b94b3a;color:#b94b3a}
 #passwordRecoveryForm{display:grid;gap:12px;max-width:480px}
 #passwordRecoveryForm label{display:grid;gap:6px}
+
+/* Gear weight converter is a full-width utility card. */
+#view.view-gear>.weight-converter{min-width:0}
+#view.view-gear>.weight-converter .row{align-items:start;max-width:720px}
+#view.view-gear>.weight-converter label{min-width:0;flex:1}
+@media(min-width:1280px){#view.view-gear>.weight-converter{grid-column:1/-1}}
