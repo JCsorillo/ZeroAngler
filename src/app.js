@@ -662,7 +662,8 @@
   }
 
   /* ---------- render ---------- */
-  const isAdminRoute = /(?:^|\/)admin\.html$/i.test(location.pathname);\n  let tab = isAdminRoute ? 'admin' : 'forecast', renderSeq = 0, splashDismissed = false;
+  const isAdminRoute = /(?:^|\/)admin\.html$/i.test(location.pathname);
+  let tab = isAdminRoute ? 'admin' : 'forecast', renderSeq = 0, splashDismissed = false;
   function hideLaunchSplash() {
     if (splashDismissed) return; splashDismissed = true;
     const splash = $('#launchSplash'); if (!splash) return;
