@@ -750,7 +750,8 @@
     $('#placeName').textContent = place.name;
     $('#placeSub').textContent = place.lat.toFixed(3) + ', ' + place.lon.toFixed(3) + (spotNear(place) ? ' · saved' : '');
     document.querySelectorAll('nav button').forEach(b => (b.hasAttribute('data-home') ? (t === 'forecast' || t === 'about') : b.dataset.tab === t) ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
-    if (t === 'admin') initAdminResize();\n    hideLaunchSplash();
+    if (t === 'admin') initAdminResize();
+    hideLaunchSplash();
   }
 
   /* ---------- location ---------- */
@@ -832,7 +833,8 @@
     else if (d.act === 'installClose') $('#installDlg').close();
     else if (d.act === 'installConfirm') await requestInstall();
     else if (d.auth === 'signin' || d.auth === 'signup' || d.auth === 'reset') { setCommunityAuthMode(d.auth); communityAuth(d.auth); }
-    else if (d.community === 'signout') {await lockAdminWorkspace();if(communityClient)await communityClient.auth.signOut();communityUser=null;communityProfile=null;render();}\n    else if (b.hasAttribute('data-admin-lock')) await lockAdminWorkspace();
+    else if (d.community === 'signout') {await lockAdminWorkspace();if(communityClient)await communityClient.auth.signOut();communityUser=null;communityProfile=null;render();}
+    else if (b.hasAttribute('data-admin-lock')) await lockAdminWorkspace();
     else if (d.adminSection) { adminSection=d.adminSection; editingProductId=null; adminNotice=''; render(); }
     else if (b.hasAttribute('data-product-new')) { editingProductId=null; render(); }
     else if (d.productEdit) { editingProductId=d.productEdit; adminNotice=''; render(); }
