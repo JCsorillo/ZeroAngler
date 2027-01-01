@@ -477,6 +477,26 @@
     }
     return h+'</section>';
   }
+  const ADMIN_SECURITY_URL = COMMUNITY_URL + '/functions/v1/zeroangler-admin';
+  let adminSessionToken = '';
+  try { adminSessionToken = sessionStorage.getItem('za.admin.session') || ''; } catch {}
+  let adminGateVerified = false;
+  async function adminSecurityRequest(action, passphrase) {
+    const headers = { 'Content-Type': 'application/json', apikey: COMMUNITY_KEY };
+    if (adminSessionToken) headers['x-admin-session'] = adminSessionToken;
+    const response = await fetch(ADMIN_SECURITY_URL, { method: 'POST', headers, cache: 'no-store', body: JSON.stringify({ action, ...(passphrase ? { passphrase } : {}) }) });
+    let result = {};
+    try { result = await response.json(); } catch {}
+    if (!response.ok) throw new Error(result.error || 'Admin security service is unavailable.');
+    return result;
+  }
+  async function lockAdminWorkspace() {
+    try { if (adminSessionToken) await adminSecurityRequest('logout'); } catch {}
+    adminSessionToken = ''; adminGateVerified = false;
+    try { sessionStorage.removeItem('za.admin.session'); } catch {}
+    adminSection = 'overview'; editingProductId = null; adminNotice = '';
+    await render();
+  }
   let adminSection='overview', editingProductId=null, adminNotice='';
   const slugifyProduct = value => String(value||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,140) || ('product-'+Date.now());
   function productImageUrl(c,path){
@@ -572,6 +592,10 @@
     communityUser=s.data.session?.user||null;
     if(!communityUser)return '<section class="admin-access-denied admin-login"><p class="eyebrow">PRIVATE ADMIN PORTAL</p><h1>Administrator sign in</h1><p class="muted">This workspace is restricted to authorized ZeroAngler administrators.</p><form class="community-auth" id="adminLoginForm"><label>Email<input id="communityEmail" type="email" autocomplete="username" required></label><label>Password<input id="communityPassword" type="password" autocomplete="current-password" required></label><button class="primary" type="button" data-auth="signin">Sign in securely</button><p id="communityMsg" class="muted" role="status"></p></form></section>';
     if(communityUser.app_metadata?.role!=='admin')return '<section class="admin-access-denied"><p class="eyebrow">RESTRICTED AREA</p><h2>Administrator access required</h2><p class="muted">This account is signed in but does not have the server-managed admin role.</p><button type="button" data-community="signout">Sign out</button></section>';
+    if(!adminGateVerified){
+      if(adminSessionToken){try{await adminSecurityRequest('verify');adminGateVerified=true;}catch{adminSessionToken='';try{sessionStorage.removeItem('za.admin.session');}catch{}}}
+      if(!adminGateVerified)return '<section class="admin-access-denied admin-login admin-passphrase-card"><div class="admin-lock-mark" aria-hidden="true">⌑</div><p class="eyebrow">ZEROANGLER · PRIVATE CONTROL ROOM</p><h1>Welcome back.</h1><p class="muted">Enter your private admin passphrase to unlock the workspace. This is separate from your Community account session.</p><form id="adminPassphraseForm" class="community-auth" novalidate><label>Admin passphrase<input name="passphrase" type="password" minlength="20" maxlength="256" autocomplete="current-password" required placeholder="Enter your private passphrase"></label><button class="primary" type="submit">Unlock admin workspace <span aria-hidden="true">→</span></button><p id="adminPassphraseMsg" class="muted" role="status" aria-live="polite"></p></form><p class="admin-security-note">Protected session · Expires after 8 hours · Failed attempts are rate-limited</p></section>';
+    }
     const [posts,comments,reports,products]=await Promise.all([
       c.from('community_posts').select('id',{count:'exact',head:true}).eq('status','pending'),
       c.from('community_comments').select('id',{count:'exact',head:true}).eq('status','pending'),
@@ -579,9 +603,9 @@
       c.from('affiliate_products').select('id',{count:'exact',head:true}).eq('status','published')
     ]);
     const metrics=[['Pending posts',posts.count||0,'Community'],['Pending comments',comments.count||0,'Community'],['Open reports',reports.count||0,'Safety'],['Published products',products.count||0,'Shop']];
-    let h='<section class="admin-hero"><div><p class="eyebrow">ZEROANGLER CONTROL ROOM</p><h1>Admin workspace</h1><p>One place to monitor community health, moderate content and manage the affiliate shop.</p></div><div class="admin-hero-actions"><span class="admin-secure-pill">● Admin verified</span><button type="button" data-community="signout">Sign out</button></div></section>'+
+    let h='<section class="admin-hero"><div><p class="eyebrow">ZEROANGLER CONTROL ROOM</p><h1>Admin workspace</h1><p>One place to monitor community health, moderate content and manage the affiliate shop.</p></div><div class="admin-hero-actions"><span class="admin-secure-pill">● Passphrase verified</span><button type="button" data-admin-lock>Lock workspace</button></div></section>'+
       '<section class="admin-metrics">'+metrics.map(([label,note,sub])=>'<article class="admin-metric"><small>'+esc(sub)+'</small><b>'+note+'</b><span>'+esc(label)+'</span></article>').join('')+'</section>'+
-      '<section class="admin-workspace"><div class="admin-workspace-nav"><p class="eyebrow">WORKSPACE</p><button type="button" data-admin-section="overview" class="'+(adminSection==='overview'?'active':'')+'"><span>▦</span> Overview</button><button type="button" data-admin-section="community" class="'+(adminSection==='community'?'active':'')+'"><span>◫</span> Community moderation</button><button type="button" data-admin-section="products" class="'+(adminSection==='products'?'active':'')+'"><span>▧</span> Affiliate products</button><p class="admin-workspace-note">Changes are protected by Supabase row-level security.</p></div><div class="admin-workspace-content '+(adminSection==='overview'?'admin-overview-content':'')+'">'+(adminSection==='products'?await affiliateProductManager(c):adminSection==='community'?await communityModerationView(c):await adminOverviewView(c))+'</div></section>';
+      '<section class="admin-workspace" id="adminWorkspace"><div class="admin-workspace-nav"><p class="eyebrow">WORKSPACE</p><button type="button" data-admin-section="overview" class="'+(adminSection==='overview'?'active':'')+'"><span>▦</span> Overview</button><button type="button" data-admin-section="community" class="'+(adminSection==='community'?'active':'')+'"><span>◫</span> Community moderation</button><button type="button" data-admin-section="products" class="'+(adminSection==='products'?'active':'')+'"><span>▧</span> Affiliate products</button><p class="admin-workspace-note">Changes are protected by Supabase row-level security.</p></div><div class="admin-resize-handle" id="adminResize" role="separator" aria-label="Resize admin sidebar" aria-orientation="vertical" aria-valuemin="190" aria-valuemax="380" tabindex="0"></div><div class="admin-workspace-content '+(adminSection==='overview'?'admin-overview-content':'')+'">'+(adminSection==='products'?await affiliateProductManager(c):adminSection==='community'?await communityModerationView(c):await adminOverviewView(c))+'</div></section>';
     return h;
   }
   async function saveAffiliateProduct(form){
@@ -671,6 +695,44 @@
     setTimeout(() => splash.remove(), 520);
   }
   setTimeout(hideLaunchSplash, 7000);
+  function initAdminResize() {
+    const workspace = $('#adminWorkspace'), handle = $('#adminResize');
+    if (!workspace || !handle) return;
+    const clamp = value => Math.max(190, Math.min(380, value));
+    let width = Number(store.get('adminSidebarWidth', 236));
+    if (!Number.isFinite(width)) width = 236;
+    width = clamp(width);
+    workspace.style.setProperty('--admin-sidebar-width', width + 'px');
+    handle.setAttribute('aria-valuenow', String(Math.round(width)));
+    let dragging = false;
+    handle.addEventListener('pointerdown', event => {
+      if (window.matchMedia('(max-width:760px)').matches) return;
+      dragging = true; handle.setPointerCapture(event.pointerId);
+      workspace.classList.add('is-resizing'); event.preventDefault();
+    });
+    handle.addEventListener('pointermove', event => {
+      if (!dragging) return;
+      const rect = workspace.getBoundingClientRect();
+      width = clamp(event.clientX - rect.left);
+      workspace.style.setProperty('--admin-sidebar-width', width + 'px');
+      handle.setAttribute('aria-valuenow', String(Math.round(width)));
+    });
+    const finish = () => {
+      if (!dragging) return;
+      dragging = false; workspace.classList.remove('is-resizing');
+      store.set('adminSidebarWidth', Math.round(width));
+    };
+    handle.addEventListener('pointerup', finish);
+    handle.addEventListener('pointercancel', finish);
+    handle.addEventListener('keydown', event => {
+      if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+      event.preventDefault();
+      width = event.key === 'Home' ? 190 : event.key === 'End' ? 380 : clamp(width + (event.key === 'ArrowRight' ? 12 : -12));
+      workspace.style.setProperty('--admin-sidebar-width', width + 'px');
+      handle.setAttribute('aria-valuenow', String(Math.round(width)));
+      store.set('adminSidebarWidth', Math.round(width));
+    });
+  }
   async function render() {
     const seq = ++renderSeq, t = tab;
     if (t === 'forecast' && loadingForecast) $('#view').innerHTML = forecastSkeleton();
@@ -688,7 +750,7 @@
     $('#placeSub').textContent = place.lat.toFixed(3) + ', ' + place.lon.toFixed(3) + (spotNear(place) ? ' · saved' : '');
     document.querySelectorAll('nav button').forEach(b => (b.hasAttribute('data-home') ? (t === 'forecast' || t === 'about') : b.dataset.tab === t) ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
     const adminNav = $('#adminNav'); if (adminNav) adminNav.hidden = !(communityUser && communityUser.app_metadata && communityUser.app_metadata.role === 'admin');
-    hideLaunchSplash();
+    if (t === 'admin') initAdminResize();\n    hideLaunchSplash();
   }
 
   /* ---------- location ---------- */
@@ -770,7 +832,7 @@
     else if (d.act === 'installClose') $('#installDlg').close();
     else if (d.act === 'installConfirm') await requestInstall();
     else if (d.auth === 'signin' || d.auth === 'signup' || d.auth === 'reset') { setCommunityAuthMode(d.auth); communityAuth(d.auth); }
-    else if (d.community === 'signout') {if(communityClient)await communityClient.auth.signOut();communityUser=null;communityProfile=null;render();}
+    else if (d.community === 'signout') {await lockAdminWorkspace();if(communityClient)await communityClient.auth.signOut();communityUser=null;communityProfile=null;render();}\n    else if (b.hasAttribute('data-admin-lock')) await lockAdminWorkspace();
     else if (d.adminSection) { adminSection=d.adminSection; editingProductId=null; adminNotice=''; render(); }
     else if (b.hasAttribute('data-product-new')) { editingProductId=null; render(); }
     else if (d.productEdit) { editingProductId=d.productEdit; adminNotice=''; render(); }
@@ -814,6 +876,17 @@
         if(result.error){status.textContent=result.error.message;return;}
         passwordRecovery=false;status.textContent='Password updated successfully. Your new password is ready to use.';f.querySelector('button').disabled=true;
       } catch(error) { status.textContent=error?.message||'Could not update your password. Check your connection and try again.'; }
+    }
+    else if (f.id === 'adminPassphraseForm') {
+      const button=f.querySelector('button[type="submit"]'),status=$('#adminPassphraseMsg'),passphrase=String(v.passphrase||'');
+      if(passphrase.length<20){status.textContent='Use your full passphrase (at least 20 characters).';return;}
+      button.disabled=true;button.textContent='Verifying…';status.textContent='Checking your private admin credential…';
+      try{
+        const result=await adminSecurityRequest('login',passphrase);
+        adminSessionToken=result.token;adminGateVerified=true;
+        try{sessionStorage.setItem('za.admin.session',adminSessionToken);}catch{}
+        f.reset();await render();
+      }catch(error){status.textContent=error?.message||'Could not verify your passphrase.';button.disabled=false;button.textContent='Unlock admin workspace →';}
     }
     else if (f.id === 'affiliateProductForm') {
       const button=f.querySelector('button[type=\"submit\"]'),status=$('#affiliateProductMsg');button.disabled=true;
