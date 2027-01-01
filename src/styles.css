@@ -1307,3 +1307,30 @@ html.touch-compact #view.view-grid>section,html.touch-compact #view.view-admin>s
   #view.view-gear>.weight-converter{grid-column:1/-1!important}
   #view.view-gear>.weight-converter .row{max-width:760px}
 }
+
+
+/* Fish scan: progressive disclosure, clear hierarchy and touch-friendly actions. */
+.fish-scan-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,var(--raise),var(--wash));margin:14px 0}
+.fish-scan-copy h3{font-size:1.08rem;margin:2px 0 4px}
+.fish-scan-copy p{margin:0}
+.fish-scan-button{min-height:48px;min-width:132px;white-space:nowrap;box-shadow:0 5px 14px rgba(228,107,54,.18);transition:transform .18s ease,box-shadow .18s ease}
+.fish-scan-button:active{transform:scale(.97)}
+.fish-scan-attach{grid-column:1/-1;display:flex;align-items:center;gap:9px;font-size:.88rem;min-height:40px}
+.fish-scan-attach input{width:20px;height:20px;flex:0 0 20px}
+.fish-scan-privacy{grid-column:1/-1;color:var(--soft);font-size:.78rem;margin-top:-8px}
+.fish-scan-result{grid-column:1/-1;padding:12px;border-radius:14px;background:var(--raise);border:1px solid var(--line);animation:scanReveal .24s ease both}
+.fish-scan-result[hidden]{display:none}
+.fish-scan-result p{font-size:.86rem;margin:5px 0 0;color:var(--soft)}
+.scan-result-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.scan-result-heading span{font-size:.75rem;color:var(--soft)}
+.scan-candidate{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:12px;margin:6px 0;border:1px solid var(--line);border-radius:12px;background:var(--paper);min-height:58px;transition:background .18s ease,border-color .18s ease}
+.scan-candidate span{display:grid;gap:2px}
+.scan-candidate small{color:var(--soft);font-style:italic}
+.scan-candidate strong{color:var(--water);font-variant-numeric:tabular-nums}
+.scan-candidate.selected{border-color:var(--water);background:var(--wash)}
+.scan-disclaimer{border-left:3px solid var(--sun);padding:8px 10px;margin-top:10px!important;background:color-mix(in srgb,var(--sun) 12%,transparent);border-radius:0 8px 8px 0}
+.scan-pulse{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--buoy);margin-right:8px;box-shadow:0 0 0 0 rgba(228,107,54,.45);animation:scanPulse 1.4s infinite}
+@keyframes scanPulse{70%{box-shadow:0 0 0 9px rgba(228,107,54,0)}100%{box-shadow:0 0 0 0 rgba(228,107,54,0)}}
+@keyframes scanReveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:620px){.fish-scan-card{grid-template-columns:1fr}.fish-scan-button{width:100%;min-height:52px}.fish-scan-copy{max-width:42rem}}
+@media(prefers-reduced-motion:reduce){.fish-scan-result,.scan-pulse,.fish-scan-button,.scan-candidate{animation:none!important;transition:none!important}}
