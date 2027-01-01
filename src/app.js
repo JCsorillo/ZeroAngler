@@ -1,7 +1,7 @@
 /* ZeroAngler UI */
 (function () {
   'use strict';
-  const Z = window.ZA, VERSION = '1.4.5';
+  const Z = window.ZA, VERSION = '1.5.0';
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -445,10 +445,7 @@
   }
 
   async function communityFeed(c,user){let q=c.from('community_posts').select('*').order('created_at',{ascending:false}).limit(30);q=user?q.or('status.eq.approved,author_id.eq.'+user.id):q.eq('status','approved');const r=await q;if(r.error)return '<section><h2>Community feed</h2><p class="muted">'+esc(r.error.message)+'</p></section>';if(!r.data?.length)return '<section class="community-empty"><h2>First cast, first story.</h2><p class="muted">No approved posts yet. Be the first to share a catch, gear setup or question.</p></section>';const ids=[...new Set(r.data.map(p=>p.author_id))],pr=await c.from('community_profiles').select('user_id,username,display_name').in('user_id',ids),profiles=Object.fromEntries((pr.data||[]).map(p=>[p.user_id,p]));let html='<section class="community-feed"><h2>Latest from anglers</h2>';for(const p of r.data){const who=profiles[p.author_id]||{display_name:'Angler',username:'angler'};let img='';if(p.image_path){const s=await c.storage.from('community-media').createSignedUrl(p.image_path,600);if(s.data?.signedUrl)img='<img class="community-photo" src="'+esc(s.data.signedUrl)+'" alt="Community catch or gear photo" loading="lazy">';}const cr=await c.from('community_comments').select('*').eq('post_id',p.id).order('created_at').limit(25),comments=(cr.data||[]).filter(x=>x.status==='approved'||(user&&x.author_id===user.id)),cp=comments.length?await c.from('community_profiles').select('user_id,display_name').in('user_id',[...new Set(comments.map(x=>x.author_id))]):{data:[]},cn=Object.fromEntries((cp.data||[]).map(x=>[x.user_id,x.display_name]));html+='<article class="community-post"><div class="community-post-meta"><div class="avatar-dot">'+esc(who.display_name.slice(0,1).toUpperCase())+'</div><div><b>'+esc(who.display_name)+'</b><small>@'+esc(who.username)+' · '+new Date(p.created_at).toLocaleDateString('en-PH')+'</small></div><span class="community-category">'+esc(p.category)+'</span></div><h3>'+esc(p.title)+'</h3><p class="community-body">'+esc(p.body).replace(/\n/g,'<br>')+'</p>'+img+(p.status==='pending'?'<span class="community-pending">Awaiting review</span>':'');if(user&&p.status==='approved')html+='<details class="community-report"><summary>Report post</summary><form class="community-report-form" data-post="'+p.id+'"><select name="reason"><option value="nudity">Nudity / sexual content</option><option value="violence">Violence</option><option value="harassment">Harassment</option><option value="spam">Spam</option><option value="dangerous_content">Dangerous content</option><option value="other">Other</option></select><input name="details" maxlength="1000" placeholder="Optional details"><button>Send report</button></form></details>';html+='<div class="community-comments"><b>Comments ('+comments.length+')</b>';for(const x of comments)html+='<p><strong>'+esc(cn[x.author_id]||'Angler')+':</strong> '+esc(x.body)+(x.status==='pending'?' <small>· awaiting review</small>':'')+'</p>';if(user&&p.status==='approved')html+='<form class="community-comment-form" data-post="'+p.id+'"><input name="body" maxlength="1500" placeholder="Add a comment…" required><button>Send</button></form>';html+='</div></article>';}return html+'</section>';}
-  async function communityAdminView(){
-    const c=await ensureCommunityDb(),s=c?await c.auth.getSession():{data:{session:null}};
-    communityUser=s.data.session?.user||null;
-    if(!communityUser||communityUser.app_metadata?.role!=='admin')return '<section><h2>Admin access required</h2><p class="muted">Only accounts with server-managed admin metadata can open this queue.</p></section>';
+  async function communityModerationView(c){
     const [p,cm,r]=await Promise.all([
       c.from('community_posts').select('*').eq('status','pending').order('created_at'),
       c.from('community_comments').select('*').eq('status','pending').order('created_at'),
@@ -480,22 +477,140 @@
     }
     return h+'</section>';
   }
+  let adminSection='community', editingProductId=null, adminNotice='';
+  const slugifyProduct = value => String(value||'').toLowerCase().normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,140);
+  function productImageUrl(c,path){
+    if(!path)return '';
+    const result=c.storage.from('shop-products').getPublicUrl(path);
+    return result.data?.publicUrl||'';
+  }
+  async function affiliateProductManager(c){
+    const result=await c.from('affiliate_products').select('*').order('is_featured',{ascending:false}).order('sort_order').order('updated_at',{ascending:false});
+    if(result.error)return '<section class="admin-card"><h2>Product catalog unavailable</h2><p class="muted">'+esc(result.error.message)+'</p><p class="muted">Check the affiliate catalog migration and table permissions.</p></section>';
+    const products=result.data||[],editing=products.find(x=>x.id===editingProductId)||null;
+    if(editingProductId&&!editing)editingProductId=null;
+    const value=(key)=>esc(editing?.[key]??'');
+    const image=editing?.image_path?'<img class="admin-product-preview" src="'+esc(productImageUrl(c,editing.image_path))+'" alt="'+esc(editing.image_alt||editing.name)+'">':'<div class="admin-product-placeholder"><span>＋</span><small>Product image preview</small></div>';
+    let h='<section class="admin-card admin-product-editor"><div class="admin-card-heading"><div><p class="eyebrow">CATALOG EDITOR</p><h2>'+(editing?'Edit product':'Add a product')+'</h2><p class="muted">Create a clean listing for the public ZeroAngler Shop.</p></div>'+(editing?'<button type="button" data-product-new>＋ New product</button>':'')+'</div>';
+    if(adminNotice)h+='<p class="admin-notice" role="status">'+esc(adminNotice)+'</p>';
+    h+='<form id="affiliateProductForm" class="admin-product-form" novalidate>'+
+      '<div class="admin-form-main"><label>Product name<input name="name" maxlength="120" required value="'+value('name')+'" placeholder="e.g. Shimano Sedona 3000"></label>'+
+      '<label>URL slug<input name="slug" maxlength="140" value="'+value('slug')+'" placeholder="auto-generated-from-name"></label>'+
+      '<label class="admin-wide">Description<textarea name="description" rows="4" maxlength="2000" placeholder="What makes this product useful for anglers?">'+value('description')+'</textarea></label>'+
+      '<div class="admin-field-grid"><label>Category<input name="category" list="affiliateCategories" maxlength="60" required value="'+value('category')+'" placeholder="Rods & reels"></label><label>Brand<input name="brand" maxlength="80" value="'+value('brand')+'" placeholder="e.g. Shimano"></label>'+
+      '<label>Merchant / store<input name="merchant_name" maxlength="80" required value="'+value('merchant_name')+'" placeholder="e.g. Shopee Mall"></label><label>Price (₱)<input name="price_php" type="number" min="0" step="0.01" value="'+value('price_php')+'" placeholder="Optional"></label>'+
+      '<label>Price note<input name="price_note" maxlength="80" value="'+value('price_note')+'" placeholder="e.g. Check current listing"></label><label>Sort order<input name="sort_order" type="number" min="-100000" max="100000" step="1" value="'+(editing?.sort_order??0)+'"></label></div>'+
+      '<label class="admin-wide">Affiliate product URL<input name="affiliate_url" type="url" inputmode="url" value="'+value('affiliate_url')+'" placeholder="https://..." required></label>'+
+      '<div class="admin-field-grid"><label>Publication status<select name="status"><option value="draft"'+(editing?.status==='draft'?' selected':'')+'>Draft</option><option value="published"'+(editing?.status==='published'?' selected':'')+'>Published</option><option value="archived"'+(editing?.status==='archived'?' selected':'')+'>Archived</option></select></label>'+
+      '<label class="admin-check"><input type="checkbox" name="is_featured"'+(editing?.is_featured?' checked':'')+'> Feature this product</label></div></div>'+
+      '<aside class="admin-image-panel">'+image+'<label>Product image<input name="image" type="file" accept="image/jpeg,image/png,image/webp"></label><small class="muted">JPG, PNG or WebP · max 5 MB. Images are public when the product is published.</small>'+
+      '<label>Image description<input name="image_alt" maxlength="180" value="'+value('image_alt')+'" placeholder="Describe the product image"></label>'+
+      (editing?.image_path?'<small class="muted">Current image is retained unless you upload a replacement.</small>':'')+
+      '</aside><div class="admin-form-actions"><button type="submit" class="primary">'+(editing?'Save changes':'Save product')+'</button>'+(editing?'<button type="button" data-product-new>Cancel edit</button>':'')+'<small id="affiliateProductMsg" class="muted" role="status"></small></div></form></section>';
+    h+='<section class="admin-card admin-product-list"><div class="admin-card-heading"><div><p class="eyebrow">PRODUCT LIBRARY</p><h2>All products <span class="admin-count">'+products.length+'</span></h2><p class="muted">Only published products appear in the public Shop.</p></div><div class="admin-product-totals"><span><b>'+products.filter(x=>x.status==='published').length+'</b> Published</span><span><b>'+products.filter(x=>x.status==='draft').length+'</b> Drafts</span><span><b>'+products.filter(x=>x.status==='archived').length+'</b> Archived</span></div></div>';
+    if(!products.length)h+='<div class="admin-empty"><b>Your catalog starts here.</b><p class="muted">Add a fishing product, attach its image and affiliate link, then publish it when it is ready.</p></div>';
+    else{
+      h+='<div class="admin-product-table-wrap"><table class="admin-product-table"><thead><tr><th>Product</th><th>Status</th><th>Merchant</th><th>Price</th><th>Actions</th></tr></thead><tbody>';
+      for(const x of products){
+        const img=x.image_path?'<img src="'+esc(productImageUrl(c,x.image_path))+'" alt="" loading="lazy">':'<span class="admin-thumb-empty">—</span>';
+        const price=x.price_php!==null&&x.price_php!==''?'₱'+Number(x.price_php).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2}):(x.price_note||'Not set');
+        h+='<tr><td><div class="admin-product-cell">'+img+'<div><b>'+esc(x.name)+'</b><small>'+esc(x.category)+(x.is_featured?' · Featured':'')+'</small></div></div></td><td><span class="admin-status status-'+esc(x.status)+'">'+esc(x.status)+'</span></td><td>'+esc(x.merchant_name)+'</td><td>'+esc(price)+'</td><td><div class="admin-row-actions"><button type="button" data-product-edit="'+x.id+'">Edit</button><button type="button" data-product-status="'+(x.status==='published'?'draft':'published')+'" data-id="'+x.id+'">'+(x.status==='published'?'Unpublish':'Publish')+'</button><button type="button" class="danger" data-product-delete="'+x.id+'">Delete</button></div></td></tr>';
+      }
+      h+='</tbody></table></div>';
+    }
+    return h+'</section>';
+  }
+  async function communityAdminView(){
+    const c=await ensureCommunityDb(),s=c?await c.auth.getSession():{data:{session:null}};
+    communityUser=s.data.session?.user||null;
+    if(!communityUser||communityUser.app_metadata?.role!=='admin')return '<section class="admin-access-denied"><p class="eyebrow">RESTRICTED AREA</p><h2>Admin access required</h2><p class="muted">Sign in with an account that has the server-managed admin role. Community moderation and product management are both protected by database policies.</p></section>';
+    const [posts,comments,reports,products]=await Promise.all([
+      c.from('community_posts').select('id',{count:'exact',head:true}).eq('status','pending'),
+      c.from('community_comments').select('id',{count:'exact',head:true}).eq('status','pending'),
+      c.from('community_reports').select('id',{count:'exact',head:true}).eq('status','open'),
+      c.from('affiliate_products').select('id',{count:'exact',head:true}).eq('status','published')
+    ]);
+    const metrics=[['Pending posts',posts.count||0,'Community'],['Pending comments',comments.count||0,'Community'],['Open reports',reports.count||0,'Safety'],['Published products',products.count||0,'Shop']];
+    let h='<section class="admin-hero"><div><p class="eyebrow">ZEROANGLER CONTROL ROOM</p><h1>Admin workspace</h1><p>One place to moderate the angler community and manage the affiliate shop.</p></div><div class="admin-hero-actions"><span class="admin-secure-pill">● Admin verified</span><button type="button" data-community="signout">Sign out</button></div></section>'+
+      '<section class="admin-metrics">'+metrics.map(([label,note,sub])=>'<article class="admin-metric"><small>'+esc(sub)+'</small><b>'+n+'</b><span>'+esc(label)+'</span></article>').join('')+'</section>'+
+      '<section class="admin-workspace"><div class="admin-workspace-nav"><p class="eyebrow">WORKSPACE</p><button type="button" data-admin-section="community" class="'+(adminSection==='community'?'active':'')+'"><span>◫</span> Community moderation</button><button type="button" data-admin-section="products" class="'+(adminSection==='products'?'active':'')+'"><span>▧</span> Affiliate products</button><p class="admin-workspace-note">Changes are protected by Supabase row-level security.</p></div><div class="admin-workspace-content">'+(adminSection==='products'?await affiliateProductManager(c):await communityModerationView(c))+'</div></section>';
+    return h;
+  }
+  async function saveAffiliateProduct(form){
+    const c=communityDb(),fd=new FormData(form),status=$('#affiliateProductMsg'),button=form.querySelector('button[type="submit"]');
+    if(!communityUser||communityUser.app_metadata?.role!=='admin')throw new Error('Admin authorization is required.');
+    const name=String(fd.get('name')||'').trim(),category=String(fd.get('category')||'').trim(),merchant=String(fd.get('merchant_name')||'').trim(),url=String(fd.get('affiliate_url')||'').trim();
+    if(name.length<2||!category||!merchant)throw new Error('Enter a product name, category and merchant.');
+    let safeUrl='';if(url){try{const parsed=new URL(url);if(parsed.protocol!=='https:')throw 0;safeUrl=parsed.href;}catch{throw new Error('Use a valid HTTPS affiliate URL.');}}
+    if(fd.get('status')==='published'&&!safeUrl)throw new Error('Add a valid HTTPS affiliate URL before publishing.');
+    const id=editingProductId||crypto.randomUUID(),old=(await c.from('affiliate_products').select('image_path').eq('id',id).maybeSingle()).data?.image_path||'';
+    let imagePath=old,uploadedPath='';
+    const file=fd.get('image');
+    if(file&&file.size){
+      if(file.size>5*1024*1024||!['image/jpeg','image/png','image/webp'].includes(file.type))throw new Error('Choose a JPG, PNG or WebP image up to 5 MB.');
+      const safeDataUrl=await shrink(file),blob=await (await fetch(safeDataUrl)).blob(),path='products/'+id+'/'+crypto.randomUUID()+'.jpg';
+      const upload=await c.storage.from('shop-products').upload(path,blob,{contentType:'image/jpeg',upsert:false});
+      if(upload.error)throw upload.error;
+      imagePath=path;uploadedPath=path;
+    }
+    const payload={
+      name,slug:slugifyProduct(String(fd.get('slug')||'').trim()||name),description:String(fd.get('description')||'').trim(),
+      category,brand:String(fd.get('brand')||'').trim(),merchant_name:merchant,
+      price_php:fd.get('price_php')===''?null:Number(fd.get('price_php')),price_note:String(fd.get('price_note')||'').trim(),
+      affiliate_url:safeUrl,image_path:imagePath,image_alt:String(fd.get('image_alt')||'').trim(),
+      status:String(fd.get('status')||'draft'),is_featured:fd.get('is_featured')==='on',
+      sort_order:Number(fd.get('sort_order')||0),updated_at:new Date().toISOString()
+    };
+    if(!Number.isFinite(payload.sort_order)||!Number.isFinite(payload.price_php??0))throw new Error('Check the price and sort order fields.');
+    if(!old)payload.created_by=communityUser.id;
+    button.disabled=true;button.textContent='Saving…';if(status)status.textContent='Saving product securely…';
+    try{
+      const result=editingProductId?await c.from('affiliate_products').update(payload).eq('id',id).select().single():await c.from('affiliate_products').insert(payload).select().single();
+      if(result.error)throw result.error;
+      if(uploadedPath&&old&&old!==uploadedPath)await c.storage.from('shop-products').remove([old]);
+      editingProductId=null;adminNotice='Product saved successfully.';await render();
+    }catch(error){if(uploadedPath)await c.storage.from('shop-products').remove([uploadedPath]);throw error;}
+  }
+  async function changeAffiliateProductStatus(id,status){
+    if(!communityUser||communityUser.app_metadata?.role!=='admin')return;
+    const c=communityDb(),row=await c.from('affiliate_products').select('affiliate_url').eq('id',id).maybeSingle();
+    if(status==='published'&&!/^https:\/\//i.test(row.data?.affiliate_url||'')){alert('Add a valid HTTPS affiliate URL before publishing.');return;}
+    const r=await c.from('affiliate_products').update({status,updated_at:new Date().toISOString()}).eq('id',id);
+    if(r.error){alert(r.error.message);return;}adminNotice='Product status updated.';render();
+  }
+  async function deleteAffiliateProduct(id){
+    if(!communityUser||communityUser.app_metadata?.role!=='admin'||!confirm('Delete this product from the catalog? This cannot be undone.'))return;
+    const c=communityDb(),row=await c.from('affiliate_products').select('image_path').eq('id',id).maybeSingle();
+    const r=await c.from('affiliate_products').delete().eq('id',id);
+    if(r.error){alert(r.error.message);return;}
+    if(row.data?.image_path)await c.storage.from('shop-products').remove([row.data.image_path]);
+    adminNotice='Product deleted.';render();
+  }
   async function moderateCommunity(type,id,status){if(!communityUser||communityUser.app_metadata?.role!=='admin')return;const c=communityDb(),table=type==='post'?'community_posts':type==='comment'?'community_comments':'community_reports',r=await c.from(table).update({status,reviewed_at:new Date().toISOString(),reviewed_by:communityUser.id}).eq('id',id);if(r.error){alert(r.error.message);return;}await c.from('community_moderation_log').insert({moderator_id:communityUser.id,target_type:type,target_id:id,action:type==='report'?'dismiss_report':status==='hidden'?'hide':status==='approved'?'approve':'reject'});render();}
   async function createCommunityPost(form){const c=communityDb(),fd=new FormData(form),file=fd.get('photo'),title=String(fd.get('title')||'').trim(),body=String(fd.get('body')||'').trim();if(title.length<4||title.length>120||!body||body.length>4000)throw new Error('Check the title and post text.');let image_path=null;if(file&&file.size){if(file.size>5*1024*1024||!['image/jpeg','image/png','image/webp'].includes(file.type))throw new Error('Choose JPG, PNG or WebP up to 5 MB.');const safeDataUrl=await shrink(file),safeBlob=await (await fetch(safeDataUrl)).blob();image_path=communityUser.id+'/'+crypto.randomUUID()+'.jpg';const u=await c.storage.from('community-media').upload(image_path,safeBlob,{contentType:'image/jpeg',upsert:false});if(u.error)throw u.error;}const r=await c.from('community_posts').insert({author_id:communityUser.id,title,body,category:fd.get('category'),image_path,status:'pending'});if(r.error)throw r.error;render();}
 
-  function shopView() {
-    const categories = [
-      ['Rods & reels','Spinning, baitcasting, fly and conventional setups','M4 4h2l2 12m0 0a2 2 0 1 0 4 0m-4 0h8m-8-4h10l2-6H7','01'],
-      ['Lines & leaders','Braid, mono, fluorocarbon and leader material','M5 5c5-4 9 4 14 0M5 10c5-4 9 4 14 0M5 15c5-4 9 4 14 0M5 20c5-4 9 4 14 0','02'],
-      ['Lures & bait','Soft plastics, hard baits, jigs and hooks','M4 12c3-7 13-7 16 0-3 7-13 7-16 0Zm8-4v8m-4-4h8','03'],
-      ['Terminal tackle','Weights, swivels, snaps, floats and rigs','M12 3v18m-6-14 12 10m0-10L6 17','04'],
-      ['Tools & accessories','Pliers, tackle storage, lights and essentials','M4 4l6 6m-2-8 4 4-4 4m6 6 6 6m-2-8 4 4-4 4','05'],
-      ['Apparel & safety','Sun protection, footwear and safety equipment','M8 4 12 6l4-2 5 4-2 5-2-1v10H7V12l-2 1-2-5 5-4Z','06']
-    ];
-    return '<section class="shop-hero"><p class="eyebrow">ZEROANGLER SHOP</p><h1>Gear up for your next cast.</h1><p class="muted">Explore fishing essentials and find equipment that matches your technique, target species and local conditions.</p><div class="shop-hero-actions"><button type="button" class="primary" data-tab="gear">Build my gear setup</button><span class="shop-status"><i></i> Product catalog being prepared</span></div></section>' +
-      '<section class="shop-categories"><div class="shop-section-head"><div><p class="eyebrow">BROWSE THE CATEGORIES</p><h2>Find your fishing essentials</h2></div><span class="muted">Coming soon</span></div><div class="shop-grid">' +
-      categories.map(([name,desc,path,num])=>'<article class="shop-category"><div class="shop-category-top"><span class="shop-category-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg></span><small>'+num+'</small></div><h3>'+name+'</h3><p>'+desc+'</p></article>').join('') +
-      '</div></section><section class="shop-note"><div><h2>Not sure what you need?</h2><p class="muted">Save your reel type, rod ratings and line details in Gear. We’ll use that information to make future product suggestions more relevant.</p></div><button type="button" data-tab="gear">Open Gear setup</button></section>';
+  async function shopView() {
+    const c=await ensureCommunityDb();
+    const result=c?await c.from('affiliate_products').select('*').eq('status','published').order('is_featured',{ascending:false}).order('sort_order').order('updated_at',{ascending:false}):{data:[],error:{message:'Shop service unavailable.'}};
+    const products=result.data||[];
+    const categories=[...new Set(products.map(x=>x.category).filter(Boolean))];
+    let h='<section class="shop-hero"><div><p class="eyebrow">ZEROANGLER SHOP</p><h1>Gear up for your next cast.</h1><p>Fishing essentials selected to help match your technique, target species and local conditions.</p></div><div class="shop-hero-aside"><span class="shop-status"><i></i> Curated angler gear</span><button type="button" class="primary" data-tab="gear">Build my gear setup</button></div></section>';
+    if(result.error)h+='<section class="shop-note"><h2>Shop temporarily unavailable</h2><p class="muted">'+esc(result.error.message)+'</p></section>';
+    else if(!products.length)h+='<section class="shop-empty"><div class="shop-empty-icon">⌁</div><p class="eyebrow">THE ZEROANGLER PICKS</p><h2>Curated fishing gear is on the way.</h2><p class="muted">We are preparing a useful catalog of rods, reels, lines, lures and fishing essentials. Check back soon.</p><button type="button" data-tab="gear">Explore your gear setup</button></section>';
+    else{
+      h+='<section class="shop-catalog"><div class="shop-section-head"><div><p class="eyebrow">THE CATALOG</p><h2>Fishing gear worth a closer look</h2><p class="muted">'+products.length+' curated '+(products.length===1?'product':'products')+'</p></div></div><div class="shop-filter-row"><label>Category <select id="shopCategory"><option value="">All categories</option>'+categories.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('')+'</select></label><label class="shop-search-label">Search <input id="shopSearch" type="search" placeholder="Search products, brands or stores"></label></div><div class="shop-product-grid">';
+      for(const x of products){
+        const image=productImageUrl(c,x.image_path);
+        const price=x.price_php!==null&&x.price_php!==''?'<b class="shop-price">₱'+Number(x.price_php).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})+'</b>':(x.price_note?'<b class="shop-price">'+esc(x.price_note)+'</b>':'<b class="shop-price">See store price</b>');
+        h+='<article class="shop-product-card" data-category="'+esc(x.category.toLowerCase())+'" data-search="'+esc([x.name,x.brand,x.merchant_name,x.description,x.category].join(' ').toLowerCase())+'">'+
+          '<div class="shop-product-image">'+(image?'<img src="'+esc(image)+'" alt="'+esc(x.image_alt||x.name)+'" loading="lazy">':'<div class="shop-product-image-empty">ZEROANGLER</div>')+(x.is_featured?'<span class="shop-featured">Featured</span>':'')+'</div>'+
+          '<div class="shop-product-copy"><small class="shop-product-category">'+esc(x.category)+'</small><h3>'+esc(x.name)+'</h3>'+(x.brand?'<p class="shop-product-brand">'+esc(x.brand)+'</p>':'')+'<p class="shop-product-description">'+esc(x.description)+'</p><div class="shop-product-bottom">'+price+'<span>'+esc(x.merchant_name)+'</span></div>'+
+          '<a class="shop-product-link" href="'+esc(x.affiliate_url)+'" target="_blank" rel="sponsored noopener noreferrer">'+esc('View at '+x.merchant_name)+' <span aria-hidden="true">↗</span></a></div></article>';
+      }
+      h+='</div><p id="shopNoResults" class="muted" hidden>No products match that search. Try another keyword or category.</p></section><section class="shop-disclosure"><b>Affiliate disclosure</b><p class="muted">Some links may be affiliate links. ZeroAngler may earn a commission if you make a qualifying purchase, at no additional cost to you. Product details and prices can change; confirm them with the seller before buying.</p></section>';
+    }
+    h+='<section class="shop-note"><div><h2>Not sure what fits your setup?</h2><p class="muted">Save your reel type, rod ratings and line details in Gear to make future product choices more relevant.</p></div><button type="button" data-tab="gear">Open Gear setup</button></section>';
+    return h;
   }
 
   /* ---------- render ---------- */
@@ -512,7 +627,7 @@
     if (t === 'forecast' && loadingForecast) $('#view').innerHTML = forecastSkeleton();
     else if (t === 'trips') $('#view').innerHTML = tripsSkeleton();
     let html;
-    try { html = t === 'forecast' ? forecastView() : t === 'shop' ? shopView() : t === 'trips' ? await tripsView() : t === 'community' ? await communityView() : t === 'admin' ? await communityAdminView() : t === 'gear' ? gearView() : aboutView(); }
+    try { html = t === 'forecast' ? forecastView() : t === 'shop' ? await shopView() : t === 'trips' ? await tripsView() : t === 'community' ? await communityView() : t === 'admin' ? await communityAdminView() : t === 'gear' ? gearView() : aboutView(); }
     catch (error) {
       if (t !== 'community' && t !== 'admin') throw error;
       html = '<section class="community-error"><h2>Community could not load</h2><p class="muted">'+esc(error?.message||'The Community service did not respond.')+'</p><button class="primary" type="button" data-community="retry">Retry Community</button></section>';
@@ -607,6 +722,11 @@
     else if (d.act === 'installConfirm') await requestInstall();
     else if (d.auth === 'signin' || d.auth === 'signup' || d.auth === 'reset') { setCommunityAuthMode(d.auth); communityAuth(d.auth); }
     else if (d.community === 'signout') {if(communityClient)await communityClient.auth.signOut();communityUser=null;communityProfile=null;render();}
+    else if (d.adminSection) { adminSection=d.adminSection; editingProductId=null; adminNotice=''; render(); }
+    else if (b.hasAttribute('data-product-new')) { editingProductId=null; render(); }
+    else if (d.productEdit) { editingProductId=d.productEdit; adminNotice=''; render(); }
+    else if (d.productStatus) await changeAffiliateProductStatus(d.id,d.productStatus);
+    else if (d.productDelete) await deleteAffiliateProduct(d.productDelete);
     else if (d.moderate) moderateCommunity(d.moderate,d.id,d.status);
     else if (d.act === 'save') {
       const name = $('#spotName').value.trim(); if (!name) return;
@@ -645,6 +765,10 @@
         if(result.error){status.textContent=result.error.message;return;}
         passwordRecovery=false;status.textContent='Password updated successfully. Your new password is ready to use.';f.querySelector('button').disabled=true;
       } catch(error) { status.textContent=error?.message||'Could not update your password. Check your connection and try again.'; }
+    }
+    else if (f.id === 'affiliateProductForm') {
+      const button=f.querySelector('button[type=\"submit\"]'),status=$('#affiliateProductMsg');button.disabled=true;
+      try{await saveAffiliateProduct(f);}catch(error){if(status)status.textContent=error?.message||'Could not save this product. Please try again.';button.disabled=false;button.textContent=editingProductId?'Save changes':'Save product';}
     }
     else if (f.id === 'communityPostForm') {
       const button=f.querySelector('button[type="submit"]'),status=$('#communityMsg');
@@ -695,10 +819,12 @@
   });
   document.addEventListener('input', e => {
     const el = e.target;
+    if(el.id==='shopSearch'||el.id==='shopCategory')filterShopProducts();
     if (el.id === 'g') $('#oz').value = el.value === '' ? '' : (el.value / 28.3495).toFixed(3);
     if (el.id === 'oz') $('#g').value = el.value === '' ? '' : (el.value * 28.3495).toFixed(1);
   });
 
+  function filterShopProducts(){const q=($('#shopSearch')?.value||'').trim().toLowerCase(),cat=($('#shopCategory')?.value||'').toLowerCase();let shown=0;document.querySelectorAll('.shop-product-card').forEach(card=>{const ok=(!q||card.dataset.search.includes(q))&&(!cat||card.dataset.category===cat);card.hidden=!ok;if(ok)shown++;});const empty=$('#shopNoResults');if(empty)empty.hidden=shown>0;}
   openDb().then(x => { db = x; load(); });
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();

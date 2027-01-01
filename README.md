@@ -19,7 +19,7 @@ The production build creates horizontal, square and circular full-wordmark logo 
 - Curated affiliate products from trusted stores are part of the public-launch scope, subject to merchant-program rules and commercial data licensing.
 - Forecast scores are planning aids, never catch probabilities or safety guarantees.
 
-## Current prototype (v1.4.2)
+## Current prototype (v1.5.0)
 
 The supplied prototype includes:
 - Current-location detection, town/city search, map pin and saved spots.
@@ -32,6 +32,8 @@ The supplied prototype includes:
 - Branded fish-wordmark header and compact mobile controls for smaller screens.
 - Installable PWA shell with generated square app icons and a 1200×630 share-preview image built from the full fish wordmark.
 - Supabase-backed community with user profiles, pending posts/comments, reporting and admin moderation. Content is not public until approved.
+- Protected Admin workspace combining community moderation and affiliate product management. Admins can create, edit, publish, unpublish, archive and delete products, upload product images, feature listings and set merchant links/prices.
+- Public Shop catalog populated from published affiliate products, with category/search filtering and clear affiliate disclosure.
 
 ## Quick start
 
@@ -97,7 +99,13 @@ See [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md), [docs/FISH_ACTIVITY_RESEARCH.m
 Copyright (c) 2026 Jolan Clark Sorillo (xLarck). All rights reserved; see [LICENSE](LICENSE). Third-party components keep their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 
-## Responsive desktop layout\n\nDesktop and tablet layouts use responsive bento grids for the forecast, trip journal, community, gear and account pages. The mobile interface remains a single-column layout. Browser end-to-end tests cover both mobile and desktop viewports.\n\n## Community setup
+## Responsive desktop layout\n\nDesktop and tablet layouts use responsive bento grids for the forecast, trip journal, community, gear and account pages. The mobile interface remains a single-column layout. Browser end-to-end tests cover both mobile and desktop viewports.\n\n## Admin workspace and affiliate shop
+
+Sign in through Community with the account assigned the server-managed `app_metadata.role = admin` claim. After signing out and back in, the Admin navigation appears. The Admin workspace contains Community moderation and Affiliate products. Product images are stored in the public `shop-products` bucket; only admins can upload, replace or delete them. Public visitors can read published product rows only. Product writes and image mutations are enforced by Supabase RLS, not by hiding the Admin link. Published listings require an HTTPS merchant/affiliate URL. Do not upload images or product descriptions unless you have permission to use them. Keep merchant prices and stock claims current, and follow each affiliate program's disclosure and link rules.
+
+The first administrator is assigned using the trusted Supabase Dashboard SQL Editor, following [docs/COMMUNITY_ADMIN_SETUP.md](docs/COMMUNITY_ADMIN_SETUP.md). Never put a service-role or secret key in the static site.
+
+## Community setup
 
 The community uses a dedicated Supabase project in Singapore. Its browser key is publishable only; all exposed tables use Row Level Security and uploaded media is private. Posts and comments are held as pending until a moderator approves them. Automated sexual-image classification is not enabled, so human review is required.
 
