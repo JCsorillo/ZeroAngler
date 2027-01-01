@@ -36,6 +36,10 @@ The supplied prototype includes:
 - Protected Admin workspace at the manually entered `admin.html` route, combining community moderation and affiliate product management. Access requires the existing server-managed Supabase admin role plus a separate passphrase verified by a Supabase Edge Function; see [docs/ADMIN_SECURITY_SETUP.md](docs/ADMIN_SECURITY_SETUP.md). Admins can create, edit, publish, unpublish, archive and delete products, upload product images, feature listings and set merchant links/prices.
 - Public Shop catalog populated from published affiliate products, with category/search filtering and clear affiliate disclosure.
 
+## Fish identification and UX safeguards
+
+See [docs/FISH_SCAN.md](docs/FISH_SCAN.md) for the Fishial API integration, photo-consent and metadata safeguards, current activation requirements, known rate-limit limitation, and the ten interaction-design ideas from the supplied UI/UX video and how they are applied in ZeroAngler.
+
 ## Quick start
 
 Requirements: Python 3 and Pillow for icon generation; Node.js for the core tests.
