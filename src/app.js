@@ -477,7 +477,7 @@
     }
     return h+'</section>';
   }
-  let adminSection='community', editingProductId=null, adminNotice='';
+  let adminSection='overview', editingProductId=null, adminNotice='';
   const slugifyProduct = value => String(value||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,140) || ('product-'+Date.now());
   function productImageUrl(c,path){
     if(!path)return '';
@@ -520,6 +520,53 @@
     }
     return h+'</section>';
   }
+  async function adminOverviewView(c){
+    const count = async (table, column, value) => {
+      let q=c.from(table).select('id',{count:'exact',head:true});
+      if(column)q=q.eq(column,value);
+      const r=await q;
+      return {value:r.count||0,error:r.error?.message||''};
+    };
+    const requests=[
+      count('community_profiles'),
+      count('community_posts'),count('community_posts','status','approved'),count('community_posts','status','pending'),count('community_posts','status','rejected'),count('community_posts','status','hidden'),
+      count('community_comments'),count('community_comments','status','approved'),count('community_comments','status','pending'),
+      count('community_reports'),count('community_reports','status','open'),
+      count('affiliate_products'),count('affiliate_products','status','published'),count('affiliate_products','status','draft'),count('affiliate_products','status','archived'),count('affiliate_products','is_featured',true)
+    ];
+    const values=await Promise.all(requests),v=values.map(x=>x.value);
+    const [members,totalPosts,approvedPosts,pendingPosts,rejectedPosts,hiddenPosts,totalComments,approvedComments,pendingComments,totalReports,openReports,totalProducts,published,drafts,archived,featured]=v;
+    const [recentPosts,recentProducts,activity]=await Promise.all([
+      c.from('community_posts').select('id,title,category,status,created_at').order('created_at',{ascending:false}).limit(5),
+      c.from('affiliate_products').select('id,name,category,status,updated_at,is_featured').order('updated_at',{ascending:false}).limit(5),
+      c.from('community_moderation_log').select('id,target_type,action,reason,created_at').order('created_at',{ascending:false}).limit(6)
+    ]);
+    const pct=(n,total)=>total?Math.round(n/total*100):0;
+    const bar=(label,n,total,cls)=>'<div class="admin-bar-row"><div><span>'+label+'</span><b>'+n+'</b></div><div class="admin-bar-track"><i class="'+cls+'" style="width:'+pct(n,total)+'%"></i></div></div>';
+    const metric=(label,note,sub,icon)=>'<article class="admin-metric"><small>'+icon+' '+sub+'</small><b>'+note+'</b><span>'+label+'</span></article>';
+    let h='<section class="admin-overview-intro"><div><p class="eyebrow">AT A GLANCE</p><h2>Operations overview</h2><p class="muted">A live snapshot of your community health and affiliate catalogue.</p></div><div class="admin-overview-actions"><button type="button" data-admin-section="community" class="primary">Review community</button><button type="button" data-admin-section="products">Manage products</button></div></section>';
+    h+='<section class="admin-metrics admin-metrics-six">'+metric('Registered anglers',members,'COMMUNITY','♙')+metric('Total posts',totalPosts,'COMMUNITY','▤')+metric('Awaiting review',pendingPosts+pendingComments,'MODERATION','◷')+metric('Open reports',openReports,'SAFETY','⚑')+metric('Published products',published,'SHOP','▧')+metric('Draft products',drafts,'SHOP','✎')+'</section>';
+    h+='<div class="admin-overview-grid">';
+    h+='<section class="admin-card admin-overview-card admin-community-pulse"><div class="admin-card-heading"><div><p class="eyebrow">COMMUNITY</p><h2>Community pulse</h2><p class="muted">Content and member activity at a glance.</p></div><button type="button" data-admin-section="community">Open moderation →</button></div><div class="admin-stat-pair"><div><b>'+members+'</b><span>Members</span></div><div><b>'+totalPosts+'</b><span>Posts</span></div><div><b>'+totalComments+'</b><span>Comments</span></div><div><b>'+totalReports+'</b><span>Reports submitted</span></div></div><h3 class="admin-mini-heading">Post status</h3>'+bar('Approved',approvedPosts,totalPosts,'bar-approved')+bar('Pending',pendingPosts,totalPosts,'bar-pending')+bar('Rejected',rejectedPosts,totalPosts,'bar-rejected')+bar('Hidden',hiddenPosts,totalPosts,'bar-hidden')+'</section>';
+    h+='<section class="admin-card admin-overview-card admin-moderation-pulse"><div class="admin-card-heading"><div><p class="eyebrow">MODERATION</p><h2>Needs attention</h2><p class="muted">Items waiting for an administrator.</p></div><span class="admin-attention-count">'+(pendingPosts+pendingComments+openReports)+'</span></div><div class="admin-attention-list"><button type="button" data-admin-section="community"><span class="admin-attention-icon">▤</span><span><b>'+pendingPosts+' posts</b><small>Waiting for approval</small></span><span>→</span></button><button type="button" data-admin-section="community"><span class="admin-attention-icon">☷</span><span><b>'+pendingComments+' comments</b><small>Waiting for approval</small></span><span>→</span></button><button type="button" data-admin-section="community"><span class="admin-attention-icon">⚑</span><span><b>'+openReports+' reports</b><small>Open safety reports</small></span><span>→</span></button></div><p class="admin-overview-footnote">Approved comments: <b>'+approvedComments+'</b> · Approved posts: <b>'+approvedPosts+'</b></p></section>';
+    h+='<section class="admin-card admin-overview-card admin-shop-pulse"><div class="admin-card-heading"><div><p class="eyebrow">AFFILIATE SHOP</p><h2>Product catalogue</h2><p class="muted">Publication status of your affiliate listings.</p></div><button type="button" data-admin-section="products">Open catalogue →</button></div><div class="admin-shop-total"><b>'+totalProducts+'</b><span>Total products</span></div><div class="admin-stacked-track"><i class="bar-approved" style="width:'+pct(published,totalProducts)+'%"></i><i class="bar-pending" style="width:'+pct(drafts,totalProducts)+'%"></i><i class="bar-hidden" style="width:'+pct(archived,totalProducts)+'%"></i></div><div class="admin-shop-legend"><span><i class="bar-approved"></i> Published <b>'+published+'</b></span><span><i class="bar-pending"></i> Drafts <b>'+drafts+'</b></span><span><i class="bar-hidden"></i> Archived <b>'+archived+'</b></span></div><div class="admin-featured-note"><b>'+featured+'</b> featured product'+(featured===1?'':'s')+' · only published listings appear in the public Shop.</div></section>';
+    h+='<section class="admin-card admin-overview-card admin-recent-products"><div class="admin-card-heading"><div><p class="eyebrow">CATALOG ACTIVITY</p><h2>Recently updated products</h2></div><button type="button" data-admin-section="products">View all →</button></div>';
+    if(recentProducts.error)h+='<p class="muted">Product activity could not be loaded.</p>';
+    else if(!recentProducts.data?.length)h+='<div class="admin-overview-empty">No products yet. Add your first affiliate listing to start the catalogue.</div>';
+    else for(const x of recentProducts.data)h+='<div class="admin-recent-row"><span class="admin-recent-symbol">▧</span><div><b>'+esc(x.name)+'</b><small>'+esc(x.category)+(x.is_featured?' · Featured':'')+'</small></div><span class="admin-status status-'+esc(x.status)+'">'+esc(x.status)+'</span></div>';
+    h+='</section>';
+    h+='<section class="admin-card admin-overview-card admin-recent-community"><div class="admin-card-heading"><div><p class="eyebrow">COMMUNITY ACTIVITY</p><h2>Latest posts</h2></div><button type="button" data-admin-section="community">Review queue →</button></div>';
+    if(recentPosts.error)h+='<p class="muted">Community activity could not be loaded.</p>';
+    else if(!recentPosts.data?.length)h+='<div class="admin-overview-empty">No community posts have been submitted yet.</div>';
+    else for(const x of recentPosts.data)h+='<div class="admin-recent-row"><span class="admin-recent-symbol">▤</span><div><b>'+esc(x.title)+'</b><small>'+esc(x.category)+' · '+new Date(x.created_at).toLocaleDateString('en-PH')+'</small></div><span class="admin-status status-'+esc(x.status)+'">'+esc(x.status)+'</span></div>';
+    h+='</section>';
+    h+='<section class="admin-card admin-overview-card admin-activity-card"><div class="admin-card-heading"><div><p class="eyebrow">AUDIT TRAIL</p><h2>Recent moderation activity</h2><p class="muted">Latest recorded administrator actions.</p></div></div>';
+    if(activity.error)h+='<p class="muted">Moderation history could not be loaded.</p>';
+    else if(!activity.data?.length)h+='<div class="admin-overview-empty">No moderation actions recorded yet.</div>';
+    else for(const x of activity.data)h+='<div class="admin-timeline-row"><i></i><div><b>'+esc(String(x.action).replace(/_/g,' '))+'</b><small>'+esc(x.target_type)+' · '+new Date(x.created_at).toLocaleString('en-PH')+(x.reason?' · '+esc(x.reason):'')+'</small></div></div>';
+    h+='</section></div>';
+    return h;
+  }
   async function communityAdminView(){
     const c=await ensureCommunityDb(),s=c?await c.auth.getSession():{data:{session:null}};
     communityUser=s.data.session?.user||null;
@@ -531,9 +578,9 @@
       c.from('affiliate_products').select('id',{count:'exact',head:true}).eq('status','published')
     ]);
     const metrics=[['Pending posts',posts.count||0,'Community'],['Pending comments',comments.count||0,'Community'],['Open reports',reports.count||0,'Safety'],['Published products',products.count||0,'Shop']];
-    let h='<section class="admin-hero"><div><p class="eyebrow">ZEROANGLER CONTROL ROOM</p><h1>Admin workspace</h1><p>One place to moderate the angler community and manage the affiliate shop.</p></div><div class="admin-hero-actions"><span class="admin-secure-pill">● Admin verified</span><button type="button" data-community="signout">Sign out</button></div></section>'+
+    let h='<section class="admin-hero"><div><p class="eyebrow">ZEROANGLER CONTROL ROOM</p><h1>Admin workspace</h1><p>One place to monitor community health, moderate content and manage the affiliate shop.</p></div><div class="admin-hero-actions"><span class="admin-secure-pill">● Admin verified</span><button type="button" data-community="signout">Sign out</button></div></section>'+
       '<section class="admin-metrics">'+metrics.map(([label,note,sub])=>'<article class="admin-metric"><small>'+esc(sub)+'</small><b>'+note+'</b><span>'+esc(label)+'</span></article>').join('')+'</section>'+
-      '<section class="admin-workspace"><div class="admin-workspace-nav"><p class="eyebrow">WORKSPACE</p><button type="button" data-admin-section="community" class="'+(adminSection==='community'?'active':'')+'"><span>◫</span> Community moderation</button><button type="button" data-admin-section="products" class="'+(adminSection==='products'?'active':'')+'"><span>▧</span> Affiliate products</button><p class="admin-workspace-note">Changes are protected by Supabase row-level security.</p></div><div class="admin-workspace-content">'+(adminSection==='products'?await affiliateProductManager(c):await communityModerationView(c))+'</div></section>';
+      '<section class="admin-workspace"><div class="admin-workspace-nav"><p class="eyebrow">WORKSPACE</p><button type="button" data-admin-section="overview" class="'+(adminSection==='overview'?'active':'')+'"><span>▦</span> Overview</button><button type="button" data-admin-section="community" class="'+(adminSection==='community'?'active':'')+'"><span>◫</span> Community moderation</button><button type="button" data-admin-section="products" class="'+(adminSection==='products'?'active':'')+'"><span>▧</span> Affiliate products</button><p class="admin-workspace-note">Changes are protected by Supabase row-level security.</p></div><div class="admin-workspace-content '+(adminSection==='overview'?'admin-overview-content':'')+'">'+(adminSection==='products'?await affiliateProductManager(c):adminSection==='community'?await communityModerationView(c):await adminOverviewView(c))+'</div></section>';
     return h;
   }
   async function saveAffiliateProduct(form){
