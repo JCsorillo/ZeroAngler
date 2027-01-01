@@ -88,6 +88,13 @@
   let place = store.get('place', { name: 'Iloilo City', lat: 10.6969, lon: 122.5644 });
   let spots = store.get('spots', []);
   let gear = { rod: '', rodMax: '', reelType: '', reel: '', line: '', leader: '', lureG: '', ...store.get('gear', {}) };
+  // One early demo profile shipped with example values saved as real inputs.
+  // Clear only that exact known sample so examples remain placeholders, not user data.
+  const gearDemo = { reelType: 'baitcasting', rod: 'ML', rodMax: '18', lureG: '3', line: '22lb', leader: '20 lb fluoro' };
+  if (Object.entries(gearDemo).every(([key, value]) => String(gear[key] ?? '') === value)) {
+    gear = { ...gear, rod: '', rodMax: '', lureG: '', line: '', leader: '' };
+    store.set('gear', gear);
+  }
   let depth = store.get('depth', 'shallow');
   let data = null, dayIx = 0, loadSeq = 0, msg = '', loadingForecast = false;
 

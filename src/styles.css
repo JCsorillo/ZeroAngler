@@ -1051,3 +1051,33 @@ body.admin-route #view{margin-inline:auto}
   .data-action-copy strong{font-size:.91rem}
   .data-action-copy small{font-size:.73rem}
 }
+
+/* Your data — clear, balanced backup actions */
+.data-management-section{min-width:0}
+.data-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:18px}
+.data-section-heading h2{margin:0}
+.data-section-heading>p{max-width:440px;margin:0;color:var(--soft);font-size:.9rem;line-height:1.5}
+.data-management-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+.data-action-card{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr) 20px;align-items:center;gap:12px;min-width:0;min-height:104px;padding:17px;text-align:left;border:1px solid var(--line);border-radius:16px;background:var(--raise);color:var(--ink);box-shadow:none;cursor:pointer;transition:border-color .16s ease,background .16s ease,transform .16s ease}
+.data-action-card:hover{border-color:var(--water);background:var(--wash);transform:translateY(-1px)}
+.data-action-card:focus-visible{outline:3px solid var(--water);outline-offset:3px}
+.data-action-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:var(--wash);color:var(--water);font-size:1.35rem;font-weight:800}
+.data-action-copy{display:grid;gap:5px;min-width:0}
+.data-action-copy strong{font-size:.98rem;line-height:1.25}
+.data-action-copy small{color:var(--soft);font-size:.8rem;line-height:1.4;font-weight:500}
+.data-action-arrow{justify-self:end;color:var(--soft);font-size:1rem}
+.data-restore-card{cursor:pointer}
+.data-restore-card input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.data-restore-card:focus-within{outline:3px solid var(--water);outline-offset:3px}
+.data-delete-card{grid-column:1/-1;min-height:82px;border-color:color-mix(in srgb,#bd5548 35%,var(--line))}
+.data-delete-card .data-action-icon{background:color-mix(in srgb,#bd5548 12%,transparent);color:#b94b3a}
+.data-delete-card:hover{border-color:#b94b3a;background:color-mix(in srgb,#b94b3a 5%,var(--raise))}
+.data-management-status{min-height:1.3em;margin:12px 2px 0;font-size:.84rem}
+#gearForm .gear-fields input::placeholder,#gearForm .gear-fields textarea::placeholder{color:var(--soft);opacity:.68}
+#gearForm .gear-fields input:not(:placeholder-shown),#gearForm .gear-fields textarea:not(:placeholder-shown){color:var(--ink)}
+@media(max-width:600px){
+ .data-section-heading{align-items:flex-start;flex-direction:column;gap:7px}
+ .data-management-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+ .data-action-card,.data-delete-card{grid-column:1;min-height:88px;padding:14px}
+ .data-action-icon{width:38px;height:38px}
+}
