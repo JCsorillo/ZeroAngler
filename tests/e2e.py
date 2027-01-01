@@ -23,6 +23,7 @@ with sync_playwright() as p:
     except Exception as ex:
         pg.screenshot(path=root/'shots'/'forecast-startup-failure.png', full_page=True)
         raise AssertionError('Forecast startup failed. view='+pg.locator('#view').inner_text()+'; errors='+repr(errors)+'; failed_requests='+repr(failed_requests)) from ex
+    assert all(int(v) > int(time.time()*1000) for v in pg.locator('.windows li[data-window-start]').evaluate_all('(els)=>els.map(e=>e.dataset.windowStart)')), 'Today must not recommend windows that have already started'
     assert pg.locator('.brand-row #themeToggle').is_visible(); assert pg.locator('.place #themeToggle').count() == 0; pg.click('#themeToggle'); pg.wait_for_function("document.documentElement.dataset.theme === 'light'"); assert pg.locator('#themeWave').count() == 1; assert pg.locator('#installApp').count() == 0; assert pg.locator('#installDlg').count() == 1; assert pg.locator('#footerInstall').is_visible(); pg.click('#footerInstall'); pg.wait_for_selector('#installDlg[open]'); assert pg.locator('#installConfirm').inner_text() == 'Install browser app'; pg.click('[data-act=installClose]'); pg.wait_for_function("!document.querySelector('#installDlg').open")
     pg.click('header [data-act=loc]'); pg.wait_for_selector('#locDlg[open]'); box=pg.locator('#locDlg').bounding_box(); assert abs((box['y']+box['height']/2)-422) < 80; pg.click('[data-act=close]'); pg.locator('[data-act=map]').scroll_into_view_if_needed(); pg.click('[data-act=map]'); pg.wait_for_selector('#mapDlg[open]'); assert pg.locator('[data-act=mapCenter]').is_visible(); assert not pg.locator('#map').evaluate('(e)=>e.hidden'); pg.click('[data-act=mapClose]'); pg.click('header [data-act=loc]'); pg.wait_for_selector('#locDlg[open]'); pg.click('[data-act=close]'); pg.locator('[data-act=map]').scroll_into_view_if_needed(); pg.click('[data-act=map]'); pg.wait_for_selector('#mapDlg[open]'); assert not pg.locator('#map').evaluate('(e)=>e.hidden'); pg.click('[data-act=mapClose]'); pg.click('[data-tab=community]'); pg.wait_for_selector('.community-hero'); assert 'Good catches' in pg.locator('.community-hero').inner_text(); assert pg.locator('[data-auth=signup]').inner_text() == 'Create account'; assert pg.locator('[data-auth=signup]').evaluate('(e)=>getComputedStyle(e).color') != pg.locator('[data-auth=signup]').evaluate('(e)=>getComputedStyle(e).backgroundColor'); assert pg.locator('[data-home]').is_visible(); assert pg.locator('[data-home] svg').count() == 1; assert pg.locator('footer .copyright').inner_text().startswith('© 2026'); assert pg.locator('[data-tab=community] .nav-label').inner_text() == 'Community'; pg.click('[data-home]'); pg.wait_for_selector('.score'); pg.screenshot(path=shots/'1-forecast.png')
     pg.locator('h2:text("Tide")').scroll_into_view_if_needed(); pg.evaluate("scrollBy(0,500)"); pg.screenshot(path=shots/'x-tide.png')
@@ -146,6 +147,27 @@ with sync_playwright() as p:
     bp.click('[data-community=retry]'); bp.wait_for_selector('.community-error')
     assert 'Retry Community' in bp.locator('.community-error').inner_text()
     blocked.close()
+    # Severe wave fixtures must cap the day score and produce an explicit marine warning.
+    severe = b.new_context(viewport={'width':390,'height':844'}, timezone_id='Asia/Manila')
+    def severe_route(route):
+        url = route.request.url
+        if 'marine-api' in url:
+            data = fixture(url)
+            data['hourly']['wave_height'] = [4.0] * len(data['hourly']['wave_height'])
+            route.fulfill(json=data, headers={'access-control-allow-origin':'*'})
+        elif 'open-meteo' in url:
+            route.fulfill(json=fixture(url), headers={'access-control-allow-origin':'*'})
+        elif url.startswith('file:') or 'cdn.jsdelivr.net' in url or 'nvtlofdxzqrhzhvuetlr.supabase.co' in url:
+            route.continue_()
+        else:
+            route.abort()
+    severe.route('**/*', severe_route)
+    sp = severe.new_page()
+    sp.on('pageerror', lambda e: errors.append(str(e)))
+    sp.goto((root/'dist/index.html').as_uri()); sp.wait_for_selector('.score', timeout=45000)
+    assert int(sp.locator('.panel-score .num').inner_text()) <= 25, '4 m waves must cap daily score at 25'
+    assert 'Significant waves: up to 4.0 m' in sp.locator('.warn').inner_text()
+    severe.close()
     b.close()
     print('errors:', errors); assert not errors
     print('e2e passed')
