@@ -16,7 +16,7 @@ The production build creates horizontal, square and circular full-wordmark logo 
 - Fishing spots are private by default; public sharing must be an explicit opt-in.
 - Local-first storage and user-controlled backup/restore.
 - Spinning is the initial default, with support planned for baitcasting, lure fishing and bait-and-wait configurations.
-- Curated affiliate products from trusted stores are part of the public-launch scope, subject to merchant-program rules and commercial data licensing.
+- ZeroAngler runs in free-only, non-commercial mode. The affiliate Shop is paused; no paid integrations or subscriptions are enabled.
 - Forecast scores are planning aids, never catch probabilities or safety guarantees.
 
 ## Current prototype (v1.5.6)
@@ -32,9 +32,9 @@ The supplied prototype includes:
 - Branded fish-wordmark header and compact mobile controls for smaller screens.
 - Installable PWA shell with generated square app icons and a 1200×630 share-preview image built from the full fish wordmark.
 - Supabase-backed community with an X-inspired chronological timeline, user profiles, expandable replies, pending posts/comments, reporting and admin moderation. Content is not public until approved.
-- Trips page includes a privacy-first Fish Scan interface: explicit third-party consent, camera capture, client-side image resizing/metadata stripping, AI suggestions that require angler confirmation, and optional photo attachment. The recognition Edge Function is deployed; live recognition remains unavailable until Fishial API credentials are configured as protected Supabase secrets. See [Fish Scan setup](docs/FISH_SCAN_SETUP.md) and the [privacy and legal readiness review](docs/PRIVACY_AND_LEGAL_READINESS.md) before enabling provider credentials.
+- Trips page includes a privacy-first Fish Scan interface: explicit third-party consent, camera capture, client-side image resizing/metadata stripping, AI suggestions that require angler confirmation, and optional photo attachment. AI recognition has been removed from the free-only release; fish species are entered manually and catch photos can be attached directly to a local trip. See [Fish Scan setup](docs/FISH_SCAN_SETUP.md) and the [privacy and legal readiness review](docs/PRIVACY_AND_LEGAL_READINESS.md) before enabling provider credentials.
 - Protected Admin workspace at the manually entered `admin.html` route, combining community moderation and affiliate product management. Access requires the existing server-managed Supabase admin role plus a separate passphrase verified by a Supabase Edge Function; see [docs/ADMIN_SECURITY_SETUP.md](docs/ADMIN_SECURITY_SETUP.md). Admins can create, edit, publish, unpublish, archive and delete products, upload product images, feature listings and set merchant links/prices.
-- Public Shop catalog populated from published affiliate products, with category/search filtering and clear affiliate disclosure.
+- Shop/affiliate catalogue is paused in free-only mode to preserve eligibility for non-commercial public data services.
 
 ## Fish identification and UX safeguards
 
