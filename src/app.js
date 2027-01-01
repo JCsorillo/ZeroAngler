@@ -1101,6 +1101,7 @@
     if(el.id==='shopSearch'||el.id==='shopCategory')filterShopProducts();
     if (el.id === 'depth') { depth = el.value; store.set('depth', depth); render(); }
     if (el.id === 'waterType') { waterType = el.value; store.set('waterType', waterType); render(); }
+    if (el.id === 'maintenanceReel' || el.id === 'maintenanceLubricant') { store.set(el.id, el.value); render(); }
     if (el.name === 'reelType' && el.form?.id === 'gearForm') { gear = { ...gear, ...Object.fromEntries(new FormData(el.form)), reelType: el.value }; render(); }
     if (el.id === 'import' && el.files[0]) {
       try {
