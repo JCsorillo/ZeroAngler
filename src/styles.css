@@ -1378,3 +1378,54 @@ nav[aria-label="Main navigation"] .home-nav{
 @media(prefers-reduced-motion:reduce){
   nav[aria-label="Main navigation"] button{transition:none}
 }
+
+/* v1.5.6 — prevent transient horizontal page overflow during refresh/skeleton render.
+   Keep intentional inner scrollers (forecast days and table/map panels) usable. */
+html,body{
+  width:100%;
+  max-width:100%;
+  overflow-x:clip;
+  overscroll-behavior-x:none;
+}
+body{min-width:0}
+.wrap,header .wrap,main#view,.site-footer{
+  min-width:0;
+  max-width:100%;
+}
+main#view{
+  width:100%;
+}
+#view>*{
+  min-width:0;
+  max-width:100%;
+}
+#view:has(>.sk-days),
+#view:has(>.days){
+  width:100%;
+  min-width:0;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+#view:has(>.sk-days)>*,
+#view:has(>.days)>*{
+  min-width:0;
+  max-width:100%;
+}
+#view:has(>.sk-days) .sk-card,
+#view:has(>.sk-days) .sk-chart,
+#view:has(>.sk-days) .sk-score,
+#view:has(>.sk-days) .sk-map{
+  min-width:0;
+  max-width:100%;
+}
+img,video,canvas,iframe{
+  max-width:100%;
+}
+svg{
+  max-width:100%;
+}
+@media(max-width:760px){
+  #view:has(>.sk-days),
+  #view:has(>.days){
+    grid-template-columns:minmax(0,1fr);
+  }
+}
