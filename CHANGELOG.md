@@ -6,6 +6,7 @@
 - Re-encode scan images to strip embedded metadata and reject pathological image dimensions before canvas allocation.
 - Add a brief, accessible confirmation pulse and preserve manual species correction.
 - Add provider privacy, secret-management and safety documentation.
+- Add a durable, hashed-IP scan quota enforced by a service-role-only database function.
 
 ## 1.5.6 — photo moderation and hourly chart fixes
 
