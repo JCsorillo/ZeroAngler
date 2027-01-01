@@ -57,7 +57,7 @@ The `main` branch deploy workflow builds and publishes `dist/` to GitHub Pages a
 
 The production build includes a canonical URL, search description, social sharing metadata, WebApplication structured data, a crawlable HTML introduction, `robots.txt`, an XML sitemap and an informational `llms.txt`. These help search engines and AI-assisted discovery systems understand the public product, but do not guarantee indexing, rankings or citations. Private fishing spots, trip records and pending community content are not published in the sitemap or AI context file.
 
-Submit the sitemap to [Google Search Console](https://search.google.com/search-console) and [Bing Webmaster Tools](https://www.bing.com/webmasters/) after deployment. See [docs/SEO_SECURITY_AUDIT.md](docs/SEO_SECURITY_AUDIT.md) for the verification checklist and [SECURITY.md](SECURITY.md) for responsible disclosure and security boundaries.
+Submit the sitemap to [Google Search Console](https://search.google.com/search-console) and [Bing Webmaster Tools](https://www.bing.com/webmasters/) after deployment. See [docs/SEO_SECURITY_AUDIT.md](docs/SEO_SECURITY_AUDIT.md) for the verification checklist, [docs/PRODUCTION_HARDENING.md](docs/PRODUCTION_HARDENING.md) for the current production security register and owner actions, and [SECURITY.md](SECURITY.md) for responsible disclosure and security boundaries.
 
 GitHub Pages does not enforce arbitrary security headers from repository files. Stronger Content Security Policy and other response headers require a compatible CDN or hosting layer; do not assume they are active without checking the live response.
 
