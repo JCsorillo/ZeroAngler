@@ -11,8 +11,6 @@ This review applies the useful themes in the supplied UI/UX and legal-risk video
 - The current application and HTML template contain no PostHog, Hotjar, Microsoft Clarity, FullStory, Mixpanel, Google Analytics, Meta Pixel, session-replay, or keystroke-recording integration.
 - Local fishing spots, trip records, gear settings and trip photos are stored in the user's browser unless the user explicitly shares information through Community or an external provider.
 - AI fish scanning is disabled; no external fish-recognition provider receives trip photos.
-- A scan image remains temporary in page memory unless the user separately chooses to attach it to a trip.
-- AI fish scanning is disabled; no Fishial API secret is used by the app.
 - Community posts and comments are queued for human moderation. Pending community media is private.
 - Admin authorization uses a server-managed `app_metadata.role`, a separate passphrase gate, short-lived server-issued session tokens, and rate-limited failed login attempts. Do not move authorization roles into user-editable metadata.
 - There is no ZeroAngler newsletter, bulk marketing email, or direct card-payment checkout in the current app.
