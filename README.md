@@ -2,7 +2,7 @@
 
 **Fishing forecasts, trip planning and personal fishing intelligence.**
 
-ZeroAngler is a local-first fishing website with a compact bottom navigation dock and a dedicated footer for product information. It combines weather, marine conditions, modeled tides, solunar windows, saved fishing spots, trip records and gear guidance. The product is Philippines-first, designed for public use, with international expansion planned.
+ZeroAngler is an installable, local-first fishing website with a compact bottom navigation dock and a dedicated footer for product information. It combines weather, marine conditions, modeled tides, solunar windows, saved fishing spots, trip records and gear guidance. The product is Philippines-first, designed for public use, with international expansion planned.
 
 ## Brand assets
 
@@ -30,7 +30,7 @@ The supplied prototype includes:
 - Local trip journal, photo compression, sample-aware personal fishing intelligence, catch/zero-catch comparisons and JSON backup/restore.
 - Content-shaped skeleton loading for forecast and trip journal views, matched to the responsive dashboard grid.
 - Branded fish-wordmark header and compact mobile controls for smaller screens.
-- Responsive browser-only website with generated square brand icons and a 1200×630 share-preview image built from the full fish wordmark.
+- Installable PWA shell with generated square app icons and a 1200×630 share-preview image built from the full fish wordmark.
 - Supabase-backed community with an X-inspired chronological timeline, user profiles, expandable replies, pending posts/comments, reporting and admin moderation. Content is not public until approved.
 - Trips use manual fish identification and optional locally stored catch photos; external AI recognition is disabled.
 - Protected Admin workspace for Community moderation. Affiliate product administration is dormant while the Shop is paused.
@@ -51,11 +51,11 @@ python3 -m http.server -d dist 8080
 node tests/core.test.js
 ```
 
-The `main` branch deploy workflow builds and publishes `dist/` to GitHub Pages after validation. ZeroAngler is intentionally a browser website, not an installable app: there is no install prompt, web-app manifest or service worker. Any previously registered ZeroAngler service worker is unregistered when the updated site loads. No cookie banner is used: the prototype does not set advertising or analytics cookies; it stores app settings and fishing records locally in the browser. Deploy the contents of `dist/` to another HTTPS static host if using a different host. HTTPS is required for geolocation. Do not edit generated `dist/index.html` directly; edit `src/` and rebuild.
+The `main` branch deploy workflow builds and publishes `dist/` to GitHub Pages after validation. ZeroAngler is a website that can optionally be added to a device's home screen as an app-like PWA. A first-visit install prompt appears with a 14-day dismissal cooldown, and **Install ZeroAngler** in the footer reopens the install dialog at any time. Supported browsers can show their native install prompt; iOS Safari users can use Share → Add to Home Screen. No cookie banner is used: the prototype does not set advertising or analytics cookies; it stores app settings and fishing records locally in the browser. Deploy the contents of `dist/` to another HTTPS static host if using a different host. HTTPS is required for geolocation. Do not edit generated `dist/index.html` directly; edit `src/` and rebuild.
 
 ## SEO and AI search readiness
 
-The production build includes a canonical URL, search description, social sharing metadata, WebSite structured data, a crawlable HTML introduction, `robots.txt`, an XML sitemap and an informational `llms.txt`. These help search engines and AI-assisted discovery systems understand the public product, but do not guarantee indexing, rankings or citations. Private fishing spots, trip records and pending community content are not published in the sitemap or AI context file.
+The production build includes a canonical URL, search description, social sharing metadata, WebApplication structured data, a crawlable HTML introduction, `robots.txt`, an XML sitemap and an informational `llms.txt`. These help search engines and AI-assisted discovery systems understand the public product, but do not guarantee indexing, rankings or citations. Private fishing spots, trip records and pending community content are not published in the sitemap or AI context file.
 
 Submit the sitemap to [Google Search Console](https://search.google.com/search-console) and [Bing Webmaster Tools](https://www.bing.com/webmasters/) after deployment. See [docs/SEO_SECURITY_AUDIT.md](docs/SEO_SECURITY_AUDIT.md) for the verification checklist, [docs/PRODUCTION_HARDENING.md](docs/PRODUCTION_HARDENING.md) for the current production security register and owner actions, and [SECURITY.md](SECURITY.md) for responsible disclosure and security boundaries.
 
@@ -64,7 +64,7 @@ GitHub Pages does not enforce arbitrary security headers from repository files. 
 ## Repository layout
 
 ```text
-src/          Website source, styles and fishing calculations
+src/          Website source, styles, calculations and PWA shell
 tests/        Core and browser end-to-end tests
 docs/         Product plan, research, architecture and legal planning
 dist/         Generated deployable assets
@@ -88,7 +88,7 @@ See [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md), [docs/FISH_ACTIVITY_RESEARCH.m
 - The planning score and tackle advice are heuristics, not validated catch probabilities.
 - There is no cloud sync or account system in the prototype; records remain in the browser.
 - Weather/marine API terms, map-tile terms and merchant affiliate terms must be checked before monetized public operation. Open-Meteo's free access is non-commercial.
-- A browser website cannot guarantee background GPS, emergency delivery or navigation-grade accuracy.
+- A PWA cannot guarantee background GPS, emergency delivery or navigation-grade accuracy.
 
 ## Fish Scan
 
