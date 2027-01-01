@@ -46,9 +46,8 @@ with sync_playwright() as p:
     assert pg.input_value('#tripForm [name=count]') == ''
     assert pg.input_value('#tripForm [name=method]') == ''
     assert pg.input_value('#tripForm [name=approach]') == ''
-    assert not pg.is_checked('#fishScanConsent'), 'Fish Scan consent must start unchecked'
-    pg.click('[data-scan-fish]')
-    assert 'Please confirm' in pg.locator('#fishScanResult').inner_text(), 'Fish Scan must require explicit consent'
+    assert pg.locator('#fishScanConsent').count() == 0, 'AI fish scanning must be removed in free-only mode'
+    assert pg.locator('[data-scan-fish]').count() == 0, 'No external recognition upload control may remain'
     pg.select_option('#tripForm [name=method]', 'spinning')
     pg.select_option('#tripForm [name=approach]', 'lure')
     pg.fill('[name=notes]', 'Keep these typed notes when I save a spot.')
