@@ -25,7 +25,7 @@ with sync_playwright() as p:
         raise AssertionError('Forecast startup failed. view='+pg.locator('#view').inner_text()+'; errors='+repr(errors)+'; failed_requests='+repr(failed_requests)) from ex
     assert all(int(v) > int(time.time()*1000) for v in pg.locator('.windows li[data-window-start]').evaluate_all('(els)=>els.map(e=>e.dataset.windowStart)')), 'Today must not recommend windows that have already started'
     assert pg.locator('.brand-row #themeToggle').is_visible(); assert pg.locator('.place #themeToggle').count() == 0; pg.click('#themeToggle'); pg.wait_for_function("document.documentElement.dataset.theme === 'light'"); assert pg.locator('#themeWave').count() == 1; assert pg.locator('#installApp').count() == 0; assert pg.locator('#installDlg').count() == 1; assert pg.locator('#footerInstall').is_visible(); pg.click('#footerInstall'); pg.wait_for_selector('#installDlg[open]'); assert pg.locator('#installConfirm').inner_text() == 'Install browser app'; pg.click('[data-act=installClose]'); pg.wait_for_function("!document.querySelector('#installDlg').open")
-    pg.click('header [data-act=loc]'); pg.wait_for_selector('#locDlg[open]'); box=pg.locator('#locDlg').bounding_box(); assert abs((box['y']+box['height']/2)-422) < 80; pg.click('[data-act=close]'); pg.locator('[data-act=map]').scroll_into_view_if_needed(); pg.click('[data-act=map]'); pg.wait_for_selector('#mapDlg[open]'); assert pg.locator('[data-act=mapCenter]').is_visible(); assert not pg.locator('#map').evaluate('(e)=>e.hidden'); pg.click('[data-act=mapClose]'); pg.click('header [data-act=loc]'); pg.wait_for_selector('#locDlg[open]'); pg.click('[data-act=close]'); pg.locator('[data-act=map]').scroll_into_view_if_needed(); pg.click('[data-act=map]'); pg.wait_for_selector('#mapDlg[open]'); assert not pg.locator('#map').evaluate('(e)=>e.hidden'); pg.click('[data-act=mapClose]'); pg.click('[data-tab=community]'); pg.wait_for_selector('.community-hero'); assert 'Good catches' in pg.locator('.community-hero').inner_text(); assert pg.locator('[data-auth=signup]').inner_text() == 'Create account'; assert pg.locator('[data-auth=signup]').evaluate('(e)=>getComputedStyle(e).color') != pg.locator('[data-auth=signup]').evaluate('(e)=>getComputedStyle(e).backgroundColor'); assert pg.locator('[data-home]').is_visible(); assert pg.locator('[data-home] svg').count() == 1; assert pg.locator('footer .copyright').inner_text().startswith('© 2026'); assert pg.locator('[data-tab=community] .nav-label').inner_text() == 'Community'; pg.click('[data-home]'); pg.wait_for_selector('.score'); pg.screenshot(path=shots/'1-forecast.png')
+    pg.click('header [data-act=loc]'); pg.wait_for_selector('#locDlg[open]'); box=pg.locator('#locDlg').bounding_box(); assert abs((box['y']+box['height']/2)-422) < 80; pg.click('[data-act=close]'); pg.locator('[data-act=map]').scroll_into_view_if_needed(); pg.click('[data-act=map]'); pg.wait_for_selector('#mapDlg[open]'); assert pg.locator('[data-act=mapCenter]').is_visible(); assert not pg.locator('#map').evaluate('(e)=>e.hidden'); pg.click('[data-act=mapClose]'); pg.click('header [data-act=loc]'); pg.wait_for_selector('#locDlg[open]'); pg.click('[data-act=close]'); pg.locator('[data-act=map]').scroll_into_view_if_needed(); pg.click('[data-act=map]'); pg.wait_for_selector('#mapDlg[open]'); assert not pg.locator('#map').evaluate('(e)=>e.hidden'); pg.click('[data-act=mapClose]'); pg.click('[data-tab=community]'); pg.wait_for_selector('.community-hero'); assert 'Good catches' in pg.locator('.community-hero').inner_text(); assert pg.locator('[data-auth=signup]').inner_text() == 'Create account'; assert pg.locator('[data-auth=signup]').evaluate('(e)=>getComputedStyle(e).color') != pg.locator('[data-auth=signup]').evaluate('(e)=>getComputedStyle(e).backgroundColor'); assert pg.locator('[data-home]').is_visible(); assert pg.locator('[data-home] svg').count() == 1; assert pg.locator('footer .copyright').inner_text().startswith('© 2026'); assert pg.locator('[data-tab=community] .nav-label').inner_text() == 'Community'; assert pg.locator('[data-tab=shop] .nav-label').inner_text() == 'Shop'; pg.click('[data-tab=shop]'); pg.wait_for_selector('.shop-hero'); assert 'Gear up for your next cast.' in pg.locator('.shop-hero').inner_text(); assert pg.locator('.shop-category').count() == 6; assert pg.locator('[data-tab=shop]').get_attribute('aria-current') == 'page'; pg.click('[data-home]'); pg.wait_for_selector('.score'); pg.click('[data-home]'); pg.wait_for_selector('.score'); pg.screenshot(path=shots/'1-forecast.png')
     pg.locator('h2:text("Tide")').scroll_into_view_if_needed(); pg.evaluate("scrollBy(0,500)"); pg.screenshot(path=shots/'x-tide.png')
     pg.screenshot(path=shots/'x-full.png', full_page=True)
     assert pg.evaluate('document.documentElement.scrollWidth') <= 390, 'horizontal overflow'
@@ -53,11 +53,11 @@ with sync_playwright() as p:
     pg.wait_for_selector('text=From 5 trips'); assert pg.locator('img[src=x]').count() == 0
     pg.screenshot(path=shots/'3-trips.png')
     pg.reload(); pg.wait_for_selector('.score'); pg.click('[data-tab=trips]'); pg.wait_for_selector('[data-del]'); assert pg.locator('[data-del]').count() == 5
-    pg.click('[data-tab=forecast]')
+    pg.click('[data-home]')
     pg.wait_for_selector('.panel-rig')
     assert 'Add your rod maximum lure weight' in pg.locator('.panel-rig').inner_text()
     assert 'Your rod: ,' not in pg.locator('.panel-rig').inner_text()
-    pg.click('[data-tab=forecast]')
+    pg.click('[data-home]')
     pg.click('header [data-act=loc]')
     pg.click('#locDlg [data-act=close]')
     pg.wait_for_selector('#locDlg', state='hidden')
@@ -107,7 +107,7 @@ with sync_playwright() as p:
     assert len(json.loads(pathlib.Path(d.value.path()).read_text())['trips']) == 5
     # offline: cached forecast
     pg.unroute('**/*'); pg.route('**/*', lambda r: r.continue_() if r.request.url.startswith('file:') else r.abort())
-    pg.click('[data-tab=forecast]'); pg.reload(); pg.wait_for_selector('text=No connection'); 
+    pg.click('[data-home]'); pg.reload(); pg.wait_for_selector('text=No connection'); 
     # dark
     pg.emulate_media(color_scheme='dark'); pg.screenshot(path=shots/'2-dark.png')
     # Desktop responsive layout: community auth split, trip bento and gear guide.
