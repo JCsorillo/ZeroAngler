@@ -46,31 +46,13 @@ Relevant references:
 
 COPPA is not a blanket rule that every website must ban every user under 13; its application depends on whether a service is child-directed or has actual knowledge that it collects personal information from children under 13. GDPR child-consent ages also vary by EU Member State between 13 and 16 where Article 8 applies. Do not copy one country's age threshold into a global policy without legal analysis.
 
-## 3. Fish Scan provider disclosure and controls
+## 3. AI fish identification
 
-Fish Scan sends the selected, processed JPEG to Fishial.AI through the `zeroangler-fish-identify` Supabase Edge Function only after the user checks the consent box for that scan.
+AI fish identification is disabled in the free-only release. The public app does not send trip photos to Fishial.AI or another recognition provider. The deployed Edge Function returns HTTP 410 and does not call an external AI API.
 
-- Client-side image re-encoding removes embedded EXIF/GPS metadata.
-- The Edge Function accepts only the ZeroAngler GitHub Pages origin, checks the public app key and per-scan consent header, validates JPEG content and limits the request body to 5 MB.
-- The Edge Function applies a database-backed limit of eight scans per hashed source IP per rolling hour. The private rate-limit table stores a SHA-256 hash rather than the raw IP and removes rows older than 24 hours during subsequent scan requests. This hash is pseudonymous personal data, not anonymized data, and should be handled accordingly. The function fails closed if the quota service is unavailable.
-- The Edge Function does not intentionally log image bytes, credentials or provider tokens.
-- Fishial's API documentation says an image may be added to an upload folder configured for the API key. Review the provider account's upload/retention settings and terms before enabling credentials.
-- Never send the user's fishing coordinates to the recognition API.
-- Do not send images containing people, faces, identity documents, registration numbers or unrelated personal information.
-- AI output is only a suggestion. It must not be presented as authoritative species identification, edibility advice, a legal size/season determination, or permission to retain a catch.
+Anglers enter a species manually or use “Unknown”. Optional trip photos remain in the browser's local trip journal unless separately shared through Community.
 
-Fishial API references:
-- https://docs.fishial.ai/api/api_reference
-- https://docs.fishial.ai/api/api_tutorial
-
-### Secrets required to activate recognition
-In Supabase Dashboard → Project `nvtlofdxzqrhzhvuetlr` → Edge Function Secrets, set:
-- `FISHIAL_CLIENT_ID`
-- `FISHIAL_CLIENT_SECRET`
-
-Do not put these values in GitHub or this document. The Edge Function is deployed, but recognition returns a safe configuration-unavailable response until both secrets are present. The key must be configured with an upload/retention policy acceptable to ZeroAngler before the feature is enabled for general users.
-
-The current Edge Function uses a durable database-backed quota RPC and a private rate-limit table. It hashes the source IP before storage and retains the hash for up to 24 hours. This is a limited abuse-control measure, not identity verification or a complete bot defense. Before broad public launch, assess whether CAPTCHA/anti-automation controls or gateway-level quotas are warranted, and monitor provider quotas without logging personal image content.
+No Fishial API credentials are required. Do not configure or add Fishial credentials to the Supabase project.
 
 ## 4. Email, forms and account flows
 
@@ -106,7 +88,7 @@ The current About page contains a concise operational privacy summary and safety
 Before a broad public launch, publish reviewed legal pages that accurately state:
 - the controller/operator's legal identity and privacy contact details;
 - categories of personal data, purposes and lawful bases;
-- recipients/processors and international data transfers (including Supabase, Fishial when enabled, Open-Meteo, map tiles and any other active provider);
+- recipients/processors and international data transfers (including Supabase, Open-Meteo, map tiles and any other active provider);
 - retention periods or criteria for determining them;
 - data-subject rights and how to exercise them;
 - security incident/breach contact and complaint route;
@@ -134,11 +116,10 @@ Apply these principles when polishing interactions, not as gratuitous animation:
 - [ ] Decide the intended age range and implement proportionate age assurance / guardian flows if required.
 - [ ] Confirm Supabase Auth email confirmation, CAPTCHA and rate limits.
 - [ ] Confirm RLS policies, Storage policies, admin roles and backup/restore behavior.
-- [ ] Configure Fishial secrets only after provider retention and terms are reviewed.
-- [ ] Add durable Fish Scan abuse controls before broad exposure.
+- [x] Disable external AI fish recognition in the free-only release.
 - [ ] Publish complete, counsel-reviewed Privacy Notice and Terms with real contact details.
-- [ ] Confirm Open-Meteo commercial licensing before monetized use.
-- [ ] Verify all affiliate program terms, disclosures, product assets and prices.
+- [ ] Keep Open-Meteo use non-commercial unless a commercial licence is obtained.
+- [ ] Keep affiliate links disabled until commercial-use licensing and affiliate terms are reviewed., product assets and prices.
 - [ ] Keep direct checkout disabled until the merchant/legal/payment work is completed.
 - [ ] Run accessibility, responsive, security and end-to-end tests on mobile and desktop.
 
