@@ -142,6 +142,7 @@
     store.set('gear', gear);
   }
   let depth = store.get('depth', '');
+  let waterType = store.get('waterType', 'saltwater');
   let data = null, dayIx = 0, loadSeq = 0, msg = '', loadingForecast = false;
 
   const spotNear = p => spots.find(s => Z.km(s, p) <= 1);
@@ -263,7 +264,10 @@
                         : d.hours.find(h => h.t === (d.windows[0] || {}).start) || allDayHours[12] || allDayHours[0];
     const stg = md.hasTide ? Z.stage(md.exts, ref.t + Z.HOUR / 2, off) : null;
     const gearCheckReady = Number.isFinite(+gear.rodMax) && +gear.rodMax > 0 && gear.lureG !== '' && Number.isFinite(+gear.lureG) && +gear.lureG >= 0;
-    const tip = Z.rigTip({ depth, wind: ref.wind, gust: ref.gust, moving: stg === 'rising' || stg === 'falling', rodMax: gearCheckReady ? +gear.rodMax : Infinity, lureG: gearCheckReady ? +gear.lureG : 0 });
+    const sunrise = d.sun[0], sunset = d.sun[1];
+    const night = !sunrise || !sunset || ref.t < sunrise || ref.t > sunset;
+    const lowLight = night || (sunrise && ref.t < sunrise + 60 * 60e3) || (sunset && ref.t > sunset - 60 * 60e3);
+    const tip = Z.lureGuide({ depth, wind: ref.wind, gust: ref.gust, moving: stg === 'rising' || stg === 'falling', rodMax: gearCheckReady ? +gear.rodMax : Infinity, lureG: gearCheckReady ? +gear.lureG : 0, night, lowLight, rain: ref.rain >= 45, wave: ref.wave, waterType, code: ref.code });
     const far = data.model && md.hasTide ? Z.km(place, data.model) : 0;
     let out = msg ? `<p class="warn" role="status">${esc(msg)}</p>` : '';
     out += `<div class="days">${keys.map((k, i) => { const t = md.hours.find(h => dayKey(h.t) === k).t; return `<button data-day="${i}" aria-pressed="${i === dayIx}">${k === today ? 'Today' : fmt(t, { weekday: 'short' })}<span>${fmt(t, { month: 'short', day: 'numeric' })}</span></button>`; }).join('')}</div>`;
@@ -286,11 +290,20 @@
         <div class="row"><button data-obs="high">It was high tide</button><button data-obs="low">It was low tide</button></div>
         ${obs().length ? '<button data-act="undoObs">Remove last observation</button>' : ''}<p id="obsMsg" class="muted" role="status"></p>`;
     } else out += '<p>No tide data here. This looks inland or the tide service did not answer. Weather and moon times still work.</p>';
-    out += `</section><section class="panel-rig"><h2>What to tie on</h2><label>Water depth where you cast<select id="depth"><option value=""${depth ? '' : ' selected'} disabled>Choose depth</option>${[['shallow', 'Under 2 m'], ['mid', '2 to 5 m'], ['deep', 'Over 5 m']].map(([v, n]) => `<option value="${v}"${v === depth ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
-      <p class="tip">Start with a <b>${tip.jig} g jig head</b> and a paddle tail (about ${tip.total} g total).</p>
-      <p class="muted">For ${isToday ? 'now' : clock(ref.t)}: ${tip.why.join(', ')}, wind ${Math.round(ref.wind)} km/h.</p>
+    out += `</section><section class="panel-rig"><h2>What to tie on</h2>
+      <label>Fishing water<select id="waterType"><option value="saltwater"${waterType === 'saltwater' ? ' selected' : ''}>Saltwater / coast</option><option value="freshwater"${waterType === 'freshwater' ? ' selected' : ''}>Freshwater / river</option></select></label>
+      <label>Water depth where you cast<select id="depth"><option value=""${depth ? '' : ' selected'} disabled>Choose depth</option>${[['shallow', 'Under 2 m'], ['mid', '2 to 5 m'], ['deep', 'Over 5 m']].map(([v, n]) => `<option value="${v}"${v === depth ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
+      <p class="tip"><b>${esc(tip.title)}</b><br>${esc(tip.rig)}</p>
+      <p>${esc(tip.reason)}</p>
+      <p class="muted">For ${isToday ? 'now' : clock(ref.t)}: ${tip.why.join(', ')}, wind ${Math.round(ref.wind)} km/h${ref.rain >= 45 ? ', rain likely' : ''}${Number.isFinite(ref.wave) ? ', waves ' + ref.wave.toFixed(1) + ' m' : ''}.</p>
+      <p class="muted"><b>Other options:</b> ${tip.alternatives.map(esc).join(' · ')}</p>
+      ${tip.jig ? `<p class="muted">If using a paddle-tail soft bait: try a ${tip.jig} g jig head; estimated combined weight with your typical soft bait is ${tip.total} g.</p>` : ''}
       ${gearCheckReady ? `<p class="muted">Your rod: ${esc(gear.rod || 'Not specified')}, rated up to ${esc(gear.rodMax)} g. ${tip.capped ? 'Suggested jig weight reduced to stay within your rod rating.' : ''}</p>` : '<p class="muted">Add your rod maximum lure weight and typical lure weight in Gear to enable setup compatibility checks.</p>'}
-      ${gearCheckReady && tip.over ? '<p class="warn">Even the lightest suggested jig head with this lure is over your rod rating. Choose a lighter lure or review your rod rating.</p>' : ''}${tip.windy ? '<p class="warn">Very windy. Casting will be hard and rocks or boats may be unsafe.</p>' : ''}</section>`;
+      ${gearCheckReady && tip.over ? '<p class="warn">The estimated jig and soft bait weight is above your rod rating. Choose a lighter setup or review your rod rating.</p>' : ''}
+      ${tip.rough ? '<p class="warn">Conditions may be unsafe. Avoid exposed rocks, strong currents and breaking waves; check official marine advisories before fishing.</p>' : tip.windy ? '<p class="warn">Strong wind can make casting difficult. Reassess your position and avoid exposed rocks or boats.</p>' : ''}
+      <details class="live-bait"><summary>Optional live-bait ideas for this water type</summary><ul>${tip.bait.map(b => `<li><b>${esc(b.name)}</b><span>${esc(b.tip)}</span></li>`).join('')}</ul><p class="muted">Use only legal bait species and locally permitted collection methods. Keep bait alive in suitable water and handle hooks carefully.</p></details>
+      <p class="muted">These are condition-based starting suggestions, not guaranteed catches. Fish activity, local species and water clarity can change the best choice.</p>
+    </section>`;
     out += `<section class="panel-activity"><h2>Activity by hour</h2><div class="bars">${d.allHours.map(h => `<i class="${h.rough ? 'bad' : h.score >= 55 ? 'hi' : ''}${isToday && h.t + Z.HOUR <= Date.now() ? ' past' : ''}" style="height:${h.score}%" title="${clock(h.t)}: ${h.score}"></i>`).join('')}</div><div class="axis"><span>12 am</span><span>6 am</span><span>12 pm</span><span>6 pm</span><span>12 am</span></div>
       <h3>Moon and sun</h3><p>${moon.name}, ${moon.lit}% lit. Sunrise ${d.sun[0] ? clock(d.sun[0]) : 'none'}, sunset ${d.sun[1] ? clock(d.sun[1]) : 'none'}.</p>
       <table>${d.periods.map(p => `<tr><th>${p.kind === 'major' ? 'Major' : 'Minor'}</th><td>${clock(p.start)} to ${clock(p.end)}</td><td>${p.why}</td></tr>`).join('')}</table></section>`;
@@ -1059,6 +1072,7 @@
     const el = e.target;
     if(el.id==='shopSearch'||el.id==='shopCategory')filterShopProducts();
     if (el.id === 'depth') { depth = el.value; store.set('depth', depth); render(); }
+    if (el.id === 'waterType') { waterType = el.value; store.set('waterType', waterType); render(); }
     if (el.name === 'reelType' && el.form?.id === 'gearForm') { gear = { ...gear, ...Object.fromEntries(new FormData(el.form)), reelType: el.value }; render(); }
     if (el.id === 'import' && el.files[0]) {
       try {
