@@ -33,8 +33,8 @@ Do not add these to GitHub. Supabase Edge Functions read them server-side. The c
 
 ## Known limitations / launch conditions
 
-- The current rate limiter is in-memory and can reset when an Edge Function instance restarts or scale-out occurs. Add a durable shared limiter or gateway-level quota before broad public use.
-- Add anti-automation protection if public abuse is observed; do not collect unnecessary personal data just to rate-limit.
+- The public endpoint still uses a public app key and a consent header, which are not user authentication. The database-backed IP quota is an abuse control, not identity verification; assess CAPTCHA/anti-automation before high-volume launch.
+- The provider recognition POST is not automatically retried to avoid duplicate image uploads. The UI should show a clear retry action after a failure.
 - Do not send photos containing people, faces, documents, boat registration numbers or other identifying details.
 - Fishial suggestions are not authoritative species determinations. They must not be used as legal advice on minimum size, closed seasons, protected species, possession limits, edibility or food safety.
 - If Fishial credentials are absent or invalid, the app should show an unavailable message and allow manual species entry. Never silently fall back to another image-recognition provider.
@@ -45,3 +45,7 @@ Do not add these to GitHub. Supabase Edge Functions read them server-side. The c
 - API reference: https://docs.fishial.ai/api/api_reference
 - API tutorial: https://docs.fishial.ai/api/api_tutorial
 - Developer portal: https://portal.fishial.ai/
+
+## Operational hardening
+
+See [Production hardening register](PRODUCTION_HARDENING.md) for timeout, upload, logging, backup, staging, authentication, and release-check status. The deployed quota is database-backed, not in-memory. Supabase logs can be searched by function and status; do not log image bytes, tokens, raw IP addresses or fishing coordinates.
