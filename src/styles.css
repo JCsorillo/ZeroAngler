@@ -978,3 +978,76 @@ body.admin-route #view{margin-inline:auto}
 .data-management-status:empty{display:none}
 @media(max-width:620px){.data-section-heading{align-items:flex-start;flex-direction:column;gap:6px}.data-section-heading>p{max-width:none}.data-management-grid{grid-template-columns:minmax(0,1fr)}.data-delete-card{grid-column:auto}.data-action-card{min-height:82px;padding:13px}.data-action-icon{width:38px;height:38px}}
 @media(prefers-reduced-motion:reduce){.data-action-card{transition:none}.data-action-card:hover{transform:none}}
+
+/* Refined account data panel: consistent action rows and responsive stacking */
+.data-management-section{
+  gap:16px;
+  padding:clamp(17px,3vw,24px);
+}
+.data-section-heading{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-items:start;
+  gap:6px;
+}
+.data-section-heading h2{margin:0}
+.data-section-heading>p{
+  max-width:52ch;
+  margin:0;
+  font-size:.88rem;
+  line-height:1.5;
+}
+.data-management-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  align-items:stretch;
+}
+.data-action-card{
+  display:grid;
+  grid-template-columns:42px minmax(0,1fr) auto;
+  align-items:center;
+  gap:12px;
+  min-height:88px;
+  padding:14px;
+  border-radius:14px;
+  background:var(--raise);
+}
+.data-action-copy{min-width:0;overflow-wrap:anywhere}
+.data-action-copy strong{font-size:.96rem;line-height:1.25}
+.data-action-copy small{font-size:.78rem;line-height:1.4}
+.data-action-arrow{align-self:center}
+.data-restore-card{min-width:0}
+.data-restore-card input{
+  display:block!important;
+  position:absolute!important;
+  inset:auto auto 10px 14px!important;
+  width:1px!important;
+  height:1px!important;
+  padding:0!important;
+  margin:0!important;
+  opacity:0!important;
+  overflow:hidden!important;
+  clip-path:inset(50%)!important;
+  white-space:nowrap!important;
+}
+.data-restore-card .data-action-copy strong,
+.data-restore-card .data-action-copy small{pointer-events:none}
+.data-delete-card{
+  grid-column:1/-1;
+  min-height:78px;
+  background:color-mix(in srgb,#c75a50 3%,var(--raise));
+}
+.data-management-status{padding-top:2px}
+@media(max-width:760px){
+  .data-management-section{gap:14px}
+  .data-management-grid{grid-template-columns:minmax(0,1fr);gap:9px}
+  .data-action-card{min-height:78px;padding:12px 13px}
+  .data-delete-card{grid-column:auto;margin-top:2px}
+}
+@media(max-width:380px){
+  .data-action-card{grid-template-columns:36px minmax(0,1fr) auto;gap:10px}
+  .data-action-icon{width:36px;height:36px;border-radius:11px;font-size:1.2rem}
+  .data-action-copy strong{font-size:.91rem}
+  .data-action-copy small{font-size:.73rem}
+}
