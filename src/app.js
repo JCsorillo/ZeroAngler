@@ -221,7 +221,7 @@
       out += `<p class="warn"><b>Rough conditions this day.</b> Forecast warning hours include ${times}${warningHours.length > 4 ? ' and more' : ''}. Peak wind gusts are around ${clock(peak.t)} (${Math.round(peak.gust)} km/h).${waveText} Check PAGASA marine forecasts before you go.</p>`;
     }
     out += `<section class="panel-score"><div class="score"><span class="num">${d.score}</span><div><strong>${Z.verdict(d.score)}</strong><div class="muted">Planning score out of 100, not a chance of catching</div></div></div>
-      <ul class="windows">${d.windows.map(w => `<li><span>${clock(w.start)} to ${clock(w.end)}</span><span>${w.score}</span></li>`).join('') || '<li>No safe window this day.</li>'}</ul></section>`;
+      <ul class="windows">${d.windows.map(w => `<li data-window-start="${w.start}" data-window-end="${w.end}"><span>${clock(w.start)} to ${clock(w.end)}</span><span>${w.score}</span></li>`).join('') || '<li>No safe window this day.</li>'}</ul></section>`;
     out += '<section class="panel-tide"><h2>Tide</h2>';
     if (md.hasTide) {
       out += tideSvg(d) + `<div class="tides">${d.exts.map(e => `<div><b>${e.type === 'high' ? 'High' : 'Low'} ${clock(e.t)}</b><span class="muted">${e.h.toFixed(2)} m</span></div>`).join('')}</div>
