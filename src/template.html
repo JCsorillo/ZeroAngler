@@ -55,7 +55,7 @@
 }
 </script>
 <style>/*CSS*/</style>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(registrations=>registrations.forEach(registration=>registration.unregister())).catch(()=>{});}</script>
+<script>if('serviceWorker' in navigator && location.protocol === 'https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{}));}</script>
 </head>
 <body>
 <header><div class="wrap"><div class="brand-row"><h1><img class="brand-logo" src="zeroangler-logo.svg" alt="ZeroAngler"></h1><button id="themeToggle" type="button" aria-label="Change color theme">◐</button></div>
