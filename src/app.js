@@ -1,7 +1,7 @@
 /* ZeroAngler UI */
 (function () {
   'use strict';
-  const Z = window.ZA, VERSION = '1.4.4';
+  const Z = window.ZA, VERSION = '1.4.5';
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -149,11 +149,12 @@
     const s = window.SunCalc.getTimes(new Date(start + 12 * Z.HOUR), place.lat, place.lon);
     const sun = [s.sunrise.getTime(), s.sunset.getTime()].filter(Number.isFinite);
     const height = t => md.hasTide ? Z.heightAt(md.times, md.heights, t, off) : null;
-    const scoreable = key === dayKey(Date.now()) ? hours.filter(h => h.t + Z.HOUR > Date.now()) : hours;
+    // For today, only score hours that have not started yet. Do not advertise a partly elapsed session as a future best time.
+    const scoreable = key === dayKey(Date.now()) ? hours.filter(h => h.t > Date.now()) : hours;
     const scored = Z.scoreHours(scoreable, { periods, sun, height });
     const windows = Z.bestWindows(scored, 3, Date.now());
     const exts = md.exts.map(e => ({ ...e, t: e.t + off * 60e3 })).filter(e => e.t >= start && e.t < end);
-    return { start, end, hours: scored, periods, sun, windows, exts, height, score: Z.dayScore(windows) };
+    return { start, end, hours: scored, periods, sun, windows, exts, height, score: Z.dayScore(windows, scored) };
   }
 
   /* ---------- forecast view ---------- */
@@ -537,7 +538,13 @@
     } catch { list.innerHTML = '<li>Search failed. Check your connection and try again.</li>'; }
   }
   let map = null, pin = null, userLocationMarker = null;
-  const addTag = (tag, attrs) => new Promise((res, rej) => { const e = Object.assign(document.createElement(tag), attrs, { onload: res, onerror: () => { e.remove(); rej(); } }); document.head.appendChild(e); });
+  const addTag = (tag, attrs) => new Promise((res, rej) => {
+    const e = document.createElement(tag); let settled = false;
+    const finish = (error) => { if (settled) return; settled = true; clearTimeout(timer); e.onload = e.onerror = null; if (error) { e.remove(); rej(error); } else res(e); };
+    const timer = setTimeout(() => finish(new Error('External resource timed out. Check your connection or content blocker.')), 12000);
+    Object.assign(e, attrs, { onload: () => finish(), onerror: () => finish(new Error('External resource could not be loaded. Check your connection or content blocker.')) });
+    document.head.appendChild(e);
+  });
   async function showMap() {
     $('#map').hidden = false;
     $('#mapDlg').showModal(); $('#mapStatus').textContent='Loading detailed map…';
