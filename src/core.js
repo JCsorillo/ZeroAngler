@@ -165,7 +165,7 @@
       reason = 'Low light can make a clear silhouette and a steady, controlled retrieve useful. Let fish activity and water depth guide the choice.';
       alternatives = ['Floating minnow', 'Paddle-tail soft plastic', 'Topwater popper only when surface activity is present'];
       why.push(night ? 'night conditions' : 'low-light period');
-    } else if (rain || (Number.isFinite(+code) && [雨=0].length===0)) {
+    } else if (rain) {
       title = 'Paddle-tail soft plastic or minnow';
       rig = 'Start with a paddle-tail soft bait or a minnow; adjust colour and retrieve to water clarity.';
       reason = 'Cloud, rain and changing visibility can affect how fish see a lure. This is a starting option, not a rule.';
