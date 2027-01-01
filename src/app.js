@@ -483,6 +483,21 @@
   async function moderateCommunity(type,id,status){if(!communityUser||communityUser.app_metadata?.role!=='admin')return;const c=communityDb(),table=type==='post'?'community_posts':type==='comment'?'community_comments':'community_reports',r=await c.from(table).update({status,reviewed_at:new Date().toISOString(),reviewed_by:communityUser.id}).eq('id',id);if(r.error){alert(r.error.message);return;}await c.from('community_moderation_log').insert({moderator_id:communityUser.id,target_type:type,target_id:id,action:type==='report'?'dismiss_report':status==='hidden'?'hide':status==='approved'?'approve':'reject'});render();}
   async function createCommunityPost(form){const c=communityDb(),fd=new FormData(form),file=fd.get('photo'),title=String(fd.get('title')||'').trim(),body=String(fd.get('body')||'').trim();if(title.length<4||title.length>120||!body||body.length>4000)throw new Error('Check the title and post text.');let image_path=null;if(file&&file.size){if(file.size>5*1024*1024||!['image/jpeg','image/png','image/webp'].includes(file.type))throw new Error('Choose JPG, PNG or WebP up to 5 MB.');const safeDataUrl=await shrink(file),safeBlob=await (await fetch(safeDataUrl)).blob();image_path=communityUser.id+'/'+crypto.randomUUID()+'.jpg';const u=await c.storage.from('community-media').upload(image_path,safeBlob,{contentType:'image/jpeg',upsert:false});if(u.error)throw u.error;}const r=await c.from('community_posts').insert({author_id:communityUser.id,title,body,category:fd.get('category'),image_path,status:'pending'});if(r.error)throw r.error;render();}
 
+  function shopView() {
+    const categories = [
+      ['Rods & reels','Spinning, baitcasting, fly and conventional setups','M4 4h2l2 12m0 0a2 2 0 1 0 4 0m-4 0h8m-8-4h10l2-6H7','01'],
+      ['Lines & leaders','Braid, mono, fluorocarbon and leader material','M5 5c5-4 9 4 14 0M5 10c5-4 9 4 14 0M5 15c5-4 9 4 14 0M5 20c5-4 9 4 14 0','02'],
+      ['Lures & bait','Soft plastics, hard baits, jigs and hooks','M4 12c3-7 13-7 16 0-3 7-13 7-16 0Zm8-4v8m-4-4h8','03'],
+      ['Terminal tackle','Weights, swivels, snaps, floats and rigs','M12 3v18m-6-14 12 10m0-10L6 17','04'],
+      ['Tools & accessories','Pliers, tackle storage, lights and essentials','M4 4l6 6m-2-8 4 4-4 4m6 6 6 6m-2-8 4 4-4 4','05'],
+      ['Apparel & safety','Sun protection, footwear and safety equipment','M8 4 12 6l4-2 5 4-2 5-2-1v10H7V12l-2 1-2-5 5-4Z','06']
+    ];
+    return '<section class="shop-hero"><p class="eyebrow">ZEROANGLER SHOP</p><h1>Gear up for your next cast.</h1><p class="muted">Explore fishing essentials and find equipment that matches your technique, target species and local conditions.</p><div class="shop-hero-actions"><button type="button" class="primary" data-tab="gear">Build my gear setup</button><span class="shop-status"><i></i> Product catalog being prepared</span></div></section>' +
+      '<section class="shop-categories"><div class="shop-section-head"><div><p class="eyebrow">BROWSE THE CATEGORIES</p><h2>Find your fishing essentials</h2></div><span class="muted">Coming soon</span></div><div class="shop-grid">' +
+      categories.map(([name,desc,path,num])=>'<article class="shop-category"><div class="shop-category-top"><span class="shop-category-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg></span><small>'+num+'</small></div><h3>'+name+'</h3><p>'+desc+'</p></article>').join('') +
+      '</div></section><section class="shop-note"><div><h2>Not sure what you need?</h2><p class="muted">Save your reel type, rod ratings and line details in Gear. We’ll use that information to make future product suggestions more relevant.</p></div><button type="button" data-tab="gear">Open Gear setup</button></section>';
+  }
+
   /* ---------- render ---------- */
   let tab = 'forecast', renderSeq = 0, splashDismissed = false;
   function hideLaunchSplash() {
@@ -497,7 +512,7 @@
     if (t === 'forecast' && loadingForecast) $('#view').innerHTML = forecastSkeleton();
     else if (t === 'trips') $('#view').innerHTML = tripsSkeleton();
     let html;
-    try { html = t === 'forecast' ? forecastView() : t === 'trips' ? await tripsView() : t === 'community' ? await communityView() : t === 'admin' ? await communityAdminView() : t === 'gear' ? gearView() : aboutView(); }
+    try { html = t === 'forecast' ? forecastView() : t === 'shop' ? shopView() : t === 'trips' ? await tripsView() : t === 'community' ? await communityView() : t === 'admin' ? await communityAdminView() : t === 'gear' ? gearView() : aboutView(); }
     catch (error) {
       if (t !== 'community' && t !== 'admin') throw error;
       html = '<section class="community-error"><h2>Community could not load</h2><p class="muted">'+esc(error?.message||'The Community service did not respond.')+'</p><button class="primary" type="button" data-community="retry">Retry Community</button></section>';
