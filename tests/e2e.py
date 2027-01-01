@@ -52,11 +52,19 @@ with sync_playwright() as p:
     pg.click('header [data-act=loc]'); pg.wait_for_selector('#locDlg[open]'); pg.fill('#spotName', 'Test saved spot'); pg.click('[data-act=save]')
     assert pg.locator('#tripForm [name=notes]').input_value() == 'Keep these typed notes when I save a spot.', 'saving a spot must not clear typed trip notes'
     pg.click('[data-act=close]')
+    pg.fill('#tripForm [name=when]', time.strftime('%Y-%m-%dT%H:%M', time.gmtime(time.time()+28800-300)))
     pg.select_option('#tripForm [name=method]', 'spinning')
     pg.select_option('#tripForm [name=approach]', 'lure')
     for i in range(5):
-        pg.fill('[name=count]', str(i%2)); pg.fill('[name=species]', '<img src=x onerror=alert(1)>' if i == 0 else 'Snapper'); pg.click('#tripForm button.primary')
-        pg.wait_for_function(f"document.querySelectorAll('[data-del]').length=={i+1}")
+        pg.fill('[name=count]', str(i%2)); pg.fill('[name=species]', '<img src=x onerror=alert(1)>' if i == 0 else 'Snapper')
+        validity = pg.locator('#tripForm').evaluate("(f)=>({valid:f.checkValidity(),invalid:[...f.elements].filter(e=>!e.checkValidity()).map(e=>({name:e.name,value:e.value,message:e.validationMessage}))})")
+        assert validity['valid'], 'trip form invalid before save: '+repr(validity)
+        pg.click('#tripForm button.primary')
+        try:
+            pg.wait_for_function(f"document.querySelectorAll('[data-del]').length=={i+1}", timeout=10000)
+        except Exception:
+            print('trip save diagnostic', {'count':pg.locator('#tripForm [name=count]').input_value() if pg.locator('#tripForm').count() else None,'method':pg.locator('#tripForm [name=method]').input_value() if pg.locator('#tripForm').count() else None,'approach':pg.locator('#tripForm [name=approach]').input_value() if pg.locator('#tripForm').count() else None,'when':pg.locator('#tripForm [name=when]').input_value() if pg.locator('#tripForm').count() else None,'msg':pg.locator('#tripMsg').inner_text() if pg.locator('#tripMsg').count() else 'form rerendered'})
+            raise
     pg.wait_for_selector('text=From 5 trips'); assert pg.locator('img[src=x]').count() == 0
     pg.screenshot(path=shots/'3-trips.png')
     pg.reload(); pg.wait_for_selector('.score'); pg.click('[data-tab=trips]'); pg.wait_for_selector('[data-del]'); assert pg.locator('[data-del]').count() == 5
