@@ -686,9 +686,10 @@
   }
 
   /* ---------- render ---------- */
-  const isAdminRoute = /(?:^|\/)admin\.html$/i.test(location.pathname);
+  const isAdminRoute = /(?:^|\\/)admin\\.html$/i.test(location.pathname);
+  if (isAdminRoute) document.body.classList.add('admin-route');
   let tab = isAdminRoute ? 'admin' : 'forecast', renderSeq = 0, splashDismissed = false;
-  function hideLaunchSplash() {
+    function hideLaunchSplash() {
     if (splashDismissed) return; splashDismissed = true;
     const splash = $('#launchSplash'); if (!splash) return;
     splash.classList.add('is-leaving');
@@ -749,7 +750,6 @@
     $('#placeName').textContent = place.name;
     $('#placeSub').textContent = place.lat.toFixed(3) + ', ' + place.lon.toFixed(3) + (spotNear(place) ? ' · saved' : '');
     document.querySelectorAll('nav button').forEach(b => (b.hasAttribute('data-home') ? (t === 'forecast' || t === 'about') : b.dataset.tab === t) ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
-    const adminNav = $('#adminNav'); if (adminNav) adminNav.hidden = !(communityUser && communityUser.app_metadata && communityUser.app_metadata.role === 'admin');
     if (t === 'admin') initAdminResize();\n    hideLaunchSplash();
   }
 
