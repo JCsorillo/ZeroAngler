@@ -183,6 +183,11 @@
     return { title, rig, reason, alternatives, why, jig, total, capped: jig < wanted, over: total > rodMax, windy: wind >= 30 || gust >= 40, rough, bait };
   }
 
+  /* Backward-compatible alias retained for existing tests and older app callers. */
+  function rigTip(args) {
+    return lureGuide({ ...args, night: false, lowLight: false, rain: false, wave: NaN, waterType: 'saltwater' });
+  }
+
   /* Personal fishing intelligence: descriptive associations, never causal claims. */
   function patterns(trips) {
     const usable = trips.filter(t => t && Number.isFinite(t.count) && t.count >= 0 && t.cond);
@@ -201,5 +206,5 @@
     return { n:usable.length, fish, zero:usable.filter(t=>t.count===0).length, withFish, successRate:usable.length?Math.round(100*withFish/usable.length):0, averageFish:usable.length?Math.round(10*fish/usable.length)/10:0, ...groups, comparisons };
   }
 
-  root.ZA = { HOUR, DAY, km, extremes, heightAt, observe, offsetOf, stage, solunar, moonInfo, scoreHours, bestWindows, dayScore, verdict, lureGuide, patterns };
+  root.ZA = { HOUR, DAY, km, extremes, heightAt, observe, offsetOf, stage, solunar, moonInfo, scoreHours, bestWindows, dayScore, verdict, lureGuide, rigTip, patterns };
 })(typeof window !== 'undefined' ? window : globalThis);
