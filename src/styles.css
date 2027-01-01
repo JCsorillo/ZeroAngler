@@ -701,3 +701,28 @@ header .brand-row #themeToggle svg{display:block;width:22px;height:22px}
 #view.view-gear>.weight-converter .row{align-items:start;max-width:720px}
 #view.view-gear>.weight-converter label{min-width:0;flex:1}
 @media(min-width:1280px){#view.view-gear>.weight-converter{grid-column:1/-1}}
+
+/* Shop landing page */
+#view.view-shop{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.85fr);align-items:start;gap:16px}
+.view-shop .shop-hero{grid-column:1/-1;background:linear-gradient(125deg,var(--deep),#0b6570 70%,#168b91);color:#f5ffff;border:1px solid #ffffff22;border-radius:22px;padding:clamp(22px,4vw,38px);box-shadow:var(--shadow)}
+.shop-hero .eyebrow,.shop-section-head .eyebrow{color:#a8dadd;letter-spacing:.16em;font-weight:800;font-size:.72rem}
+.shop-hero h1{font-size:clamp(2rem,4vw,3.1rem);line-height:1.08;margin:.35rem 0 .65rem;max-width:760px}
+.shop-hero>p:not(.eyebrow){max-width:690px;color:#d0e5e7;font-size:1.05rem}
+.shop-hero-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:20px}
+.shop-status{font-size:.85rem;color:#d0e5e7;display:inline-flex;align-items:center;gap:8px}
+.shop-status i{width:8px;height:8px;border-radius:50%;background:#f4c64e;box-shadow:0 0 0 4px #f4c64e25}
+.shop-categories{grid-column:1/-1;min-width:0}
+.shop-section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:4px 2px 14px}
+.shop-section-head h2{margin:.2rem 0 0}
+.shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.shop-category{min-width:0;border:1px solid var(--line);background:var(--paper);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.shop-category-top{display:flex;justify-content:space-between;align-items:center}
+.shop-category-top>small{font-weight:800;color:var(--soft);letter-spacing:.12em}
+.shop-category-icon{width:44px;height:44px;border-radius:14px;background:var(--wash);color:var(--teal);display:grid;place-items:center}
+.shop-category-icon svg{width:25px;height:25px}
+.shop-category h3{margin:15px 0 5px;font-size:1.08rem}
+.shop-category p{margin:0;color:var(--soft);font-size:.9rem;line-height:1.5}
+.shop-note{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:18px;border:1px solid var(--line);background:var(--paper);border-radius:18px;padding:20px}
+.shop-note h2{margin:0 0 5px;font-size:1.2rem}.shop-note p{margin:0;max-width:720px}
+@media(max-width:760px){#view.view-shop{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.shop-category{padding:14px}.shop-note{align-items:flex-start;flex-direction:column}}
+@media(max-width:420px){.shop-grid{grid-template-columns:1fr 1fr}.shop-category h3{font-size:.98rem}.shop-category p{font-size:.82rem}.shop-hero-actions{align-items:flex-start;flex-direction:column}.shop-section-head{align-items:flex-start;flex-direction:column}}
