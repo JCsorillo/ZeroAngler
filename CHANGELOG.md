@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5.7 — Fish Scan safeguards and interaction polish
+
+- Require fresh, per-scan photo consent in the browser and at the Edge Function boundary.
+- Re-encode scan images to strip embedded metadata and reject pathological image dimensions before canvas allocation.
+- Add a brief, accessible confirmation pulse and preserve manual species correction.
+- Add provider privacy, secret-management and safety documentation.
+
 ## 1.5.6 — photo moderation and hourly chart fixes
 
 - Community photos can no longer be deleted and re-uploaded under the same name after a post uses them (new Supabase migration, applied to the live project).
