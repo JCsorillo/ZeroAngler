@@ -46,6 +46,9 @@ with sync_playwright() as p:
     assert pg.input_value('#tripForm [name=count]') == ''
     assert pg.input_value('#tripForm [name=method]') == ''
     assert pg.input_value('#tripForm [name=approach]') == ''
+    assert not pg.is_checked('#fishScanConsent'), 'Fish Scan consent must start unchecked'
+    pg.click('[data-scan-fish]')
+    assert 'Please confirm' in pg.locator('#fishScanResult').inner_text(), 'Fish Scan must require explicit consent'
     pg.select_option('#tripForm [name=method]', 'spinning')
     pg.select_option('#tripForm [name=approach]', 'lure')
     pg.fill('[name=notes]', 'Keep these typed notes when I save a spot.')
@@ -62,7 +65,7 @@ with sync_playwright() as p:
         pg.fill('[name=count]', str(i%2)); pg.fill('[name=species]', '<img src=x onerror=alert(1)>' if i == 0 else 'Snapper')
         validity = pg.locator('#tripForm').evaluate("(f)=>({valid:f.checkValidity(),invalid:[...f.elements].filter(e=>!e.checkValidity()).map(e=>({name:e.name,value:e.value,message:e.validationMessage}))})")
         assert validity['valid'], 'trip form invalid before save: '+repr(validity)
-        pg.click('#tripForm button.primary')
+        pg.click('#tripForm button[type=submit]')
         try:
             pg.wait_for_function(f"document.querySelectorAll('[data-del]').length=={i+1}", timeout=10000)
         except Exception:
