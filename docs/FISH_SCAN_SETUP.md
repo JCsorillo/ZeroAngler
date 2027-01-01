@@ -26,7 +26,7 @@ Do not add these to GitHub. Supabase Edge Functions read them server-side. The c
 - Edge Function only accepts the production GitHub Pages origin.
 - The function requires the public app key and a specific per-scan consent header.
 - Only JPEG is accepted; the request body is capped at 5 MB.
-- Best-effort limit: eight scans per source IP per rolling hour in a warm function instance. This is not a durable distributed rate limiter.
+- Durable database-backed limit: eight scans per hashed source IP per rolling hour. The rate-limit table stores a one-way SHA-256 hash rather than the raw IP and purges entries older than 24 hours when new scans are processed. The function fails closed if the quota service is unavailable.
 - API credentials remain server-side; the browser never receives the Fishial secret.
 - No image bytes or API credentials are intentionally logged by the function.
 - A scan is not saved to the trip unless the angler separately selects “Attach scan photo to this trip”.
