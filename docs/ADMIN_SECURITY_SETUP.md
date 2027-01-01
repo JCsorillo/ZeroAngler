@@ -26,7 +26,9 @@ Do not paste the passphrase into GitHub, source files, issues, or chat. If the s
 - The admin passphrase session is stored in `sessionStorage`, not persistent local storage.
 - A server-issued random token expires after 8 hours and can be revoked with **Lock workspace**.
 - The database stores only a SHA-256 hash of the token, not the raw token.
-- Failed attempts are limited to 5 per client IP in a 15-minute window.
+- Failed attempts are limited to 5 per client fingerprint in a 15-minute window; the raw fingerprint source is not logged.
+- Stale login-attempt records older than 24 hours and expired sessions are pruned on login.
+- Database requests from the Edge Function have an 8-second timeout; timeout and persistence failures return readable generic errors without exposing database details.
 - Login responses are marked `no-store`.
 - Session and attempt tables have RLS enabled and deny `anon` and `authenticated` access; only the Edge Function's server-side key can access them.
 - The Supabase admin role check remains required after passphrase verification. A passphrase alone does not grant community or product permissions.
