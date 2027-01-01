@@ -112,7 +112,8 @@
     const c = [];
     for (let i = 0; i < scored.length - 1; i++) {
       const a = scored[i], b = scored[i + 1];
-      if (a.rough || b.rough || b.t + HOUR <= now) continue;
+      // Recommend only windows that have not started yet; an in-progress window is not a future recommendation.
+      if (a.rough || b.rough || a.t <= now || b.t + HOUR <= now) continue;
       c.push({ i, start: a.t, end: b.t + HOUR, score: Math.round((a.score + b.score) / 2) });
     }
     c.sort((x, y) => y.score - x.score);
@@ -120,7 +121,17 @@
     for (const w of c) { if (out.every(o => Math.abs(o.i - w.i) >= 2)) out.push(w); if (out.length === n) break; }
     return out;
   }
-  const dayScore = w => w.length ? Math.round(w.reduce((s, x) => s + x.score, 0) / w.length) : 0;
+  function dayScore(w, hours = []) {
+    const average = w.length ? Math.round(w.reduce((s, x) => s + x.score, 0) / w.length) : 0;
+    const waves = hours.map(h => h.wave).filter(Number.isFinite);
+    if (!waves.length) return average;
+    const peak = Math.max(...waves);
+    // A calm-looking solunar/tide window must not mask a hazardous marine forecast.
+    if (peak >= 4) return Math.min(average, 25);
+    if (peak >= 3) return Math.min(average, 35);
+    if (peak >= 2.5) return Math.min(average, 45);
+    return average;
+  }
   const verdict = s => s >= 70 ? 'Very good' : s >= 55 ? 'Good' : s >= 40 ? 'Fair' : 'Slow';
 
   /* Spinning jig-head advice. A starting point, not a rule. */
