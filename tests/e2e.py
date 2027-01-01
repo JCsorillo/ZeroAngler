@@ -170,7 +170,7 @@ with sync_playwright() as p:
     dp.screenshot(path=shots/'desktop-gear.png', full_page=True)
     desktop.close()
     # Phone-sized touch device requesting a desktop site: restore the physical device viewport.
-    phone_desktop = b.new_context(viewport={'width':980,'height':1600}, screen={'width':393,'height':852}, is_mobile=True, has_touch=True, timezone_id='Asia/Manila')
+    phone_desktop = b.new_context(viewport={'width':980,'height':1600}, screen={'width':980,'height':1600}, is_mobile=True, has_touch=True, timezone_id='Asia/Manila')
     mdesk = phone_desktop.new_page()
     mdesk.route('**/*', lambda r: r.fulfill(json=fixture(r.request.url), headers={'access-control-allow-origin':'*'}) if 'open-meteo' in r.request.url else (r.continue_() if r.request.url.startswith('file:') or 'cdn.jsdelivr.net' in r.request.url or 'nvtlofdxzqrhzhvuetlr.supabase.co' in r.request.url else r.abort()))
     mdesk.goto((root/'dist/index.html').as_uri()); mdesk.wait_for_selector('.score', timeout=45000)
@@ -189,7 +189,11 @@ with sync_playwright() as p:
     mdesk.click('[data-tab=community]')
     assert mdesk.locator('.community-x-layout').evaluate('(e)=>getComputedStyle(e).gridTemplateColumns.trim().split(/\\s+/).length === 1'), 'Community must become a single-column timeline on mobile'
     mdesk.click('[data-tab=gear]'); mdesk.wait_for_selector('.weight-converter')
-    assert mdesk.locator('.weight-converter').bounding_box()['width'] > 250, 'weight converter should be full width on a phone'
+    assert mdesk.locator('.weight-converter').bounding_box()['width'] > mdesk.locator('#view').bounding_box()['width'] * .85, 'weight converter should be full width on a phone in desktop-site mode'
+    assert mdesk.locator('.panel-score').bounding_box()['width'] > mdesk.locator('#view').bounding_box()['width'] * .85, 'forecast cards should stack at phone width in desktop-site mode'
+    mdesk.goto((root/'dist/admin.html').as_uri()); mdesk.wait_for_selector('.admin-login', timeout=45000)
+    assert mdesk.locator('#view').evaluate('(e)=>e.scrollWidth <= e.clientWidth + 1'), 'admin login should not overflow a touch device in desktop-site mode'
+    assert mdesk.locator('.admin-login').bounding_box()['width'] <= mdesk.locator('#view').bounding_box()['width'], 'admin login card should fit the compact viewport'
     phone_desktop.close()
     # A blocked Community SDK must show a retryable error instead of an endless loading state.
     blocked = b.new_context(viewport={'width':390,'height':844}, timezone_id='Asia/Manila')

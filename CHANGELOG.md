@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.5.5 — desktop-site mobile and responsive cleanup
+
+- Improved touch-device detection for Android browsers that report a wide desktop-site viewport, including 980px layout-screen reports.
+- Apply a compact one-column layout to Forecast, Shop, Trips, Community, Gear and Admin on touch devices using desktop-site mode.
+- Keep forecast cards and admin overview panels sized to their content rather than stretching to neighboring cards.
+- Force the Gear weight converter to use the full available row on touch devices and medium-width desktop browsers.
+- Expanded browser tests to cover the 980px desktop-site viewport case and the private Admin sign-in layout.
+
 ## 1.5.4 — X-inspired Community timeline
 
 - Reworked Community into a timeline-first layout with a compact identity header, composer, chronological post stream and a responsive community-guidelines rail.

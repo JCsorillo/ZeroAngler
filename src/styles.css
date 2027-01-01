@@ -1284,3 +1284,26 @@ html.touch-compact .community-x-main>.community-auth-panel{display:block!importa
 html.touch-compact .community-x-main>.community-auth-panel .community-auth{display:block!important;margin-top:16px;padding:0;border:0;background:transparent}
 html.touch-compact .community-x-main>.community-compose{padding:15px}
 html.touch-compact .community-x-main>.community-feed{display:block!important}
+
+/* v1.5.5 — reliable desktop-site recovery and content-sized responsive grids */
+html.touch-compact #view:has(>.days){display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:min-content!important;align-items:start!important;gap:12px!important}
+html.touch-compact #view:has(>.days)>*{grid-column:1/-1!important;grid-row:auto!important;width:100%;max-width:100%;min-width:0;height:auto!important;min-height:0!important;align-self:start!important}
+html.touch-compact #view:has(>.days)>section{height:auto!important;min-height:0!important}
+html.touch-compact #view.view-gear,html.touch-compact #view.view-shop,html.touch-compact #view.view-community,html.touch-compact #view.view-trips,html.touch-compact #view.view-admin{grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:min-content!important;align-items:start!important}
+html.touch-compact #view.view-gear>.weight-converter{grid-column:1/-1!important;width:100%!important;min-width:0!important}
+html.touch-compact #view.view-gear>.weight-converter .row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%;max-width:none!important}
+html.touch-compact #view.view-community>.community-x-layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%;max-width:100%;align-items:start!important}
+html.touch-compact .community-x-main,html.touch-compact .community-x-aside,html.touch-compact .community-x-main>.community-feed{min-width:0;width:100%;height:auto!important;min-height:0!important;align-self:start!important}
+html.touch-compact #view.view-grid>section,html.touch-compact #view.view-admin>section,html.touch-compact .admin-overview-card{height:auto!important;min-height:0;align-self:start!important}
+@media(min-width:900px) and (max-width:1199px){
+  #view.view-gear>.weight-converter{grid-column:1/-1!important;width:100%;min-width:0}
+  #view.view-gear>.weight-converter .row{max-width:760px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #view:has(>.days)>section{height:auto!important;min-height:0;align-self:start!important}
+}
+@media(min-width:1200px){
+  #view.view-forecast{grid-auto-rows:min-content;align-items:start!important}
+  #view.view-forecast>section{height:auto!important;min-height:0;align-self:start!important}
+  #view.view-gear{grid-auto-rows:min-content;align-items:start!important}
+  #view.view-gear>.weight-converter{grid-column:1/-1!important}
+  #view.view-gear>.weight-converter .row{max-width:760px}
+}

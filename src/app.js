@@ -1,7 +1,7 @@
 /* ZeroAngler UI */
 (function () {
   'use strict';
-  const Z = window.ZA, VERSION = '1.5.4';
+  const Z = window.ZA, VERSION = '1.5.5';
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -29,13 +29,14 @@
   applyTheme();
   // Some mobile browsers keep a wide desktop layout viewport when "Request desktop site" is enabled.
   // Restore the physical-device viewport for touch devices so the responsive layout remains usable.
-  const compactTouchDevice = (navigator.maxTouchPoints > 0 || window.matchMedia?.('(pointer: coarse)').matches) && window.screen?.width <= 900;
+  const coarseTouch = navigator.maxTouchPoints > 0 && (window.matchMedia?.('(pointer: coarse)').matches || window.matchMedia?.('(hover: none)').matches);
+  const layoutScreenWidth = window.screen?.width || window.innerWidth;
+  // Android desktop-site mode can report a wide 980px screen even on a phone.
+  const compactTouchDevice = coarseTouch && layoutScreenWidth <= 1100;
   if (compactTouchDevice) {
     document.documentElement.classList.add('touch-compact');
     const viewportMeta = document.querySelector('meta[name="viewport"]');
-    if (viewportMeta && window.innerWidth > window.screen.width * 1.25) {
-      viewportMeta.setAttribute('content', `width=${window.screen.width}, initial-scale=1, viewport-fit=cover`);
-    }
+    if (viewportMeta) viewportMeta.setAttribute('content', 'width=device-width, initial-scale=1, viewport-fit=cover');
   }
   function animateThemeWave() {
     const wave = $('#themeWave');
