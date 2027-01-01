@@ -20,3 +20,8 @@ The bundled `src/suncalc.js` is SunCalc by Vladimir Agafonkin ([@mourner](https:
 ## Content and merchant links
 
 Fish photographs, species reference material, product images, product descriptions, merchant names and affiliate links must be used only with appropriate permissions and according to their respective terms. The ZeroAngler copyright notice does not cover or sublicense those assets or data.
+
+
+## Fish identification
+
+- **Fishial Recognition API v2** is used for optional, user-consented fish identification. Its API is called server-side through a ZeroAngler Supabase Edge Function. Fishial's published API documentation describes short-lived bearer tokens, species candidates and confidence values, and notes that scans may be added to an API-key-configured upload folder. Review Fishial's current terms and privacy policy before enabling API credentials. See [docs/FISH_SCAN.md](docs/FISH_SCAN.md).
