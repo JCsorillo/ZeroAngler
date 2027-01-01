@@ -167,7 +167,7 @@ with sync_playwright() as p:
     dp.screenshot(path=shots/'desktop-gear.png', full_page=True)
     desktop.close()
     # Phone-sized touch device requesting a desktop site: restore the physical device viewport.
-    phone_desktop = b.new_context(viewport={'width':980,'height':1600}, screen={'width':393,'height':852}, has_touch=True, timezone_id='Asia/Manila')
+    phone_desktop = b.new_context(viewport={'width':980,'height':1600}, screen={'width':393,'height':852}, is_mobile=True, has_touch=True, timezone_id='Asia/Manila')
     mdesk = phone_desktop.new_page()
     mdesk.route('**/*', lambda r: r.fulfill(json=fixture(r.request.url), headers={'access-control-allow-origin':'*'}) if 'open-meteo' in r.request.url else (r.continue_() if r.request.url.startswith('file:') or 'cdn.jsdelivr.net' in r.request.url or 'nvtlofdxzqrhzhvuetlr.supabase.co' in r.request.url else r.abort()))
     mdesk.goto((root/'dist/index.html').as_uri()); mdesk.wait_for_selector('.score', timeout=45000)

@@ -29,7 +29,7 @@
   applyTheme();
   // Some mobile browsers keep a wide desktop layout viewport when "Request desktop site" is enabled.
   // Restore the physical-device viewport for touch devices so the responsive layout remains usable.
-  const compactTouchDevice = window.matchMedia?.('(pointer: coarse)').matches && window.screen?.width <= 900;
+  const compactTouchDevice = (navigator.maxTouchPoints > 0 || window.matchMedia?.('(pointer: coarse)').matches) && window.screen?.width <= 900;
   if (compactTouchDevice) {
     document.documentElement.classList.add('touch-compact');
     const viewportMeta = document.querySelector('meta[name="viewport"]');
