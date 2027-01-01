@@ -12,7 +12,7 @@ This review applies the useful themes in the supplied UI/UX and legal-risk video
 - Local fishing spots, trip records, gear settings and trip photos are stored in the user's browser unless the user explicitly shares information through Community or an external provider.
 - Fish Scan requires a fresh, unchecked consent control for each scan. The selected image is resized and re-encoded in the browser, which removes EXIF/GPS metadata. The saved fishing coordinates are not sent to Fishial.
 - A scan image remains temporary in page memory unless the user separately chooses to attach it to a trip.
-- The Fishial API secret is designed to live only in Supabase Edge Function secrets, never in the public website.
+- AI fish scanning is disabled; no Fishial API secret is used by the app.
 - Community posts and comments are queued for human moderation. Pending community media is private.
 - Admin authorization uses a server-managed `app_metadata.role`, a separate passphrase gate, short-lived server-issued session tokens, and rate-limited failed login attempts. Do not move authorization roles into user-editable metadata.
 - There is no ZeroAngler newsletter, bulk marketing email, or direct card-payment checkout in the current app.
@@ -143,3 +143,7 @@ Apply these principles when polishing interactions, not as gratuitous animation:
 - [ ] Verify all affiliate program terms, disclosures, product assets and prices.
 - [ ] Keep direct checkout disabled until the merchant/legal/payment work is completed.
 - [ ] Run accessibility, responsive, security and end-to-end tests on mobile and desktop.
+
+## Free-only service policy
+
+ZeroAngler is currently configured as a non-commercial, free-only project. The AI fish-identification endpoint is disabled and the public Shop/affiliate catalogue is paused. Open-Meteo's public API is free only for non-commercial use and imposes request limits; adding advertising, affiliate promotions or other commercial activity may require a commercial licence. Do not re-enable monetization or paid APIs without an explicit owner decision and a clear price review.
