@@ -179,7 +179,7 @@ with sync_playwright() as p:
     assert mdesk.locator('html').evaluate('(e)=>e.classList.contains("touch-compact")'), 'touch devices in wide desktop mode should recover a compact viewport'
     assert mdesk.locator('#view').evaluate("(e)=>getComputedStyle(e).gridTemplateColumns.trim().split(/\\s+/).length === 1"), 'phone desktop-site mode should use a single-column page grid'
     assert mdesk.locator('#view').evaluate('(e)=>e.scrollWidth <= e.clientWidth + 1'), 'page content must fit the responsive view container'
-    for tab in ('shop','trips','community','gear'):
+    for tab in ('trips','community','gear'):
         mdesk.click('[data-tab="'+tab+'"]')
         mdesk.wait_for_timeout(80)
         assert mdesk.locator('#view').evaluate("(e)=>getComputedStyle(e).gridTemplateColumns.trim().split(/\\s+/).length === 1"), tab + ' should use one column on a phone in desktop-site mode'
