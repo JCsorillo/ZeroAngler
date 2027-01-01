@@ -11,6 +11,7 @@ Fish Scan is an optional camera-assisted species suggestion in Trips. It is not 
 - The scan image is sent to Fishial.AI through the ZeroAngler Edge Function. It is not saved by ZeroAngler unless the angler separately checks **Attach scan photo to this trip**.
 - Fishing coordinates, saved spot names, trip notes, account details and catch location are not included in the recognition request.
 - A result is a suggestion, not a confirmed identification. Anglers must review it and can edit the species field or leave it blank.
+- Anglers are told to frame only the fish and avoid people, faces, boat registration numbers, documents or other identifying details.
 - A scan is never treated as proof that a fish is safe to eat, legal to retain, or correctly identified. Follow local BFAR/LGU rules and authoritative species guidance.
 
 ## Service-side protections
