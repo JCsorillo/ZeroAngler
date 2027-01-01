@@ -40,7 +40,7 @@
 
 ## Items requiring owner action or external review
 
-1. **Supabase Auth leaked-password protection is currently disabled.** Enable it in Supabase Dashboard → Authentication → Settings → Password Security. This project connector cannot change that Auth setting. Also enable a supported CAPTCHA provider for sign-up/sign-in/password reset after configuring its site and secret keys.
+1. **Supabase Auth leaked-password protection is plan-gated.** Supabase documents this as Pro-and-above only, so it is intentionally not enabled and we will not upgrade. Use the free-plan password-strength settings available to the project (minimum length and character requirements), keep rate limits, and do not claim breached-password screening is active.
 2. **Verify backup plan and retention** in Supabase Dashboard → Database → Backups. Daily backups are a platform feature, but the actual retention available depends on plan. Perform a restore test in an isolated project before relying on backups.
 3. **Create a separate staging Supabase project or preview branch** before future schema/auth changes. Do not use production user data for routine QA.
 4. **AI fish scanning is disabled** to avoid reliance on a third-party API's quotas, usage terms or future pricing.
