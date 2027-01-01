@@ -61,8 +61,14 @@
 - The Supabase organization plan has been verified as **Free**. The ZeroAngler project is active on that Free organization. No development branch was created because branching requested hourly payment approval; branches remain empty.
 - GitHub Pages is using the public `github.io` address; no custom domain purchase is required.
 - AI Fish Scan has been removed from the public UI and its Edge Function now returns HTTP 410 without calling an external AI provider. No Fishial API credentials are required or used.
-- Affiliate Shop is paused and removed from the main navigation. This also avoids the commercial-use conflict with Open-Meteo's free API, which is limited to non-commercial use.
+- Affiliate Shop is restored as a static manually maintained catalogue. It makes no product API or database requests. Each outbound merchant link uses `rel="sponsored noopener noreferrer"` and an affiliate disclosure. This also avoids the commercial-use conflict with Open-Meteo's free API, which is limited to non-commercial use.
 - Open-Meteo public endpoints are free only for non-commercial use and have request limits (600/minute, 5,000/hour, 10,000/day, 300,000/month). Keep caching and sensible refresh intervals; do not advertise unlimited usage.
 - Supabase Free includes finite quotas (database 500 MB, storage 1 GB, egress 5 GB, Edge Function invocations 500,000/month). Free projects may pause after a week of inactivity. Free-plan quota exhaustion can lead to service restrictions after notification/grace period; it does not use paid-plan overage billing. Do not upgrade or enable paid add-ons.
 - No zero-cost provider can guarantee unlimited traffic. If a quota is reached, features may be throttled or paused rather than automatically upgraded.
 - No paid domain, AI subscription, paid map tiles, paid analytics, or paid monitoring should be added without explicit owner approval.
+
+## Affiliate Shop: static, no-subscription design
+
+The public Shop is restored. Product entries are maintained in the `SHOP_PRODUCTS` array in `src/app.js`; no Supabase query, paid product feed, merchant API, or additional service is used. Use only HTTPS merchant URLs and images. Outbound links use `rel="sponsored noopener noreferrer"` and the page displays an affiliate disclosure. No commission is guaranteed and merchants determine their own terms.
+
+**Separate licensing warning:** a zero-cost affiliate page can still be commercial activity under a data provider's terms. Open-Meteo explicitly treats affiliate links as commercial use, even where visitors do not pay and traffic or revenue is low. Before activating affiliate links, either obtain the appropriate weather API licence (not compatible with the current $0 rule) or replace the weather/geocoding dependency with a source whose terms permit the intended use at no cost. Do not assume the affiliate page itself creates a hosting subscription.
