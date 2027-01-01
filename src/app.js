@@ -944,7 +944,7 @@
     else if (d.act === 'loc') { drawSpots(); $('#results').innerHTML = ''; $('#locMsg').textContent = ''; $('#map').hidden = true; $('#usePin').hidden = true; dlg().showModal(); }
     else if (d.act === 'close') dlg().close();
     else if (d.act === 'detect') detect();
-    else if (d.scanFish) { const panel=$('#fishScanResult'); if(!$('#fishScanConsent')?.checked){if(panel){panel.hidden=false;panel.textContent='Please confirm that you want to send this photo to Fishial.AI before scanning.';}return;} $('#fishScanInput')?.click(); }
+    else if (b.hasAttribute('data-scan-fish')) { const panel=$('#fishScanResult'); if(!$('#fishScanConsent')?.checked){if(panel){panel.hidden=false;panel.textContent='Please confirm that you want to send this photo to Fishial.AI before scanning.';}return;} $('#fishScanInput')?.click(); }
     else if (d.scanUse !== undefined) {
       const panel=$('#fishScanResult'), matches=JSON.parse(panel?.dataset.matches||'[]'), index=Number(d.scanUse), match=matches[index];
       if(match){
