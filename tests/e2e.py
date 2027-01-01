@@ -160,6 +160,8 @@ with sync_playwright() as p:
     guide_card = dp.locator('.gear-guide')
     assert abs(gear_card.bounding_box()['y'] - guide_card.bounding_box()['y']) < 12, 'gear cards should align on desktop'
     assert dp.locator('.weight-converter').bounding_box()['width'] > dp.locator('#view').bounding_box()['width'] * .8, 'weight converter should occupy the full row'
+    dp.click('[data-home]')
+    dp.wait_for_selector('.panel-score')
     assert dp.locator('.panel-score').bounding_box()['height'] < dp.locator('.panel-tide').bounding_box()['height'], 'forecast score card should size to content rather than stretch to tide height'
     assert not desktop_errors, repr(desktop_errors)
     dp.screenshot(path=shots/'desktop-gear.png', full_page=True)
