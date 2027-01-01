@@ -134,18 +134,53 @@
   }
   const verdict = s => s >= 70 ? 'Very good' : s >= 55 ? 'Good' : s >= 40 ? 'Fair' : 'Slow';
 
-  /* Spinning jig-head advice. A starting point, not a rule. */
-  function rigTip({ depth, wind, gust, moving, rodMax, lureG }) {
+  /* Condition-aware lure guidance: practical starting suggestions, never a catch guarantee. */
+  function lureGuide({ depth, wind, gust, moving, rodMax, lureG, night, lowLight, rain, wave, waterType, code }) {
     const sizes = [2, 3, 5, 7, 10, 14, 18, 21];
     let i = depth === 'deep' ? 4 : depth === 'mid' ? 2 : 1;
-    const why = [depth === 'deep' ? 'water over 5 m' : depth === 'mid' ? 'water 2 to 5 m' : depth === 'shallow' ? 'water under 2 m' : 'depth not selected (light starting rig)'];
-    if (wind >= 25) { i += 2; why.push('strong wind'); } else if (wind >= 14) { i += 1; why.push('moderate wind'); }
-    if (moving && (depth === 'mid' || depth === 'deep')) { i += 1; why.push('moving tide'); }
+    const why = [depth === 'deep' ? 'deeper water' : depth === 'mid' ? 'mid-depth water' : depth === 'shallow' ? 'shallow water' : 'depth not selected'];
+    if (wind >= 25) { i += 2; why.push('wind needs a heavier, more castable profile'); }
+    else if (wind >= 14) { i += 1; why.push('moderate wind'); }
+    if (moving && (depth === 'mid' || depth === 'deep')) { i += 1; why.push('moving tide/current'); }
     i = Math.min(i, sizes.length - 1);
     const wanted = sizes[i];
     while (i > 0 && sizes[i] + lureG > rodMax) i--;
     const jig = sizes[i], total = jig + lureG;
-    return { jig, total, why, capped: jig < wanted, over: total > rodMax, windy: wind >= 30 || gust >= 40 };
+    const rough = gust >= 40 || (Number.isFinite(wave) && wave >= 2.5) || wind >= 35;
+    let title, rig, reason, alternatives;
+    if (rough) {
+      title = 'Pause or choose a safer sheltered spot';
+      rig = 'Do not cast from exposed rocks or into unsafe waves.';
+      reason = 'The forecast indicates conditions where footing, waves or casting may be unsafe. Safety takes priority over lure choice.';
+      alternatives = ['Wait for conditions to ease', 'If conditions are safe in a sheltered area, use a compact metal jig or weighted soft bait'];
+    } else if (wind >= 25 || depth === 'deep') {
+      title = 'Metal jig or weighted soft plastic';
+      rig = 'Try a compact metal jig, or a paddle-tail soft plastic on a suitable jig head.';
+      reason = 'A compact/heavier profile is easier to cast in wind and reach deeper water.';
+      alternatives = ['Sinking minnow', 'Paddle-tail soft plastic'];
+      why.push(wind >= 25 ? 'windy casting conditions' : 'deeper water');
+    } else if (night || lowLight) {
+      title = 'Minnow or paddle-tail soft plastic';
+      rig = 'Try a slow-retrieved minnow or a paddle-tail soft bait. A floating lure can work near the surface if fish are visibly feeding there.';
+      reason = 'Low light can make a clear silhouette and a steady, controlled retrieve useful. Let fish activity and water depth guide the choice.';
+      alternatives = ['Floating minnow', 'Paddle-tail soft plastic', 'Topwater popper only when surface activity is present'];
+      why.push(night ? 'night conditions' : 'low-light period');
+    } else if (rain || (Number.isFinite(+code) && [雨=0].length===0)) {
+      title = 'Paddle-tail soft plastic or minnow';
+      rig = 'Start with a paddle-tail soft bait or a minnow; adjust colour and retrieve to water clarity.';
+      reason = 'Cloud, rain and changing visibility can affect how fish see a lure. This is a starting option, not a rule.';
+      alternatives = ['Minnow', 'Paddle-tail soft plastic', 'Small spinner where suitable'];
+      why.push('rain or reduced visibility');
+    } else {
+      title = 'Paddle-tail soft plastic or minnow';
+      rig = 'Start with a paddle-tail soft bait on a jig head, or a natural-profile minnow.';
+      reason = 'A versatile search presentation for ordinary daylight conditions; vary retrieve speed and depth.';
+      alternatives = ['Minnow', 'Small metal jig', 'Topwater popper if fish are feeding at the surface'];
+    }
+    const bait = waterType === 'freshwater'
+      ? [{ name: 'Worms', tip: 'Thread lightly through the thicker end; leave a little movement.' }, { name: 'Small baitfish', tip: 'Use a suitable small hook through the upper lip for a moving presentation, where legal.' }, { name: 'Insects or larvae', tip: 'Use a small hook and keep the bait natural.' }]
+      : [{ name: 'Market-bought shrimp', tip: 'Hook lightly through the tail section or a firm shell section; avoid repeatedly piercing the soft body.' }, { name: 'Small shore crab', tip: 'Only use legal, non-protected bait. A small hook can pass through a rear swimmer-leg joint; avoid crushing the body.' }, { name: 'Small baitfish', tip: 'A small hook through the upper lip can suit a moving presentation; avoid the eyes and gills.' }];
+    return { title, rig, reason, alternatives, why, jig, total, capped: jig < wanted, over: total > rodMax, windy: wind >= 30 || gust >= 40, rough, bait };
   }
 
   /* Personal fishing intelligence: descriptive associations, never causal claims. */
@@ -166,5 +201,5 @@
     return { n:usable.length, fish, zero:usable.filter(t=>t.count===0).length, withFish, successRate:usable.length?Math.round(100*withFish/usable.length):0, averageFish:usable.length?Math.round(10*fish/usable.length)/10:0, ...groups, comparisons };
   }
 
-  root.ZA = { HOUR, DAY, km, extremes, heightAt, observe, offsetOf, stage, solunar, moonInfo, scoreHours, bestWindows, dayScore, verdict, rigTip, patterns };
+  root.ZA = { HOUR, DAY, km, extremes, heightAt, observe, offsetOf, stage, solunar, moonInfo, scoreHours, bestWindows, dayScore, verdict, lureGuide, patterns };
 })(typeof window !== 'undefined' ? window : globalThis);
