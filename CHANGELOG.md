@@ -4,6 +4,8 @@
 - Added a conservative daily planning-score cap for significant wave heights so dangerous seas cannot retain a misleading Good or Very good label.
 - Today's recommended windows now exclude sessions that have already started, not only windows that have fully ended.
 - Added a timeout and explicit error for blocked or stalled external Community SDK loads.
+- Hardened password-reset and password-update network errors, and added a safe late-day forecast fallback when no future hourly slots remain.
+- Restored the grams-to-ounces weight converter on the Gear page and added browser coverage for both directions.
 - Expanded automated coverage for severe-wave score caps, future-only best windows, map reopen behavior, saving a spot without clearing typed trip notes, and blocked Community retry handling.
 
 ## v1.4.4 - 2026-12-31
