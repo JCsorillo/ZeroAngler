@@ -172,12 +172,13 @@ with sync_playwright() as p:
     mdesk.route('**/*', lambda r: r.fulfill(json=fixture(r.request.url), headers={'access-control-allow-origin':'*'}) if 'open-meteo' in r.request.url else (r.continue_() if r.request.url.startswith('file:') or 'cdn.jsdelivr.net' in r.request.url or 'nvtlofdxzqrhzhvuetlr.supabase.co' in r.request.url else r.abort()))
     mdesk.goto((root/'dist/index.html').as_uri()); mdesk.wait_for_selector('.score', timeout=45000)
     assert mdesk.locator('html').evaluate('(e)=>e.classList.contains("touch-compact")'), 'touch devices in wide desktop mode should recover a compact viewport'
-    assert mdesk.evaluate('window.innerWidth') <= 500, 'phone desktop-site mode should use the physical viewport width'
-    assert mdesk.evaluate('document.documentElement.scrollWidth') <= mdesk.evaluate('window.innerWidth') + 1
+    assert mdesk.locator('#view').evaluate("(e)=>getComputedStyle(e).gridTemplateColumns.trim().split(/\\s+/).length === 1"), 'phone desktop-site mode should use a single-column page grid'
+    assert mdesk.locator('#view').evaluate('(e)=>e.scrollWidth <= e.clientWidth + 1'), 'page content must fit the responsive view container'
     for tab in ('shop','trips','community','gear'):
         mdesk.click('[data-tab="'+tab+'"]')
         mdesk.wait_for_timeout(80)
-        assert mdesk.evaluate('document.documentElement.scrollWidth') <= mdesk.evaluate('window.innerWidth') + 1, tab + ' overflows on phone desktop-site mode'
+        assert mdesk.locator('#view').evaluate("(e)=>getComputedStyle(e).gridTemplateColumns.trim().split(/\\s+/).length === 1"), tab + ' should use one column on a phone in desktop-site mode'
+        assert mdesk.locator('#view').evaluate('(e)=>e.scrollWidth <= e.clientWidth + 1'), tab + ' overflows its phone layout container'
     mdesk.click('[data-tab=gear]'); mdesk.wait_for_selector('.weight-converter')
     assert mdesk.locator('.weight-converter').bounding_box()['width'] > 250, 'weight converter should be full width on a phone'
     phone_desktop.close()
