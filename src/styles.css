@@ -1464,3 +1464,42 @@ header .place .place-change-link:focus-visible{outline:2px solid var(--sun);outl
 .maintenance-output li,.attractant-guide li{margin:8px 0;line-height:1.5}
 .maintenance-output .warn{padding:11px 13px;border-left:4px solid var(--buoy);background:color-mix(in srgb,var(--buoy) 9%,var(--raise));border-radius:0 10px 10px 0}
 @media(max-width:560px){.maintenance-controls{grid-template-columns:minmax(0,1fr);gap:4px}.maintenance-output{padding:12px}}
+
+
+/* v1.5.7 — make the location action a genuine text link, not a pill/button. */
+header .place button.place-change-link,
+header .place button.place-change-link:hover,
+header .place button.place-change-link:active{
+  appearance:none!important;-webkit-appearance:none!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  gap:7px!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;
+  min-height:0!important;height:auto!important;padding:4px 0!important;margin:0!important;
+  color:inherit!important;background:transparent!important;border:0!important;
+  border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;
+  font:inherit!important;font-size:clamp(.82rem,1.2vw,.98rem)!important;font-weight:650!important;
+  line-height:1.35!important;text-decoration:underline!important;
+  text-decoration-thickness:1px!important;text-underline-offset:4px!important;
+  text-decoration-color:currentColor!important;transform:none!important;
+}
+header .place button.place-change-link svg{
+  display:block!important;width:18px!important;height:18px!important;flex:0 0 18px!important;
+  fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+header .place button.place-change-link:focus-visible{outline:2px solid var(--sun)!important;outline-offset:5px!important;border-radius:3px!important}
+header .place button.place-change-link:hover{color:var(--sun)!important}
+
+/* Footer should use the viewport width on phones and desktop, not a narrow centered wrap. */
+footer.site-footer.wrap{
+  display:block!important;width:100%!important;max-width:none!important;
+  margin-left:0!important;margin-right:0!important;box-sizing:border-box!important;
+  padding-left:clamp(16px,3vw,48px)!important;
+  padding-right:clamp(16px,3vw,48px)!important;
+}
+footer.site-footer .footer-inner{width:100%!important;max-width:none!important;box-sizing:border-box!important}
+@media(max-width:560px){
+  footer.site-footer.wrap{padding-left:16px!important;padding-right:16px!important}
+  footer.site-footer .footer-inner{width:100%!important;gap:12px!important}
+  footer.site-footer .footer-brand,footer.site-footer .footer-links,footer.site-footer .copyright{width:100%!important;max-width:none!important}
+  footer.site-footer .footer-links{justify-content:space-between!important}
+}
