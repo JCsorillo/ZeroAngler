@@ -54,7 +54,7 @@ Fish Scan sends the selected, processed JPEG to Fishial.AI through the `zeroangl
 
 - Client-side image re-encoding removes embedded EXIF/GPS metadata.
 - The Edge Function accepts only the ZeroAngler GitHub Pages origin, checks the public app key and per-scan consent header, validates JPEG content and limits the request body to 5 MB.
-- The Edge Function applies a database-backed limit of eight scans per hashed source IP per rolling hour. The private rate-limit table stores a SHA-256 hash rather than the raw IP and removes rows older than 24 hours during subsequent scan requests. The function fails closed if the quota service is unavailable.
+- The Edge Function applies a database-backed limit of eight scans per hashed source IP per rolling hour. The private rate-limit table stores a SHA-256 hash rather than the raw IP and removes rows older than 24 hours during subsequent scan requests. This hash is pseudonymous personal data, not anonymized data, and should be handled accordingly. The function fails closed if the quota service is unavailable.
 - The Edge Function does not intentionally log image bytes, credentials or provider tokens.
 - Fishial's API documentation says an image may be added to an upload folder configured for the API key. Review the provider account's upload/retention settings and terms before enabling credentials.
 - Never send the user's fishing coordinates to the recognition API.
