@@ -319,6 +319,7 @@
   });
 
   async function runFishScan(file) {
+    pendingScanPhoto = '';
     const panel = $('#fishScanResult'), button = $('[data-scan-fish]');
     if (!file || !panel || !button) return;
     if (!file.type.startsWith('image/')) { panel.hidden = false; panel.textContent = 'Choose an image from your camera or gallery.'; return; }
