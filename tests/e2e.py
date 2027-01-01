@@ -52,6 +52,8 @@ with sync_playwright() as p:
     pg.click('header [data-act=loc]'); pg.wait_for_selector('#locDlg[open]'); pg.fill('#spotName', 'Test saved spot'); pg.click('[data-act=save]')
     assert pg.locator('#tripForm [name=notes]').input_value() == 'Keep these typed notes when I save a spot.', 'saving a spot must not clear typed trip notes'
     pg.click('[data-act=close]')
+    pg.select_option('#tripForm [name=method]', 'spinning')
+    pg.select_option('#tripForm [name=approach]', 'lure')
     for i in range(5):
         pg.fill('[name=count]', str(i%2)); pg.fill('[name=species]', '<img src=x onerror=alert(1)>' if i == 0 else 'Snapper'); pg.click('#tripForm button.primary')
         pg.wait_for_function(f"document.querySelectorAll('[data-del]').length=={i+1}")
