@@ -141,7 +141,7 @@ with sync_playwright() as p:
     dp.screenshot(path=shots/'desktop-gear.png', full_page=True)
     desktop.close()
     # A blocked Community SDK must show a retryable error instead of an endless loading state.
-    blocked = b.new_context(viewport={'width':390,'height':844'}, timezone_id='Asia/Manila')
+    blocked = b.new_context(viewport={'width':390,'height':844}, timezone_id='Asia/Manila')
     blocked.route('**/cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/dist/umd/supabase.min.js', lambda route: route.abort())
     bp = blocked.new_page()
     bp.on('pageerror', lambda e: errors.append(str(e)))
@@ -152,7 +152,7 @@ with sync_playwright() as p:
     assert 'Retry Community' in bp.locator('.community-error').inner_text()
     blocked.close()
     # Severe wave fixtures must cap the day score and produce an explicit marine warning.
-    severe = b.new_context(viewport={'width':390,'height':844'}, timezone_id='Asia/Manila')
+    severe = b.new_context(viewport={'width':390,'height':844}, timezone_id='Asia/Manila')
     def severe_route(route):
         url = route.request.url
         if 'marine-api' in url:
