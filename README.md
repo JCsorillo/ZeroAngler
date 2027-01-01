@@ -119,3 +119,7 @@ The first administrator is assigned using the trusted Supabase Dashboard SQL Edi
 The community uses a dedicated Supabase project in Singapore. Its browser key is publishable only; all exposed tables use Row Level Security and uploaded media is private. Posts and comments are held as pending until a moderator approves them. Automated sexual-image classification is not enabled, so human review is required.
 
 To enable the admin console: create and confirm your account in Community, then use the Supabase SQL Editor to find your user ID (`select id,email from auth.users where email='YOUR_EMAIL';`) and set trusted app metadata (`update auth.users set raw_app_meta_data=coalesce(raw_app_meta_data,'{}'::jsonb)||'{\"role\":\"admin\"}'::jsonb where id='YOUR_USER_UUID';`). Sign out and back in. Never set roles in user-editable metadata or expose a service-role key.
+
+## Free-only operating mode
+
+ZeroAngler is intentionally limited to free tiers and non-commercial operation. The Supabase organization is on the Free plan, the development branch was not created, GitHub Pages uses the default free `github.io` URL, AI fish scanning is disabled, and the affiliate Shop is paused. See [the zero-cost operating policy](docs/PRODUCTION_HARDENING.md#zero-cost-operating-policy).
