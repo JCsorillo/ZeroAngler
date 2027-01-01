@@ -20,10 +20,12 @@ The `zeroangler-fish-identify` Supabase Edge Function:
 - Keeps Fishial credentials in server-side environment variables; never put them in `src/app.js` or other public files.
 - Allows the production GitHub Pages origin only. Update the origin allowlist before deploying to another domain.
 - Requires the Supabase publishable key in the expected request headers and a per-scan consent-version header. The publishable key is public and is not user authentication.
-- Limits request size, validates JPEG magic bytes, limits requests to eight scans per IP per hour per warm function instance, and times out provider requests.
+- Limits request size, validates JPEG magic bytes, enforces a durable quota of eight scans per IP per rolling hour, and times out provider requests.
+- Hashes the client IP with SHA-256 before storing the quota key; raw IP addresses are not stored in the quota table.
+- Uses a private service-role-only database function for quota checks. The table has RLS enabled, and anon/authenticated roles have no table privileges or quota-function execute permission.
 - Does not write images or recognition responses to the ZeroAngler database or storage.
 
-The in-memory rate limit is best-effort and can reset when an Edge Function instance restarts or scale out. Before broad public promotion, replace or supplement it with a durable distributed quota (for example, a carefully designed database-backed limiter) and consider abuse protection. Do not mistake CORS or the public publishable key for authentication.
+The quota table prunes records older than 24 hours during scan requests. The public publishable key and CORS allowlist are not authentication; the durable quota is an abuse-control layer, not identity verification.
 
 ## Configure Fishial
 
