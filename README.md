@@ -86,6 +86,10 @@ See [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md), [docs/FISH_ACTIVITY_RESEARCH.m
 - Weather/marine API terms, map-tile terms and merchant affiliate terms must be checked before monetized public operation. Open-Meteo's free access is non-commercial.
 - A PWA cannot guarantee background GPS, emergency delivery or navigation-grade accuracy.
 
+## Fish Scan
+
+Trips includes an optional **Scan fish** camera flow for AI-assisted species suggestions. It opens the rear camera on supported mobile browsers (or allows an image selection), sends a resized, metadata-stripped JPEG to Fishial.AI only after per-scan consent, and lets the angler review or correct the suggested species. The image is not stored in ZeroAngler unless the angler separately opts to attach it to the trip. Fish Scan requires the server-side `FISHIAL_CLIENT_ID` and `FISHIAL_CLIENT_SECRET` Supabase Edge Function secrets; never put them in the public repository. Provider processing and retention are subject to Fishial.AI's terms and API-key settings. The identification is not a safety, edibility or legal-retention determination. See [Fish Scan privacy and safeguards](docs/FISH_SCAN_PRIVACY.md).
+
 ## Engineering rules
 
 - Work directly on `main`; no feature branches or pull requests.
