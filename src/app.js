@@ -342,7 +342,7 @@
     try {
       const photo = await shrink(file);
       const response = await fetch(COMMUNITY_URL + '/functions/v1/zeroangler-fish-identify', {
-        method: 'POST', headers: { apikey: COMMUNITY_KEY, Authorization: 'Bearer ' + COMMUNITY_KEY, 'Content-Type': 'image/jpeg' }, body: await (await fetch(photo)).blob()
+        method: 'POST', headers: { apikey: COMMUNITY_KEY, Authorization: 'Bearer ' + COMMUNITY_KEY, 'Content-Type': 'image/jpeg', 'x-zeroangler-consent': 'fishial-photo-analysis-v1' }, body: await (await fetch(photo)).blob()
       });
       let result = {}; try { result = await response.json(); } catch {}
       if (!response.ok) throw new Error(result.message || (response.status === 503 ? 'Fish identification is not configured yet.' : 'The scan could not be completed. Try again.'));
