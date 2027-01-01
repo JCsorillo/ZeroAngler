@@ -55,3 +55,14 @@
 - Preserve sanitized logs and relevant timestamps; do not export raw personal content unless necessary and authorized.
 - Contain the affected endpoint, assess affected data and follow the applicable breach-assessment/notification process.
 - Restore only after verifying a clean backup and the integrity of restored data.
+
+## Zero-cost operating policy
+
+- The Supabase organization plan has been verified as **Free**. The ZeroAngler project is active on that Free organization. No development branch was created because branching requested hourly payment approval; branches remain empty.
+- GitHub Pages is using the public `github.io` address; no custom domain purchase is required.
+- AI Fish Scan has been removed from the public UI and its Edge Function now returns HTTP 410 without calling an external AI provider. No Fishial API credentials are required or used.
+- Affiliate Shop is paused and removed from the main navigation. This also avoids the commercial-use conflict with Open-Meteo's free API, which is limited to non-commercial use.
+- Open-Meteo public endpoints are free only for non-commercial use and have request limits (600/minute, 5,000/hour, 10,000/day, 300,000/month). Keep caching and sensible refresh intervals; do not advertise unlimited usage.
+- Supabase Free includes finite quotas (database 500 MB, storage 1 GB, egress 5 GB, Edge Function invocations 500,000/month). Free projects may pause after a week of inactivity. On Free, usage beyond quotas is not billed as paid overage; Supabase documents a notification/grace-period policy. Do not upgrade or enable paid add-ons.
+- No zero-cost provider can guarantee unlimited traffic. If a quota is reached, features may be throttled or paused rather than automatically upgraded.
+- No paid domain, AI subscription, paid map tiles, paid analytics, or paid monitoring should be added without explicit owner approval.
