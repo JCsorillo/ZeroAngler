@@ -19,7 +19,7 @@ The production build creates horizontal, square and circular full-wordmark logo 
 - ZeroAngler runs in free-only, non-commercial mode. The affiliate Shop is paused; no paid integrations or subscriptions are enabled.
 - Forecast scores are planning aids, never catch probabilities or safety guarantees.
 
-## Current prototype (v1.5.6)
+## Current prototype (v1.5.8)
 
 The supplied prototype includes:
 - Current-location detection, town/city search, map pin and saved spots.
@@ -38,7 +38,7 @@ The supplied prototype includes:
 
 ## Fish identification and UX safeguards
 
-See [docs/FISH_SCAN.md](docs/FISH_SCAN.md) for the Fishial API integration, photo-consent and metadata safeguards, current activation requirements, known rate-limit limitation, and the ten interaction-design ideas from the supplied UI/UX video and how they are applied in ZeroAngler.
+See [docs/FISH_SCAN_SETUP.md](docs/FISH_SCAN_SETUP.md) for the disabled AI fish-scanning status and manual identification workflow.
 
 ## Quick start
 
