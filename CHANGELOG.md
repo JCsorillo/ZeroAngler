@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.5.4 — X-inspired Community timeline
+
+- Reworked Community into a timeline-first layout with a compact identity header, composer, chronological post stream and a responsive community-guidelines rail.
+- Posts now use clearer author metadata, date/time stamps, category labels, media presentation, and expandable reply/report actions. No fake likes or engagement counts are shown.
+- Kept public browsing, sign-in, profile setup, approval workflow, reporting and comment submission intact.
+- Responsive Community layout collapses cleanly on phones and phone browsers using desktop-site mode.
+- Bumped the service-worker cache to v1.5.4.
+
+
 ## 1.5.3 — Responsive layout and sample-data cleanup
 
 - Reworked the dashboard layout so cards size to their content instead of stretching to neighboring cards, reducing empty card space.

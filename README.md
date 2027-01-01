@@ -19,7 +19,7 @@ The production build creates horizontal, square and circular full-wordmark logo 
 - Curated affiliate products from trusted stores are part of the public-launch scope, subject to merchant-program rules and commercial data licensing.
 - Forecast scores are planning aids, never catch probabilities or safety guarantees.
 
-## Current prototype (v1.5.3)
+## Current prototype (v1.5.4)
 
 The supplied prototype includes:
 - Current-location detection, town/city search, map pin and saved spots.
@@ -31,7 +31,7 @@ The supplied prototype includes:
 - Content-shaped skeleton loading for forecast and trip journal views, matched to the responsive dashboard grid.
 - Branded fish-wordmark header and compact mobile controls for smaller screens.
 - Installable PWA shell with generated square app icons and a 1200×630 share-preview image built from the full fish wordmark.
-- Supabase-backed community with user profiles, pending posts/comments, reporting and admin moderation. Content is not public until approved.
+- Supabase-backed community with an X-inspired chronological timeline, user profiles, expandable replies, pending posts/comments, reporting and admin moderation. Content is not public until approved.
 - Protected Admin workspace at the manually entered `admin.html` route, combining community moderation and affiliate product management. Access requires the existing server-managed Supabase admin role plus a separate passphrase verified by a Supabase Edge Function; see [docs/ADMIN_SECURITY_SETUP.md](docs/ADMIN_SECURITY_SETUP.md). Admins can create, edit, publish, unpublish, archive and delete products, upload product images, feature listings and set merchant links/prices.
 - Public Shop catalog populated from published affiliate products, with category/search filtering and clear affiliate disclosure.
 

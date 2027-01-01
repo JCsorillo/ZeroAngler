@@ -141,6 +141,9 @@ with sync_playwright() as p:
     dp.goto((root/'dist/index.html').as_uri())
     dp.wait_for_selector('.score', timeout=45000)
     dp.click('[data-tab=community]')
+    dp.wait_for_selector('#view.view-community .community-x-layout')
+    assert dp.locator('.community-x-aside').is_visible()
+    assert dp.locator('.community-x-layout').evaluate('(e)=>getComputedStyle(e).gridTemplateColumns.trim().split(/\\s+/).length === 2'), 'Community desktop view should show timeline and side rail'
     dp.wait_for_selector('#view.view-community .community-auth-panel')
     panel = dp.locator('.community-auth-panel')
     auth = dp.locator('.community-auth-panel .community-auth')
@@ -179,6 +182,11 @@ with sync_playwright() as p:
         mdesk.wait_for_timeout(80)
         assert mdesk.locator('#view').evaluate("(e)=>getComputedStyle(e).gridTemplateColumns.trim().split(/\\s+/).length === 1"), tab + ' should use one column on a phone in desktop-site mode'
         assert mdesk.locator('#view').evaluate('(e)=>e.scrollWidth <= e.clientWidth + 1'), tab + ' overflows its phone layout container'
+        if tab == 'community':
+            assert mdesk.locator('.community-x-layout').count() == 1
+            assert mdesk.locator('.community-x-aside').is_visible()
+    mdesk.click('[data-tab=community]')
+    assert mdesk.locator('.community-x-layout').evaluate('(e)=>getComputedStyle(e).gridTemplateColumns.trim().split(/\\s+/).length === 1'), 'Community must become a single-column timeline on mobile'
     mdesk.click('[data-tab=gear]'); mdesk.wait_for_selector('.weight-converter')
     assert mdesk.locator('.weight-converter').bounding_box()['width'] > 250, 'weight converter should be full width on a phone'
     phone_desktop.close()

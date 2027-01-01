@@ -1,4 +1,4 @@
-const CACHE = 'zeroangler-v1.5.3';
+const CACHE = 'zeroangler-v1.5.4';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './zeroangler-logo.svg', './logo-square.svg', './logo-circle.svg', './logo-horizontal.svg', './icon-circle-512.png', './og-zeroangler.png', './og-zeroangler-square.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('zeroangler-') && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));

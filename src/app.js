@@ -1,7 +1,7 @@
 /* ZeroAngler UI */
 (function () {
   'use strict';
-  const Z = window.ZA, VERSION = '1.5.3';
+  const Z = window.ZA, VERSION = '1.5.4';
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -463,7 +463,64 @@
     }
   }
 
-  async function communityFeed(c,user){let q=c.from('community_posts').select('*').order('created_at',{ascending:false}).limit(30);q=user?q.or('status.eq.approved,author_id.eq.'+user.id):q.eq('status','approved');const r=await q;if(r.error)return '<section><h2>Community feed</h2><p class="muted">'+esc(r.error.message)+'</p></section>';if(!r.data?.length)return '<section class="community-empty"><h2>First cast, first story.</h2><p class="muted">No approved posts yet. Be the first to share a catch, gear setup or question.</p></section>';const ids=[...new Set(r.data.map(p=>p.author_id))],pr=await c.from('community_profiles').select('user_id,username,display_name').in('user_id',ids),profiles=Object.fromEntries((pr.data||[]).map(p=>[p.user_id,p]));let html='<section class="community-feed"><h2>Latest from anglers</h2>';for(const p of r.data){const who=profiles[p.author_id]||{display_name:'Angler',username:'angler'};let img='';if(p.image_path){const s=await c.storage.from('community-media').createSignedUrl(p.image_path,600);if(s.data?.signedUrl)img='<img class="community-photo" src="'+esc(s.data.signedUrl)+'" alt="Community catch or gear photo" loading="lazy">';}const cr=await c.from('community_comments').select('*').eq('post_id',p.id).order('created_at').limit(25),comments=(cr.data||[]).filter(x=>x.status==='approved'||(user&&x.author_id===user.id)),cp=comments.length?await c.from('community_profiles').select('user_id,display_name').in('user_id',[...new Set(comments.map(x=>x.author_id))]):{data:[]},cn=Object.fromEntries((cp.data||[]).map(x=>[x.user_id,x.display_name]));html+='<article class="community-post"><div class="community-post-meta"><div class="avatar-dot">'+esc(who.display_name.slice(0,1).toUpperCase())+'</div><div><b>'+esc(who.display_name)+'</b><small>@'+esc(who.username)+' · '+new Date(p.created_at).toLocaleDateString('en-PH')+'</small></div><span class="community-category">'+esc(p.category)+'</span></div><h3>'+esc(p.title)+'</h3><p class="community-body">'+esc(p.body).replace(/\n/g,'<br>')+'</p>'+img+(p.status==='pending'?'<span class="community-pending">Awaiting review</span>':'');if(user&&p.status==='approved')html+='<details class="community-report"><summary>Report post</summary><form class="community-report-form" data-post="'+p.id+'"><select name="reason"><option value="nudity">Nudity / sexual content</option><option value="violence">Violence</option><option value="harassment">Harassment</option><option value="spam">Spam</option><option value="dangerous_content">Dangerous content</option><option value="other">Other</option></select><input name="details" maxlength="1000" placeholder="Optional details"><button>Send report</button></form></details>';html+='<div class="community-comments"><b>Comments ('+comments.length+')</b>';for(const x of comments)html+='<p><strong>'+esc(cn[x.author_id]||'Angler')+':</strong> '+esc(x.body)+(x.status==='pending'?' <small>· awaiting review</small>':'')+'</p>';if(user&&p.status==='approved')html+='<form class="community-comment-form" data-post="'+p.id+'"><input name="body" maxlength="1500" placeholder="Add a comment…" required><button>Send</button></form>';html+='</div></article>';}return html+'</section>';}
+  async function communityFeed(c,user){
+    let q=c.from('community_posts').select('*').order('created_at',{ascending:false}).limit(30);
+    q=user?q.or('status.eq.approved,author_id.eq.'+user.id):q.eq('status','approved');
+    const r=await q;
+    if(r.error)return '<section class="community-feed community-empty"><h2>Community feed unavailable</h2><p class="muted">'+esc(r.error.message)+'</p></section>';
+    if(!r.data?.length)return '<section class="community-feed community-empty"><div class="community-feed-heading"><h2>Latest from anglers</h2><span>Latest</span></div><div class="community-empty-state"><div class="community-empty-mark">↗</div><h2>First cast, first story.</h2><p class="muted">No approved posts yet. Be the first to share a catch, gear setup or question.</p></div></section>';
+    const ids=[...new Set(r.data.map(p=>p.author_id))];
+    const pr=await c.from('community_profiles').select('user_id,username,display_name').in('user_id',ids);
+    const profiles=Object.fromEntries((pr.data||[]).map(p=>[p.user_id,p]));
+    let html='<section class="community-feed"><div class="community-feed-heading"><h2>Latest from anglers</h2><span>Latest</span></div><div class="community-post-list">';
+    for(const p of r.data){
+      const who=profiles[p.author_id]||{display_name:'Angler',username:'angler'};
+      const stamp=new Date(p.created_at);
+      const dateLabel=Number.isNaN(stamp.getTime())?'':stamp.toLocaleString('en-PH',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+      let img='';
+      if(p.image_path){
+        const s=await c.storage.from('community-media').createSignedUrl(p.image_path,600);
+        if(s.data?.signedUrl)img='<img class="community-photo" src="'+esc(s.data.signedUrl)+'" alt="Community catch or gear photo" loading="lazy">';
+      }
+      const cr=await c.from('community_comments').select('*').eq('post_id',p.id).order('created_at').limit(25);
+      const comments=(cr.data||[]).filter(x=>x.status==='approved'||(user&&x.author_id===user.id));
+      const cp=comments.length?await c.from('community_profiles').select('user_id,display_name').in('user_id',[...new Set(comments.map(x=>x.author_id))]):{data:[]};
+      const cn=Object.fromEntries((cp.data||[]).map(x=>[x.user_id,x.display_name]));
+      html+='<article class="community-post"><div class="community-post-meta"><div class="avatar-dot" aria-hidden="true">'+esc(who.display_name.slice(0,1).toUpperCase())+'</div><div class="community-author"><b>'+esc(who.display_name)+'</b><small>@'+esc(who.username)+' <span aria-hidden="true">·</span> <time datetime="'+esc(p.created_at)+'">'+esc(dateLabel)+'</time></small></div><span class="community-category">'+esc(p.category)+'</span></div><h3>'+esc(p.title)+'</h3><p class="community-body">'+esc(p.body).replace(/\n/g,'<br>')+'</p>'+img+(p.status==='pending'?'<span class="community-pending">Awaiting review</span>':'');
+      html+='<div class="community-post-actions"><details class="community-replies"><summary><span class="community-action-symbol" aria-hidden="true">↩</span><span>Reply</span><b>'+comments.length+'</b></summary><div class="community-replies-content"><div class="community-comments">';
+      for(const x of comments)html+='<p><strong>'+esc(cn[x.author_id]||'Angler')+':</strong> '+esc(x.body)+(x.status==='pending'?' <small>· awaiting review</small>':'')+'</p>';
+      if(!comments.length)html+='<p class="muted">No replies yet. Start a constructive conversation.</p>';
+      html+='</div>';
+      if(user&&p.status==='approved')html+='<form class="community-comment-form" data-post="'+p.id+'"><input name="body" maxlength="1500" placeholder="Write a reply…" required><button>Reply</button></form>';
+      html+='</div></details>';
+      if(user&&p.status==='approved')html+='<details class="community-report"><summary><span class="community-action-symbol" aria-hidden="true">⚑</span>Report</summary><form class="community-report-form" data-post="'+p.id+'"><select name="reason"><option value="nudity">Nudity / sexual content</option><option value="violence">Violence</option><option value="harassment">Harassment</option><option value="spam">Spam</option><option value="dangerous_content">Dangerous content</option><option value="other">Other</option></select><input name="details" maxlength="1000" placeholder="Optional details"><button>Send report</button></form></details>';
+      html+='</div></article>';
+    }
+    return html+'</div></section>';
+  }
+  function communityShell(content){
+    return '<div class="community-x-layout"><main class="community-x-main">'+content+'</main><aside class="community-x-aside"><section><p class="eyebrow">COMMUNITY NOTES</p><h2>Respect the water.</h2><p class="muted">A good community starts with useful, honest and respectful fishing reports.</p><ul><li>Keep conversations constructive.</li><li>Share gear details that help other anglers.</li><li>Protect private spots. Avoid exact GPS pins in public posts.</li><li>Only upload photos you have permission to share.</li></ul></section><section class="community-aside-note"><b>Posts are reviewed</b><p class="muted">New posts and replies are held for moderation before they appear publicly.</p></section></aside></div>';
+  }
+  async function communityView(){
+    const c=await ensureCommunityDb();
+    if(!c)return '<section class="community-error"><h2>Community could not load</h2><p class="muted">The Community service script did not load. Check your connection and retry. Your local fishing data is unaffected.</p><button class="primary" type="button" data-community="retry">Retry Community</button></section>';
+    const s=await c.auth.getSession();
+    communityUser=s.data.session?.user||null;
+    if(passwordRecovery)return '<section class="community-auth-panel"><h2>Set a new password</h2><p class="muted">Choose a new password for your ZeroAngler Community account.</p><form id="passwordRecoveryForm"><label>New password<input name="password" type="password" minlength="8" autocomplete="new-password" required></label><label>Confirm new password<input name="confirm" type="password" minlength="8" autocomplete="new-password" required></label><button class="primary">Update password</button><p id="passwordRecoveryMsg" class="muted" role="status"></p></form></section>';
+    if(!communityUser){
+      const auth='<section class="community-hero community-auth-panel"><div class="community-intro"><p class="eyebrow">ZEROANGLER COMMUNITY</p><h2>Good catches. Better company.</h2><p class="muted">Share catches, compare gear and learn from anglers. New posts and comments stay private until approved.</p></div><div class="community-auth"><label>Email<input id="communityEmail" type="email" autocomplete="email"></label><label>Password<input id="communityPassword" type="password" minlength="8" autocomplete="current-password"></label><label hidden>Username for new accounts<input id="communityUsername" maxlength="24" placeholder="e.g. LarckAngler"></label><label hidden>Display name for new accounts<input id="communityDisplay" maxlength="48" placeholder="How other anglers will see you"></label><div class="community-actions"><button class="primary" type="button" data-auth="signin">Sign in</button><button type="button" data-auth="signup">Create account</button></div><button type="button" class="auth-reset" data-auth="reset">Forgot password?</button><p id="communityMsg" class="muted" role="status">Browsing is public. Sign in to post, comment or report.</p></div></section>';
+      return communityShell(auth+await communityFeed(c,null));
+    }
+    const pr=await c.from('community_profiles').select('*').eq('user_id',communityUser.id).maybeSingle();
+    communityProfile=pr.data||null;
+    if(!communityProfile){
+      const setup='<section class="community-profile-setup"><p class="eyebrow">ONE LAST STEP</p><h2>Finish your angler profile</h2><p class="muted">Choose a public username and the name other anglers will see. Your email address is not your username.</p><form id="communityProfileForm" novalidate><label>Username<input name="username" type="text" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" autocomplete="nickname" autocapitalize="none" spellcheck="false" placeholder="e.g. LarckAngler" required><small>3–24 characters: letters, numbers and underscores.</small></label><label>Display name<input name="display_name" type="text" minlength="1" maxlength="48" autocomplete="name" placeholder="How other anglers will see you" required></label><button class="primary" type="submit">Save profile</button><p id="communityMsg" class="muted" role="status" aria-live="polite"></p></form><button class="community-profile-signout" type="button" data-community="signout">Sign out</button></section>';
+      return communityShell(setup+await communityFeed(c,communityUser));
+    }
+    const hero='<section class="community-hero"><div class="community-top"><div><p class="eyebrow">THE ANGLER COMMUNITY</p><h2>Share the water.</h2><p class="muted">Catch reports, tackle setups, techniques and questions.</p></div><button data-community="signout">Sign out</button></div><div class="community-userline">Signed in as <b>'+esc(communityProfile.display_name)+'</b> · @'+esc(communityProfile.username)+'</div></section>';
+    const compose='<section class="community-compose"><div class="community-compose-heading"><div class="avatar-dot community-compose-avatar" aria-hidden="true">'+esc(communityProfile.display_name.slice(0,1).toUpperCase())+'</div><div><h2>Share an update</h2><p class="muted">Start a conversation with other anglers.</p></div></div><form id="communityPostForm"><label>Post type<select name="category"><option value="catch">Catch report</option><option value="gear">Gear & equipment</option><option value="technique">Technique</option><option value="spot">Fishing spot</option><option value="question">Question</option></select></label><label>Title<input name="title" maxlength="120" minlength="4" placeholder="Give your update a clear title" required></label><label>Your story<textarea name="body" maxlength="4000" rows="4" placeholder="What happened on the water?" required></textarea></label><label class="community-photo-field">Photo (optional, JPG/PNG/WebP, max 5 MB)<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label><div class="community-compose-actions"><small>Posts are held for human review before publication.</small><button class="primary">Post</button></div><p id="communityMsg" class="muted" role="status" aria-live="polite"></p></form></section>';
+    return communityShell(hero+compose+await communityFeed(c,communityUser));
+  }
   async function communityModerationView(c){
     const [p,cm,r]=await Promise.all([
       c.from('community_posts').select('*').eq('status','pending').order('created_at'),
