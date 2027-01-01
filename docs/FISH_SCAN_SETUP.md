@@ -1,0 +1,47 @@
+# Fish Scan setup
+
+The `zeroangler-fish-identify` Supabase Edge Function is deployed in project `nvtlofdxzqrhzhvuetlr`. It is intentionally not usable for recognition until the owner configures Fishial API credentials.
+
+## Before enabling
+
+1. Create or sign in to a Fishial developer account at https://portal.fishial.ai/.
+2. Review the current API terms, privacy/retention behavior and account upload-folder settings.
+3. The Fishial API documentation states that recognition images may be added to an upload folder configured for the API key. Configure the key so the provider's retention behavior is acceptable, or do not enable scans.
+4. Never use a key or secret in browser code, GitHub, a public issue, or a chat message.
+
+## Configure protected secrets
+
+In Supabase Dashboard → Project Settings / Edge Function Secrets for project `nvtlofdxzqrhzhvuetlr`, add:
+
+- `FISHIAL_CLIENT_ID` — the Fishial API Key ID.
+- `FISHIAL_CLIENT_SECRET` — the Fishial API Secret Key.
+
+Do not add these to GitHub. Supabase Edge Functions read them server-side. The current deployed function uses these exact names.
+
+## Current safeguards
+
+- Browser asks for a fresh explicit consent checkbox on every scan.
+- Client image re-encoding strips embedded EXIF/GPS metadata.
+- No fishing coordinates are sent to Fishial.
+- Edge Function only accepts the production GitHub Pages origin.
+- The function requires the public app key and a specific per-scan consent header.
+- Only JPEG is accepted; the request body is capped at 5 MB.
+- Best-effort limit: eight scans per source IP per rolling hour in a warm function instance. This is not a durable distributed rate limiter.
+- API credentials remain server-side; the browser never receives the Fishial secret.
+- No image bytes or API credentials are intentionally logged by the function.
+- A scan is not saved to the trip unless the angler separately selects “Attach scan photo to this trip”.
+
+## Known limitations / launch conditions
+
+- The current rate limiter is in-memory and can reset when an Edge Function instance restarts or scale-out occurs. Add a durable shared limiter or gateway-level quota before broad public use.
+- Add anti-automation protection if public abuse is observed; do not collect unnecessary personal data just to rate-limit.
+- Do not send photos containing people, faces, documents, boat registration numbers or other identifying details.
+- Fishial suggestions are not authoritative species determinations. They must not be used as legal advice on minimum size, closed seasons, protected species, possession limits, edibility or food safety.
+- If Fishial credentials are absent or invalid, the app should show an unavailable message and allow manual species entry. Never silently fall back to another image-recognition provider.
+- Test the deployed function after configuring secrets with a non-personal sample fish image. Verify provider retention settings and the full browser consent flow before announcing the feature as live.
+
+## Provider documentation
+
+- API reference: https://docs.fishial.ai/api/api_reference
+- API tutorial: https://docs.fishial.ai/api/api_tutorial
+- Developer portal: https://portal.fishial.ai/
