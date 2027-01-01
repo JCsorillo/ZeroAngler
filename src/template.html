@@ -61,6 +61,7 @@
 <header><div class="wrap"><div class="brand-row"><h1><img class="brand-logo" src="zeroangler-logo.svg" alt="ZeroAngler"></h1><button id="themeToggle" type="button" aria-label="Change color theme">◐</button></div>
 <div class="place"><div><b id="placeName"></b><small id="placeSub"></small></div><button data-act="loc">Change location</button></div></div></header>
 <div id="launchSplash" class="launch-splash" role="status" aria-label="Loading ZeroAngler"><div class="splash-card"><img src="logo-horizontal.svg" alt="ZeroAngler" class="splash-logo"><p class="splash-tagline">FISH ON!</p><div class="splash-wave" aria-hidden="true"><span></span></div><small>Preparing your fishing dashboard…</small></div></div>
+<noscript><style>#launchSplash{display:none!important}</style><p class="noscript-message" role="alert">ZeroAngler needs JavaScript to run. Please enable JavaScript and reload this page.</p></noscript>
 <main class="wrap" id="view"><section class="seo-intro"><h2>Fishing forecasts and trip planning for anglers</h2><p>ZeroAngler brings local weather, modeled tide estimates, moon phases and solunar windows together to help anglers plan fishing sessions. Save private fishing spots, record trips, review gear setups and learn from an angler community. Forecast scores are planning guidance, not a promise of a catch or a substitute for official marine safety information.</p></section></main>
 <footer class="site-footer wrap"><div class="footer-inner"><div class="footer-brand"><b>ZeroAngler</b><small>Fish On!</small><p>Plan better sessions with local weather, modeled tides, moon phases, fishing windows and a private trip journal — built to help anglers make informed decisions on the water.</p></div><div class="footer-links"><button type="button" data-tab="about">About · Privacy · Safety</button><button type="button" id="footerInstall" class="footer-install-link" data-act="install">Install ZeroAngler</button></div><small class="copyright">© 2027 <a class="creator-credit" href="https://jolanclarksorillo.site/" target="_blank" rel="noopener noreferrer">Jolan Clark Sorillo</a>. All rights reserved.</small></div></footer>
 <dialog id="locDlg" aria-label="Choose location">
@@ -68,7 +69,7 @@
   <form id="searchForm"><h3>Search a town or city</h3><div class="row"><input name="q" placeholder="Carles" aria-label="Place name"><button>Search</button></div></form>
   <ul class="list" id="results"></ul>
   <h3>Saved spots</h3><ul class="list" id="spots"></ul>
-  <label>Save current location as<input id="spotName" maxlength="60"></label><button data-act="save">Save spot</button>
+  <div class="row save-spot-row"><label for="spotName">Save current location as</label><input id="spotName" maxlength="60" aria-label="Name for this saved fishing spot"><button type="button" data-act="save" aria-label="Save current location to Saved spots">Save spot</button></div>
   <p id="locMsg" class="muted" role="status"></p>
 </dialog>
 <dialog id="mapDlg" class="map-dialog" aria-label="Interactive fishing spot map"><div class="map-dialog-head"><div><b>Explore fishing spots</b><small>Tap anywhere to place a pin.</small></div><button type="button" data-act="mapClose" aria-label="Close map">×</button></div><div class="map-toolbar"><button type="button" data-act="mapCenter">◎ Center on my location</button><span id="mapStatus" class="muted" role="status"></span></div><div id="map"></div><div class="map-dialog-foot"><button id="usePin" class="primary" hidden>Use this pin</button></div></dialog>
@@ -80,7 +81,7 @@
 <button type="button" data-tab="community" aria-label="Community"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5.2a3.2 3.2 0 0 1 0 6.2m1.3 2.5a6 6 0 0 1 4.2 5.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="nav-label">Community</span></button>
 <button type="button" data-tab="gear" aria-label="Gear"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 18.2 4.8M5.2 17.8l3 3M7.8 15.2l3 3M10.4 12.6l3 3M13 10l3 3M15.6 7.4l3 3M18.2 4.8l1.2-2.1 2.1 1.2-1.2 2.1M18.2 4.8l2.7 1.6M19.3 3.5c1.7-.1 2.7.9 2.6 2.6-.1 1.4-1.2 2.2-2.5 2.1-1.2-.1-1.8.7-1.7 1.8.1 1.2 1.1 1.8 2.1 1.4" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nav-label">Gear</span></button>
 </nav>
-<noscript><p>ZeroAngler needs JavaScript.</p></noscript>
+
 <script>/*SUNCALC*/</script>
 <script>/*CORE*/</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/dist/umd/supabase.min.js" defer></script>
