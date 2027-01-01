@@ -135,8 +135,7 @@ with sync_playwright() as p:
     assert not desktop_errors, repr(desktop_errors)
     dp.screenshot(path=shots/'desktop-gear.png', full_page=True)
     desktop.close()
-    b.close()
-# A blocked Community SDK must show a retryable error instead of an endless loading state.
+    # A blocked Community SDK must show a retryable error instead of an endless loading state.
     blocked = b.new_context(viewport={'width':390,'height':844'}, timezone_id='Asia/Manila')
     blocked.route('**/cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/dist/umd/supabase.min.js', lambda route: route.abort())
     bp = blocked.new_page()
@@ -147,5 +146,6 @@ with sync_playwright() as p:
     bp.click('[data-community=retry]'); bp.wait_for_selector('.community-error')
     assert 'Retry Community' in bp.locator('.community-error').inner_text()
     blocked.close()
+    b.close()
     print('errors:', errors); assert not errors
     print('e2e passed')
