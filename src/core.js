@@ -138,9 +138,9 @@
   function rigTip({ depth, wind, gust, moving, rodMax, lureG }) {
     const sizes = [2, 3, 5, 7, 10, 14, 18, 21];
     let i = depth === 'deep' ? 4 : depth === 'mid' ? 2 : 1;
-    const why = [depth === 'deep' ? 'water over 5 m' : depth === 'mid' ? 'water 2 to 5 m' : 'water under 2 m'];
+    const why = [depth === 'deep' ? 'water over 5 m' : depth === 'mid' ? 'water 2 to 5 m' : depth === 'shallow' ? 'water under 2 m' : 'depth not selected (light starting rig)'];
     if (wind >= 25) { i += 2; why.push('strong wind'); } else if (wind >= 14) { i += 1; why.push('moderate wind'); }
-    if (moving && depth !== 'shallow') { i += 1; why.push('moving tide'); }
+    if (moving && (depth === 'mid' || depth === 'deep')) { i += 1; why.push('moving tide'); }
     i = Math.min(i, sizes.length - 1);
     const wanted = sizes[i];
     while (i > 0 && sizes[i] + lureG > rodMax) i--;

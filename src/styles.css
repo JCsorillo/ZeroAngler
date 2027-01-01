@@ -1081,3 +1081,99 @@ body.admin-route #view{margin-inline:auto}
  .data-action-card,.data-delete-card{grid-column:1;min-height:88px;padding:14px}
  .data-action-icon{width:38px;height:38px}
 }
+
+/* v1.5.3 whole-site layout cleanup */
+body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+main.wrap{flex:1 0 auto;width:100%}
+.site-footer{margin-top:auto;flex:0 0 auto}
+#view.view-grid{align-items:start!important}
+#view.view-grid>section{height:auto!important;align-self:start;min-height:0}
+#view.view-forecast{align-items:start!important}
+#view.view-forecast>section{height:auto!important;align-self:start;min-height:0}
+#view.view-community,#view.view-trips,#view.view-about,#view.view-admin{align-items:start!important}
+#view.view-community>*,#view.view-trips>*,#view.view-about>*,#view.view-admin>*{height:auto!important;align-self:start}
+#view.view-community>.community-empty{min-height:210px;height:auto!important}
+#view.view-trips>.intelligence{min-height:0}
+#view.view-gear{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;align-items:start!important}
+#view.view-gear>section{height:auto!important;min-width:0;align-self:start}
+#view.view-gear>section:has(#gearForm){grid-column:1/span 7!important;grid-row:1!important}
+#view.view-gear>.gear-guide{grid-column:8/span 5!important;grid-row:1!important}
+#view.view-gear>.weight-converter{grid-column:1/-1!important;grid-row:2!important;width:100%;min-width:0}
+#view.view-gear>.weight-converter .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:720px}
+#view.view-gear>.weight-converter label{min-width:0;width:100%}
+#view.view-shop{align-items:start!important}
+#view.view-shop>*{height:auto!important;align-self:start}
+#view:has(#import){align-items:start!important}
+#view:has(#import)>section{height:auto!important;align-self:start}
+#view.view-admin{align-items:start!important;min-width:0}
+#view.view-admin>section{height:auto!important;align-self:start}
+.admin-overview-grid{align-items:start!important}
+.admin-overview-card{height:auto!important;align-self:start}
+.admin-workspace{align-items:start!important}
+.admin-workspace-nav{height:auto!important}
+.admin-workspace-content>section{height:auto!important}
+#view.view-admin:has(.admin-passphrase-card){min-height:calc(100svh - 24px);display:flex!important;align-items:center!important;justify-content:center!important}
+.admin-passphrase-card{width:min(100%,560px)!important;max-width:560px!important;margin:24px auto!important}
+#view.view-admin:has(.admin-passphrase-card) .admin-passphrase-card{align-self:center}
+@media(min-width:761px) and (max-width:1050px){
+  #view.view-gear{grid-template-columns:minmax(0,1fr)!important}
+  #view.view-gear>section:has(#gearForm),#view.view-gear>.gear-guide,#view.view-gear>.weight-converter{grid-column:1/-1!important;grid-row:auto!important}
+  #view.view-gear>section:has(#gearForm){max-width:none!important}
+}
+@media(max-width:760px){
+  body{padding-bottom:calc(98px + env(safe-area-inset-bottom))}
+  main.wrap{min-height:0}
+  #view.view-gear{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  #view.view-gear>section:has(#gearForm),#view.view-gear>.gear-guide,#view.view-gear>.weight-converter{grid-column:1/-1!important;grid-row:auto!important}
+  #view.view-gear>.weight-converter .row{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){
+  #view.view-forecast{grid-template-columns:minmax(0,1fr)!important}
+  #view.view-forecast>section{grid-column:1/-1!important}
+}
+
+/* Make desktop-site mode on a physical phone behave like the phone-sized layout. */
+html.touch-compact body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+html.touch-compact header{padding:12px 0 14px}
+html.touch-compact header .wrap{padding-left:14px;padding-right:14px}
+html.touch-compact header .brand-row .brand-logo{width:min(250px,62vw);max-width:250px;max-height:82px}
+html.touch-compact header .place{margin-top:10px;gap:10px}
+html.touch-compact header .place b{font-size:1.08rem}
+html.touch-compact header .place button{min-height:42px;padding:8px 12px;font-size:.84rem}
+html.touch-compact main.wrap{width:100%;max-width:100%;padding-left:14px;padding-right:14px}
+html.touch-compact #view.view-grid,
+html.touch-compact #view:has(>.days),
+html.touch-compact #view:has(#tripForm),
+html.touch-compact #view:has(.community-hero),
+html.touch-compact #view:has(#gearForm),
+html.touch-compact #view:has(#import),
+html.touch-compact #view.view-shop,
+html.touch-compact #view.view-admin{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important;align-items:start!important;padding:12px 14px 24px!important}
+html.touch-compact #view.view-grid>*,
+html.touch-compact #view:has(>.days)>*,
+html.touch-compact #view:has(#tripForm)>*,
+html.touch-compact #view:has(.community-hero)>*,
+html.touch-compact #view:has(#gearForm)>*,
+html.touch-compact #view:has(#import)>*,
+html.touch-compact #view.view-shop>*,
+html.touch-compact #view.view-admin>*{grid-column:1/-1!important;grid-row:auto!important;width:100%;height:auto!important;min-width:0;max-width:100%;align-self:start}
+html.touch-compact #view.view-grid>section{padding:16px 15px;border-radius:16px}
+html.touch-compact #view.view-community>.community-auth-panel{display:block!important}
+html.touch-compact #view.view-community>.community-feed{display:block!important}
+html.touch-compact #view.view-trips #tripForm>.row{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.touch-compact #view.view-gear{grid-template-columns:minmax(0,1fr)!important}
+html.touch-compact #view.view-gear>section:has(#gearForm),
+html.touch-compact #view.view-gear>.gear-guide,
+html.touch-compact #view.view-gear>.weight-converter{grid-column:1/-1!important;grid-row:auto!important}
+html.touch-compact #view.view-gear .gear-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.touch-compact #view.view-gear>.weight-converter .row{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
+html.touch-compact .admin-workspace{grid-template-columns:minmax(0,1fr)!important;gap:10px}
+html.touch-compact .admin-resize-handle{display:none!important}
+html.touch-compact .admin-workspace-nav{position:static;grid-template-columns:repeat(3,minmax(0,1fr))}
+html.touch-compact .admin-overview-grid{grid-template-columns:minmax(0,1fr)}
+html.touch-compact .admin-overview-grid>.admin-overview-card{grid-column:1/-1!important}
+html.touch-compact nav[aria-label="Main navigation"]{width:min(620px,calc(100% - 24px));left:50%;right:auto;bottom:10px;transform:translateX(-50%);padding:6px 8px;gap:2px}
+html.touch-compact nav[aria-label="Main navigation"] button{min-width:0;padding:6px 3px;font-size:.72rem}
+html.touch-compact nav[aria-label="Main navigation"] .home-nav{width:58px;height:58px;min-height:58px}
+html.touch-compact .site-footer{padding-left:14px;padding-right:14px}
+@media(prefers-reduced-motion:reduce){html.touch-compact *{scroll-behavior:auto!important}}

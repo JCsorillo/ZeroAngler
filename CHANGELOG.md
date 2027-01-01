@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.5.3 — Responsive layout and sample-data cleanup
+
+- Reworked the dashboard layout so cards size to their content instead of stretching to neighboring cards, reducing empty card space.
+- Explicitly placed the Gear setup, reel reference and weight converter in a balanced desktop grid; fixed the converter's narrow auto-placement column.
+- Added a touch-device viewport recovery for phones using browser desktop-site mode, so the public pages and admin workspace return to a phone-width layout.
+- Made the trip log start with blank fish-count, method and approach fields; examples remain placeholders, not saved values.
+- Removed the default shallow-water assumption until the angler selects a depth; tackle guidance now labels an unset depth honestly.
+- Added coverage for narrow touch layouts, blank sample fields, page overflow and gear converter placement.
+- Bumped the service-worker cache to v1.5.3.
+
+
 ## 1.5.0 — Admin workspace and affiliate catalog
 
 - Added a unified, role-protected Admin workspace for Community moderation and affiliate product management.

@@ -1,7 +1,7 @@
 /* ZeroAngler UI */
 (function () {
   'use strict';
-  const Z = window.ZA, VERSION = '1.5.2';
+  const Z = window.ZA, VERSION = '1.5.3';
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -27,6 +27,16 @@
     }
   }
   applyTheme();
+  // Some mobile browsers keep a wide desktop layout viewport when "Request desktop site" is enabled.
+  // Restore the physical-device viewport for touch devices so the responsive layout remains usable.
+  const compactTouchDevice = window.matchMedia?.('(pointer: coarse)').matches && window.screen?.width <= 900;
+  if (compactTouchDevice) {
+    document.documentElement.classList.add('touch-compact');
+    const viewportMeta = document.querySelector('meta[name="viewport"]');
+    if (viewportMeta && window.innerWidth > window.screen.width * 1.25) {
+      viewportMeta.setAttribute('content', `width=${window.screen.width}, initial-scale=1, viewport-fit=cover`);
+    }
+  }
   function animateThemeWave() {
     const wave = $('#themeWave');
     if (!wave) return;
@@ -91,11 +101,13 @@
   // One early demo profile shipped with example values saved as real inputs.
   // Clear only that exact known sample so examples remain placeholders, not user data.
   const gearDemo = { reelType: 'baitcasting', rod: 'ML', rodMax: '18', lureG: '3', line: '22lb', leader: '20 lb fluoro' };
-  if (Object.entries(gearDemo).every(([key, value]) => String(gear[key] ?? '') === value)) {
-    gear = { ...gear, rod: '', rodMax: '', lureG: '', line: '', leader: '' };
+  const legacyGearDemo = { reelType: 'spinning', reel: '3000', rod: 'ML', rodMax: '18', lureG: '3', line: 'PE 0.8', leader: '20 lb fluoro' };
+  if (Object.entries(gearDemo).every(([key, value]) => String(gear[key] ?? '') === value) ||
+      Object.entries(legacyGearDemo).every(([key, value]) => String(gear[key] ?? '') === value)) {
+    gear = { ...gear, reel: '', rod: '', rodMax: '', lureG: '', line: '', leader: '' };
     store.set('gear', gear);
   }
-  let depth = store.get('depth', 'shallow');
+  let depth = store.get('depth', '');
   let data = null, dayIx = 0, loadSeq = 0, msg = '', loadingForecast = false;
 
   const spotNear = p => spots.find(s => Z.km(s, p) <= 1);
@@ -239,7 +251,7 @@
         <div class="row"><button data-obs="high">It was high tide</button><button data-obs="low">It was low tide</button></div>
         ${obs().length ? '<button data-act="undoObs">Remove last observation</button>' : ''}<p id="obsMsg" class="muted" role="status"></p>`;
     } else out += '<p>No tide data here. This looks inland or the tide service did not answer. Weather and moon times still work.</p>';
-    out += `</section><section class="panel-rig"><h2>What to tie on</h2><label>Water depth where you cast<select id="depth">${[['shallow', 'Under 2 m'], ['mid', '2 to 5 m'], ['deep', 'Over 5 m']].map(([v, n]) => `<option value="${v}"${v === depth ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
+    out += `</section><section class="panel-rig"><h2>What to tie on</h2><label>Water depth where you cast<select id="depth"><option value=""${depth ? '' : ' selected'} disabled>Choose depth</option>${[['shallow', 'Under 2 m'], ['mid', '2 to 5 m'], ['deep', 'Over 5 m']].map(([v, n]) => `<option value="${v}"${v === depth ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
       <p class="tip">Start with a <b>${tip.jig} g jig head</b> and a paddle tail (about ${tip.total} g total).</p>
       <p class="muted">For ${isToday ? 'now' : clock(ref.t)}: ${tip.why.join(', ')}, wind ${Math.round(ref.wind)} km/h.</p>
       ${gearCheckReady ? `<p class="muted">Your rod: ${esc(gear.rod || 'Not specified')}, rated up to ${esc(gear.rodMax)} g. ${tip.capped ? 'Suggested jig weight reduced to stay within your rod rating.' : ''}</p>` : '<p class="muted">Add your rod maximum lure weight and typical lure weight in Gear to enable setup compatibility checks.</p>'}
@@ -286,8 +298,8 @@
       ? `<p class="muted">${p.n} trip${p.n === 1 ? '' : 's'} with saved conditions · ${p.withFish} with fish · ${p.zero} zero-catch · ${p.fish} fish recorded.</p>`
       : '<p class="muted">Condition comparisons appear as you save trips while forecast data is available. Trips without conditions are still kept in your journal.</p>';
     return `<section><h2>Log a trip at ${esc(place.name)}</h2><p class="muted">Zero-catch sessions matter just as much. Record what you tried so your own history can become useful.</p>
-      <form id="tripForm"><div class="row"><label>When<input type="datetime-local" name="when" required value="${localInput(Date.now())}"></label><label>Fish caught<input type="number" name="count" min="0" max="999" step="1" value="0" required></label></div>
-      <div class="row"><label>Fishing method<select name="method"><option value="spinning">Spinning</option><option value="baitcasting">Baitcasting</option><option value="other">Other</option></select></label><label>Approach<select name="approach"><option value="lure">Lure fishing</option><option value="bait-and-wait">Bait and wait</option><option value="other">Other</option></select></label></div>
+      <form id="tripForm"><div class="row"><label>When<input type="datetime-local" name="when" required value="${localInput(Date.now())}"></label><label>Fish caught<input type="number" name="count" min="0" max="999" step="1" placeholder="e.g. 0" required></label></div>
+      <div class="row"><label>Fishing method<select name="method" required><option value="" selected disabled>Choose method</option><option value="spinning">Spinning</option><option value="baitcasting">Baitcasting</option><option value="other">Other</option></select></label><label>Approach<select name="approach" required><option value="" selected disabled>Choose approach</option><option value="lure">Lure fishing</option><option value="bait-and-wait">Bait and wait</option><option value="other">Other</option></select></label></div>
       <div class="row"><label>Species<input name="species" maxlength="60" placeholder="e.g. snapper"></label><label>Lure or bait<input name="lure" maxlength="60" placeholder="Name or type"></label></div>
       <label>Notes<textarea name="notes" rows="2" maxlength="500" placeholder="Retrieve, rig, depth, structure, what changed…"></textarea></label><label>Photo (optional)<input type="file" name="photo" accept="image/*"></label>
       <button class="primary">Save trip</button><p id="tripMsg" class="muted" role="status"></p></form></section>
@@ -926,7 +938,7 @@
       const btn = f.querySelector('button'); btn.disabled = true;
       try {
         const photo = v.photo && v.photo.size ? await shrink(v.photo) : '';
-        await putTrip({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), t, count, species: v.species.trim(), lure: v.lure.trim(), method: v.method || 'spinning', approach: v.approach || 'lure', notes: v.notes.trim(), photo, spot: place.name, lat: place.lat, lon: place.lon, cond: conditions(t) });
+        await putTrip({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), t, count, species: v.species.trim(), lure: v.lure.trim(), method: v.method, approach: v.approach, notes: v.notes.trim(), photo, spot: place.name, lat: place.lat, lon: place.lon, cond: conditions(t) });
         render();
       } catch { say('Could not save. Try a different photo or free up storage.'); btn.disabled = false; }
     }

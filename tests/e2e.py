@@ -43,6 +43,11 @@ with sync_playwright() as p:
     pg.click('header [data-act=loc]'); pg.click('[data-act=detect]'); pg.wait_for_function("document.querySelector('#placeName').textContent=='My location'"); pg.wait_for_selector('.score')
     # trips
     pg.click('[data-tab=trips]')
+    assert pg.input_value('#tripForm [name=count]') == ''
+    assert pg.input_value('#tripForm [name=method]') == ''
+    assert pg.input_value('#tripForm [name=approach]') == ''
+    pg.select_option('#tripForm [name=method]', 'spinning')
+    pg.select_option('#tripForm [name=approach]', 'lure')
     pg.fill('[name=notes]', 'Keep these typed notes when I save a spot.')
     pg.click('header [data-act=loc]'); pg.wait_for_selector('#locDlg[open]'); pg.fill('#spotName', 'Test saved spot'); pg.click('[data-act=save]')
     assert pg.locator('#tripForm [name=notes]').input_value() == 'Keep these typed notes when I save a spot.', 'saving a spot must not clear typed trip notes'
@@ -85,6 +90,10 @@ with sync_playwright() as p:
     pg.wait_for_selector('#gearForm select[name=reelType]')
     assert pg.locator('#gearForm select[name=reelType]').input_value() == 'spinning'
     assert pg.locator('#gearForm [name=rod]').is_visible()
+    for field in ('reel','gearRatio','maxDrag','rodLength','rodMax','lureG','line','leader'):
+        assert pg.locator('#gearForm [name="'+field+'"]').input_value() == '', field + ' must start empty; examples are placeholders'
+    converter = pg.locator('.weight-converter')
+    assert converter.bounding_box()['width'] >= pg.locator('#view').bounding_box()['width'] * .85, 'weight converter must span the Gear grid'
     pg.select_option('#gearForm [name=reelType]', 'baitcasting')
     pg.wait_for_selector('#gearForm [name=reelProfile]')
     assert pg.locator('#gearForm [name=rod]').is_visible()
@@ -137,9 +146,26 @@ with sync_playwright() as p:
     gear_card = dp.locator('#gearForm').locator('xpath=ancestor::section[1]')
     guide_card = dp.locator('.gear-guide')
     assert abs(gear_card.bounding_box()['y'] - guide_card.bounding_box()['y']) < 12, 'gear cards should align on desktop'
+    assert dp.locator('.weight-converter').bounding_box()['width'] > dp.locator('#view').bounding_box()['width'] * .8, 'weight converter should occupy the full row'
+    assert dp.locator('.panel-score').bounding_box()['height'] < dp.locator('.panel-tide').bounding_box()['height'], 'forecast score card should size to content rather than stretch to tide height'
     assert not desktop_errors, repr(desktop_errors)
     dp.screenshot(path=shots/'desktop-gear.png', full_page=True)
     desktop.close()
+    # Phone-sized touch device requesting a desktop site: restore the physical device viewport.
+    phone_desktop = b.new_context(viewport={'width':980,'height':1600}, screen={'width':393,'height':852}, has_touch=True, timezone_id='Asia/Manila')
+    mdesk = phone_desktop.new_page()
+    mdesk.route('**/*', lambda r: r.fulfill(json=fixture(r.request.url), headers={'access-control-allow-origin':'*'}) if 'open-meteo' in r.request.url else (r.continue_() if r.request.url.startswith('file:') or 'cdn.jsdelivr.net' in r.request.url or 'nvtlofdxzqrhzhvuetlr.supabase.co' in r.request.url else r.abort()))
+    mdesk.goto((root/'dist/index.html').as_uri()); mdesk.wait_for_selector('.score', timeout=45000)
+    assert mdesk.locator('html').evaluate('(e)=>e.classList.contains("touch-compact")'), 'touch devices in wide desktop mode should recover a compact viewport'
+    assert mdesk.evaluate('window.innerWidth') <= 500, 'phone desktop-site mode should use the physical viewport width'
+    assert mdesk.evaluate('document.documentElement.scrollWidth') <= mdesk.evaluate('window.innerWidth') + 1
+    for tab in ('shop','trips','community','gear'):
+        mdesk.click('[data-tab="'+tab+'"]')
+        mdesk.wait_for_timeout(80)
+        assert mdesk.evaluate('document.documentElement.scrollWidth') <= mdesk.evaluate('window.innerWidth') + 1, tab + ' overflows on phone desktop-site mode'
+    mdesk.click('[data-tab=gear]'); mdesk.wait_for_selector('.weight-converter')
+    assert mdesk.locator('.weight-converter').bounding_box()['width'] > 250, 'weight converter should be full width on a phone'
+    phone_desktop.close()
     # A blocked Community SDK must show a retryable error instead of an endless loading state.
     blocked = b.new_context(viewport={'width':390,'height':844}, timezone_id='Asia/Manila')
     blocked.route('**/cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/dist/umd/supabase.min.js', lambda route: route.abort())

@@ -19,7 +19,7 @@ The production build creates horizontal, square and circular full-wordmark logo 
 - Curated affiliate products from trusted stores are part of the public-launch scope, subject to merchant-program rules and commercial data licensing.
 - Forecast scores are planning aids, never catch probabilities or safety guarantees.
 
-## Current prototype (v1.5.2)
+## Current prototype (v1.5.3)
 
 The supplied prototype includes:
 - Current-location detection, town/city search, map pin and saved spots.
@@ -99,7 +99,7 @@ See [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md), [docs/FISH_ACTIVITY_RESEARCH.m
 Copyright (c) 2026 Jolan Clark Sorillo (xLarck). All rights reserved; see [LICENSE](LICENSE). Third-party components keep their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 
-## Responsive desktop layout\n\nDesktop and tablet layouts use responsive bento grids for the forecast, trip journal, community, gear and account pages. The mobile interface remains a single-column layout. Browser end-to-end tests cover both mobile and desktop viewports.\n\n## Admin workspace and affiliate shop
+## Responsive desktop layout\n\nDesktop and tablet layouts use content-sized bento grids for the forecast, trip journal, community, gear, account and Admin pages. Small touch devices are kept at their physical viewport width even when the browser's desktop-site mode is requested. Forms use blank fields with examples as placeholders rather than prefilled sample records.\n\n## Admin workspace and affiliate shop
 
 Sign in through Community with the account assigned the server-managed `app_metadata.role = admin` claim. After signing out and back in, the Admin navigation appears. The Admin workspace contains Community moderation and Affiliate products. Product images are stored in the public `shop-products` bucket; only admins can upload, replace or delete them. Public visitors can read published product rows only. Product writes and image mutations are enforced by Supabase RLS, not by hiding the Admin link. Published listings require an HTTPS merchant/affiliate URL. Do not upload images or product descriptions unless you have permission to use them. Keep merchant prices and stock claims current, and follow each affiliate program's disclosure and link rules.
 
