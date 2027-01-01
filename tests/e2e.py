@@ -24,7 +24,7 @@ with sync_playwright() as p:
         pg.screenshot(path=root/'shots'/'forecast-startup-failure.png', full_page=True)
         raise AssertionError('Forecast startup failed. view='+pg.locator('#view').inner_text()+'; errors='+repr(errors)+'; failed_requests='+repr(failed_requests)) from ex
     assert pg.locator('.brand-row #themeToggle').is_visible(); assert pg.locator('.place #themeToggle').count() == 0; pg.click('#themeToggle'); pg.wait_for_function("document.documentElement.dataset.theme === 'light'"); assert pg.locator('#themeWave').count() == 1; assert pg.locator('#installApp').count() == 0; assert pg.locator('#installDlg').count() == 1; assert pg.locator('#footerInstall').is_visible(); pg.click('#footerInstall'); pg.wait_for_selector('#installDlg[open]'); assert pg.locator('#installConfirm').inner_text() == 'Install browser app'; pg.click('[data-act=installClose]'); pg.wait_for_function("!document.querySelector('#installDlg').open")
-    pg.click('header [data-act=loc]'); pg.wait_for_selector('#locDlg[open]'); box=pg.locator('#locDlg').bounding_box(); assert abs((box['y']+box['height']/2)-422) < 80; pg.click('[data-act=close]'); pg.locator('[data-act=map]').scroll_into_view_if_needed(); pg.click('[data-act=map]'); pg.wait_for_selector('#mapDlg[open]'); assert pg.locator('[data-act=mapCenter]').is_visible(); pg.click('[data-act=mapClose]'); pg.click('[data-tab=community]'); pg.wait_for_selector('.community-hero'); assert 'Good catches' in pg.locator('.community-hero').inner_text(); assert pg.locator('[data-auth=signup]').inner_text() == 'Create account'; assert pg.locator('[data-auth=signup]').evaluate('(e)=>getComputedStyle(e).color') != pg.locator('[data-auth=signup]').evaluate('(e)=>getComputedStyle(e).backgroundColor'); assert pg.locator('[data-home]').is_visible(); assert pg.locator('[data-home] svg').count() == 1; assert pg.locator('footer .copyright').inner_text().startswith('© 2026'); assert pg.locator('[data-tab=community] .nav-label').inner_text() == 'Community'; pg.click('[data-home]'); pg.wait_for_selector('.score'); pg.screenshot(path=shots/'1-forecast.png')
+    pg.click('header [data-act=loc]'); pg.wait_for_selector('#locDlg[open]'); box=pg.locator('#locDlg').bounding_box(); assert abs((box['y']+box['height']/2)-422) < 80; pg.click('[data-act=close]'); pg.locator('[data-act=map]').scroll_into_view_if_needed(); pg.click('[data-act=map]'); pg.wait_for_selector('#mapDlg[open]'); assert pg.locator('[data-act=mapCenter]').is_visible(); assert not pg.locator('#map').evaluate('(e)=>e.hidden'); pg.click('[data-act=mapClose]'); pg.click('header [data-act=loc]'); pg.wait_for_selector('#locDlg[open]'); pg.click('[data-act=close]'); pg.locator('[data-act=map]').scroll_into_view_if_needed(); pg.click('[data-act=map]'); pg.wait_for_selector('#mapDlg[open]'); assert not pg.locator('#map').evaluate('(e)=>e.hidden'); pg.click('[data-act=mapClose]'); pg.click('[data-tab=community]'); pg.wait_for_selector('.community-hero'); assert 'Good catches' in pg.locator('.community-hero').inner_text(); assert pg.locator('[data-auth=signup]').inner_text() == 'Create account'; assert pg.locator('[data-auth=signup]').evaluate('(e)=>getComputedStyle(e).color') != pg.locator('[data-auth=signup]').evaluate('(e)=>getComputedStyle(e).backgroundColor'); assert pg.locator('[data-home]').is_visible(); assert pg.locator('[data-home] svg').count() == 1; assert pg.locator('footer .copyright').inner_text().startswith('© 2026'); assert pg.locator('[data-tab=community] .nav-label').inner_text() == 'Community'; pg.click('[data-home]'); pg.wait_for_selector('.score'); pg.screenshot(path=shots/'1-forecast.png')
     pg.locator('h2:text("Tide")').scroll_into_view_if_needed(); pg.evaluate("scrollBy(0,500)"); pg.screenshot(path=shots/'x-tide.png')
     pg.screenshot(path=shots/'x-full.png', full_page=True)
     assert pg.evaluate('document.documentElement.scrollWidth') <= 390, 'horizontal overflow'
@@ -42,6 +42,10 @@ with sync_playwright() as p:
     pg.click('header [data-act=loc]'); pg.click('[data-act=detect]'); pg.wait_for_function("document.querySelector('#placeName').textContent=='My location'"); pg.wait_for_selector('.score')
     # trips
     pg.click('[data-tab=trips]')
+    pg.fill('[name=notes]', 'Keep these typed notes when I save a spot.')
+    pg.click('header [data-act=loc]'); pg.wait_for_selector('#locDlg[open]'); pg.fill('#spotName', 'Test saved spot'); pg.click('[data-act=save]')
+    assert pg.locator('#tripForm [name=notes]').input_value() == 'Keep these typed notes when I save a spot.', 'saving a spot must not clear typed trip notes'
+    pg.click('[data-act=close]')
     for i in range(5):
         pg.fill('[name=count]', str(i%2)); pg.fill('[name=species]', '<img src=x onerror=alert(1)>' if i == 0 else 'Snapper'); pg.click('#tripForm button.primary')
         pg.wait_for_function(f"document.querySelectorAll('[data-del]').length=={i+1}")
@@ -132,5 +136,16 @@ with sync_playwright() as p:
     dp.screenshot(path=shots/'desktop-gear.png', full_page=True)
     desktop.close()
     b.close()
-print('errors:', errors); assert not errors
-print('e2e passed')
+# A blocked Community SDK must show a retryable error instead of an endless loading state.
+    blocked = b.new_context(viewport={'width':390,'height':844'}, timezone_id='Asia/Manila')
+    blocked.route('**/cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/dist/umd/supabase.min.js', lambda route: route.abort())
+    bp = blocked.new_page()
+    bp.on('pageerror', lambda e: errors.append(str(e)))
+    bp.goto((root/'dist/index.html').as_uri()); bp.wait_for_selector('.score', timeout=45000)
+    bp.click('[data-tab=community]'); bp.wait_for_selector('.community-error')
+    assert bp.locator('[data-community=retry]').is_visible()
+    bp.click('[data-community=retry]'); bp.wait_for_selector('.community-error')
+    assert 'Retry Community' in bp.locator('.community-error').inner_text()
+    blocked.close()
+    print('errors:', errors); assert not errors
+    print('e2e passed')
