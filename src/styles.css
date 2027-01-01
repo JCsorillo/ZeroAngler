@@ -952,3 +952,29 @@ header .brand-row #themeToggle svg{display:block;width:22px;height:22px}
 body.admin-route header,body.admin-route .site-footer,body.admin-route>nav,body.admin-route nav[aria-label="Main navigation"]{display:none!important}
 body.admin-route{padding-bottom:env(safe-area-inset-bottom)}
 body.admin-route #view{margin-inline:auto}
+
+/* Account data controls: compact, accessible action cards */
+.data-management-section{display:grid;gap:18px}
+.data-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px}
+.data-section-heading h2{margin:2px 0 0}
+.data-section-heading>p{max-width:380px;margin:0;font-size:.86rem;line-height:1.55}
+.data-management-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.data-action-card{position:relative;display:flex;align-items:center;gap:13px;min-width:0;min-height:92px;width:100%;padding:16px;text-align:left;border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer;transition:border-color .18s ease,background .18s ease,transform .18s ease}
+.data-action-card:hover{border-color:var(--water);background:var(--raise);transform:translateY(-1px)}
+.data-action-card:focus-visible{outline:3px solid color-mix(in srgb,var(--water) 38%,transparent);outline-offset:3px}
+.data-action-icon{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:13px;background:var(--wash);color:var(--water);font-size:1.45rem;font-weight:700}
+.data-action-copy{display:grid;gap:4px;min-width:0;flex:1}
+.data-action-copy strong{font-size:.94rem;line-height:1.3}
+.data-action-copy small{font-size:.76rem;line-height:1.45;color:var(--soft);font-weight:400}
+.data-action-arrow{flex:none;color:var(--water);font-size:1rem}
+.data-restore-card{cursor:pointer}
+.data-restore-card input{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%);border:0}
+.data-restore-card:focus-within{outline:3px solid color-mix(in srgb,var(--water) 38%,transparent);outline-offset:3px}
+.data-delete-card{grid-column:1/-1;min-height:76px;border-color:color-mix(in srgb,#c75a50 28%,var(--line))}
+.data-delete-card .data-action-icon{background:color-mix(in srgb,#c75a50 10%,var(--paper));color:#b94c44}
+.data-delete-card .data-action-copy strong{color:#b94c44}
+.data-delete-card:hover{border-color:#c75a50}
+.data-management-status{min-height:0;margin:0;font-size:.82rem}
+.data-management-status:empty{display:none}
+@media(max-width:620px){.data-section-heading{align-items:flex-start;flex-direction:column;gap:6px}.data-section-heading>p{max-width:none}.data-management-grid{grid-template-columns:minmax(0,1fr)}.data-delete-card{grid-column:auto}.data-action-card{min-height:82px;padding:13px}.data-action-icon{width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){.data-action-card{transition:none}.data-action-card:hover{transform:none}}
