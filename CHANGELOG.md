@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.4.5 - 2027-01-01
+- Added a conservative daily planning-score cap for significant wave heights so dangerous seas cannot retain a misleading Good or Very good label.
+- Today's recommended windows now exclude sessions that have already started, not only windows that have fully ended.
+- Added a timeout and explicit error for blocked or stalled external Community SDK loads.
+- Expanded automated coverage for severe-wave score caps, future-only best windows, map reopen behavior, saving a spot without clearing typed trip notes, and blocked Community retry handling.
+
 ## v1.4.4 - 2026-12-31
 - Added wave-height penalties and rough-sea warnings to fishing outlook scoring; high-wave hours are excluded from recommended windows.
 - Today's fishing windows and daily score now use remaining hours only and omit windows that have already ended.
