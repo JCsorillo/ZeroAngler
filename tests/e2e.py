@@ -56,6 +56,9 @@ with sync_playwright() as p:
     pg.select_option('#tripForm [name=method]', 'spinning')
     pg.select_option('#tripForm [name=approach]', 'lure')
     for i in range(5):
+        pg.fill('#tripForm [name=when]', time.strftime('%Y-%m-%dT%H:%M', time.gmtime(time.time()+28800-300)))
+        pg.select_option('#tripForm [name=method]', 'spinning')
+        pg.select_option('#tripForm [name=approach]', 'lure')
         pg.fill('[name=count]', str(i%2)); pg.fill('[name=species]', '<img src=x onerror=alert(1)>' if i == 0 else 'Snapper')
         validity = pg.locator('#tripForm').evaluate("(f)=>({valid:f.checkValidity(),invalid:[...f.elements].filter(e=>!e.checkValidity()).map(e=>({name:e.name,value:e.value,message:e.validationMessage}))})")
         assert validity['valid'], 'trip form invalid before save: '+repr(validity)
