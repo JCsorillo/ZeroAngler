@@ -47,7 +47,6 @@
     wave.addEventListener('animationend', () => wave.classList.remove('run'), { once: true });
   }
   let db = null, memTrips = [];
-  let pendingScanPhoto = '';
   /* ---------- app installation ---------- */
   let deferredInstallPrompt = null;
   window.addEventListener('beforeinstallprompt', event => {
@@ -303,8 +302,8 @@
     return `<section><h2>Log a trip at ${esc(place.name)}</h2><p class="muted">Zero-catch sessions matter just as much. Record what you tried so your own history can become useful.</p>
       <form id="tripForm"><div class="row"><label>When<input type="datetime-local" name="when" required value="${localInput(Date.now())}"></label><label>Fish caught<input type="number" name="count" min="0" max="999" step="1" placeholder="e.g. 0" required></label></div>
       <div class="row"><label>Fishing method<select name="method" required><option value="" selected disabled>Choose method</option><option value="spinning">Spinning</option><option value="baitcasting">Baitcasting</option><option value="other">Other</option></select></label><label>Approach<select name="approach" required><option value="" selected disabled>Choose approach</option><option value="lure">Lure fishing</option><option value="bait-and-wait">Bait and wait</option><option value="other">Other</option></select></label></div>
-      <section class="fish-scan-card" aria-labelledby="fishScanHeading"><div class="fish-scan-copy"><p class="eyebrow">AI CATCH ASSISTANT</p><h3 id="fishScanHeading">Not sure what you caught?</h3><p class="muted">Scan a clear photo to get possible species matches. You stay in control of the final identification.</p></div><button class="primary fish-scan-button" type="button" data-scan-fish><span aria-hidden="true">◎</span> Scan fish</button><input id="fishScanInput" type="file" accept="image/*" capture="environment" hidden><div id="fishScanResult" class="fish-scan-result" role="status" aria-live="polite" hidden></div><label class="fish-scan-attach"><input id="fishScanConsent" type="checkbox"> I agree to send this processed fish photo to Fishial.AI for automated species matching. I understand Fishial may retain it in an upload folder configured for the API key.</label><label class="fish-scan-attach"><input id="attachScanPhoto" type="checkbox"> Attach scan photo to this trip (optional)</label><p class="fish-scan-privacy">Only the selected photo is sent. It is resized and re-encoded in your browser to remove EXIF/GPS metadata; ZeroAngler does not send your saved fishing coordinates. Fishial.AI is an external provider and may add scans to the API key's configured upload folder. Do not scan images containing people, faces, boat registration numbers, documents or other identifying details. ZeroAngler keeps the scan image only in temporary page memory unless you separately choose to attach it to your trip. Consent is requested again for every scan.</p></section>
-      <div class="row"><label>Species<input name="species" maxlength="60" placeholder="Enter species or use Scan fish"></label><label>Lure or bait<input name="lure" maxlength="60" placeholder="Name or type"></label></div>
+      <p class="muted trip-species-note">Not sure of the species? Enter “Unknown” and attach a catch photo. You can update the identification later. Photos stay in your trip journal unless you choose to share them.</p>
+      <div class="row"><label>Species<input name="species" maxlength="60" placeholder="e.g. Unknown, tilapia, or trevally"></label><label>Lure or bait<input name="lure" maxlength="60" placeholder="Name or type"></label></div>
       <label>Notes<textarea name="notes" rows="2" maxlength="500" placeholder="Retrieve, rig, depth, structure, what changed…"></textarea></label><label>Photo (optional)<input type="file" name="photo" accept="image/*"></label>
       <button class="primary" type="submit">Save trip</button><p id="tripMsg" class="muted" role="status"></p></form></section>
       <section class="intelligence"><h2>Your fishing intelligence</h2>${conditionsNote}${p.n ? '<div class="intel-summary"><div><b>' + p.successRate + '%</b><span>sessions with fish</span></div><div><b>' + p.zero + '</b><span>zero-catch sessions</span></div><div><b>' + p.averageFish + '</b><span>fish per session</span></div></div>' : ''}<p class="muted">These are patterns in your own logged sessions, not proof that a condition or lure caused a catch. Groups with fewer than two trips are hidden; small samples can be misleading.</p>
@@ -330,31 +329,6 @@
     img.onerror = () => fail('image');
     img.src = url;
   });
-
-  async function runFishScan(file) {
-    pendingScanPhoto = '';
-    const panel = $('#fishScanResult'), button = $('[data-scan-fish]');
-    if (!file || !panel || !button) return;
-    if (!file.type.startsWith('image/')) { panel.hidden = false; panel.textContent = 'Choose an image from your camera or gallery.'; return; }
-    if (file.size > 12 * 1024 * 1024) { panel.hidden = false; panel.textContent = 'That image is too large. Choose one under 12 MB.'; return; }
-    button.disabled = true; button.textContent = 'Preparing scan…'; panel.hidden = false;
-    panel.innerHTML = '<span class="scan-pulse" aria-hidden="true"></span><b>Preparing your photo</b><p>Removing embedded metadata and optimizing the image…</p>';
-    try {
-      const photo = await shrink(file);
-      const response = await fetch(COMMUNITY_URL + '/functions/v1/zeroangler-fish-identify', {
-        method: 'POST', headers: { apikey: COMMUNITY_KEY, Authorization: 'Bearer ' + COMMUNITY_KEY, 'Content-Type': 'image/jpeg', 'x-zeroangler-consent': 'fishial-photo-analysis-v1' }, body: await (await fetch(photo)).blob()
-      });
-      let result = {}; try { result = await response.json(); } catch {}
-      if (!response.ok) throw new Error(result.message || (response.status === 503 ? 'Fish identification is not configured yet.' : 'The scan could not be completed. Try again.'));
-      const candidates = (result.matches || []).slice(0, 3);
-      if (!candidates.length) { panel.innerHTML = '<b>No confident match yet.</b><p>Try a clear side-on photo in good light, with the whole fish visible. You can still enter the species manually.</p>'; pendingScanPhoto = photo; return; }
-      pendingScanPhoto = photo;
-      panel.innerHTML = '<div class="scan-result-heading"><b>Possible matches</b><span>AI suggestions · verify before saving</span></div>' + candidates.map((x,i) => '<button type="button" class="scan-candidate" data-scan-use="'+i+'"><span><b>'+esc(x.commonName || 'Unknown species')+'</b><small>'+esc(x.scientificName || 'Scientific name unavailable')+'</small></span><strong>'+Math.round(Math.max(0,Math.min(1,Number(x.confidence)||0))*100)+'%</strong></button>').join('') + '<p class="scan-disclaimer">The percentage is a model confidence score, not a verified probability of accuracy. AI can misidentify similar-looking fish. Confirm with a reliable local species guide; never use this result to decide whether a fish is safe to eat or legal to retain.</p>';
-      panel.dataset.matches = JSON.stringify(candidates);
-    } catch (error) {
-      panel.innerHTML = '<b>Scan unavailable</b><p>'+esc(error.message || 'Check your connection and try again.')+'</p><p>You can still enter the species yourself or save the trip without a species.</p>';
-    } finally { button.disabled = false; button.innerHTML = '<span aria-hidden="true">◎</span> Scan fish'; }
-  }
 
   /* ---------- gear and about ---------- */
   const gearView = () => {
@@ -944,18 +918,6 @@
     else if (d.act === 'loc') { drawSpots(); $('#results').innerHTML = ''; $('#locMsg').textContent = ''; $('#map').hidden = true; $('#usePin').hidden = true; dlg().showModal(); }
     else if (d.act === 'close') dlg().close();
     else if (d.act === 'detect') detect();
-    else if (b.hasAttribute('data-scan-fish')) { const panel=$('#fishScanResult'); if(!$('#fishScanConsent')?.checked){if(panel){panel.hidden=false;panel.textContent='Please confirm that you want to send this photo to Fishial.AI before scanning.';}return;} $('#fishScanInput')?.click(); }
-    else if (d.scanUse !== undefined) {
-      const panel=$('#fishScanResult'), matches=JSON.parse(panel?.dataset.matches||'[]'), index=Number(d.scanUse), match=matches[index];
-      if(match){
-        const field=$('#tripForm [name="species"]');
-        if(field){field.value=match.commonName||match.scientificName||'';field.dispatchEvent(new Event('input',{bubbles:true}));}
-        panel.querySelectorAll('.scan-candidate').forEach((el,i)=>{el.classList.toggle('selected',i===index);el.setAttribute('aria-pressed',i===index?'true':'false');});
-        const note=panel.querySelector('.scan-disclaimer');
-        if(note)note.textContent='Suggestion selected and copied into Species. Check the fish carefully and edit the name if needed before saving.';
-        panel.classList.remove('scan-confirmed'); void panel.offsetWidth; panel.classList.add('scan-confirmed');
-      }
-    }
     else if (d.act === 'map') showMap();
     else if (d.act === 'mapCenter') centerMapOnUser();
     else if (d.act === 'mapClose') $('#mapDlg').close();
@@ -1048,26 +1010,14 @@
       if (!Number.isInteger(count) || count < 0) return say('Fish caught must be 0 or more.');
       const btn = f.querySelector('button'); btn.disabled = true;
       try {
-        const photo = v.photo && v.photo.size ? await shrink(v.photo) : (pendingScanPhoto && $('#attachScanPhoto')?.checked ? pendingScanPhoto : '');
+        const photo = v.photo && v.photo.size ? await shrink(v.photo) : '';
         await putTrip({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), t, count, species: v.species.trim(), lure: v.lure.trim(), method: v.method, approach: v.approach, notes: v.notes.trim(), photo, spot: place.name, lat: place.lat, lon: place.lon, cond: conditions(t) });
-        pendingScanPhoto = ''; render();
+        render();
       } catch { say('Could not save. Try a different photo or free up storage.'); btn.disabled = false; }
     }
   });
   document.addEventListener('change', async e => {
     const el = e.target;
-    if (el.id === 'fishScanInput' && el.files?.[0]) {
-      const consent = $('#fishScanConsent');
-      if (!consent?.checked) {
-        const panel = $('#fishScanResult');
-        if (panel) { panel.hidden = false; panel.textContent = 'Scan cancelled because photo-sharing consent was not active.'; }
-        el.value = '';
-        return;
-      }
-      consent.checked = false; // Consent is per scan, never silently reused.
-      await runFishScan(el.files[0]);
-      el.value = '';
-    }
     if(el.id==='shopSearch'||el.id==='shopCategory')filterShopProducts();
     if (el.id === 'depth') { depth = el.value; store.set('depth', depth); render(); }
     if (el.name === 'reelType' && el.form?.id === 'gearForm') { gear = { ...gear, ...Object.fromEntries(new FormData(el.form)), reelType: el.value }; render(); }
