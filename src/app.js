@@ -478,7 +478,7 @@
     return h+'</section>';
   }
   let adminSection='community', editingProductId=null, adminNotice='';
-  const slugifyProduct = value => String(value||'').toLowerCase().normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,140);
+  const slugifyProduct = value => String(value||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,140) || ('product-'+Date.now());
   function productImageUrl(c,path){
     if(!path)return '';
     const result=c.storage.from('shop-products').getPublicUrl(path);
