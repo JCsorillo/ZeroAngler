@@ -1450,3 +1450,17 @@ header .place .place-change-link:focus-visible{outline:2px solid var(--sun);outl
 .live-bait li{margin:9px 0}
 .live-bait li span{display:block;color:var(--soft);font-size:.9rem;margin-top:2px}
 @media(max-width:560px){header .place .place-change-link{padding:5px 1px;font-size:.84rem;gap:5px}}
+
+
+/* Gear maintenance guide */
+.maintenance-guide,.attractant-guide{min-width:0}
+.maintenance-intro .eyebrow{font-size:.75rem;letter-spacing:.12em;font-weight:800;color:var(--water);margin:0 0 5px}
+.maintenance-benefits{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.maintenance-benefits span{padding:6px 10px;border-radius:999px;background:var(--wash);font-size:.82rem;font-weight:650;color:var(--water)}
+.maintenance-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.maintenance-output{padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--wash);min-width:0}
+.maintenance-output h3{margin-top:0}.maintenance-output h4{margin:17px 0 7px}
+.maintenance-output ol,.maintenance-output ul,.attractant-guide ul{padding-left:22px}
+.maintenance-output li,.attractant-guide li{margin:8px 0;line-height:1.5}
+.maintenance-output .warn{padding:11px 13px;border-left:4px solid var(--buoy);background:color-mix(in srgb,var(--buoy) 9%,var(--raise));border-radius:0 10px 10px 0}
+@media(max-width:560px){.maintenance-controls{grid-template-columns:minmax(0,1fr);gap:4px}.maintenance-output{padding:12px}}
