@@ -16,10 +16,10 @@ The production build creates horizontal, square and circular full-wordmark logo 
 - Fishing spots are private by default; public sharing must be an explicit opt-in.
 - Local-first storage and user-controlled backup/restore.
 - Spinning is the initial default, with support planned for baitcasting, lure fishing and bait-and-wait configurations.
-- ZeroAngler runs in free-only, non-commercial mode. The affiliate Shop is paused; no paid integrations or subscriptions are enabled.
+- ZeroAngler is designed to run without paid integrations or subscriptions. The Shop is a static catalogue of manually supplied affiliate links; it does not use a product API or database.
 - Forecast scores are planning aids, never catch probabilities or safety guarantees.
 
-## Current prototype (v1.5.8)
+## Current prototype (v1.5.9)
 
 The supplied prototype includes:
 - Current-location detection, town/city search, map pin and saved spots.
@@ -34,7 +34,7 @@ The supplied prototype includes:
 - Supabase-backed community with an X-inspired chronological timeline, user profiles, expandable replies, pending posts/comments, reporting and admin moderation. Content is not public until approved.
 - Trips use manual fish identification and optional locally stored catch photos; external AI recognition is disabled.
 - Protected Admin workspace for Community moderation. Affiliate product administration is dormant while the Shop is paused.
-- Shop/affiliate catalogue is paused in free-only mode to preserve eligibility for non-commercial public data services.
+- Shop/affiliate catalogue uses a static list in `src/app.js`; merchants and product links are added manually. Affiliate links can make use of some third-party free APIs commercial—check their terms before enabling monetized links.
 
 ## Fish identification and UX safeguards
 
@@ -122,4 +122,4 @@ To enable the admin console: create and confirm your account in Community, then 
 
 ## Free-only operating mode
 
-ZeroAngler is intentionally limited to free tiers and non-commercial operation. The Supabase organization is on the Free plan, the development branch was not created, GitHub Pages uses the default free `github.io` URL, AI fish scanning is disabled, and the affiliate Shop is paused. See [the zero-cost operating policy](docs/PRODUCTION_HARDENING.md#zero-cost-operating-policy).
+ZeroAngler is intentionally limited to free tiers and non-commercial operation. The Supabase organization is on the Free plan, the development branch was not created, GitHub Pages uses the default free `github.io` URL, AI fish scanning is disabled, and the affiliate Shop is a manually maintained static catalogue. See [the zero-cost operating policy](docs/PRODUCTION_HARDENING.md#zero-cost-operating-policy).
