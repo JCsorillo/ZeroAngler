@@ -190,6 +190,7 @@ with sync_playwright() as p:
     assert mdesk.locator('.community-x-layout').evaluate('(e)=>getComputedStyle(e).gridTemplateColumns.trim().split(/\\s+/).length === 1'), 'Community must become a single-column timeline on mobile'
     mdesk.click('[data-tab=gear]'); mdesk.wait_for_selector('.weight-converter')
     assert mdesk.locator('.weight-converter').bounding_box()['width'] > mdesk.locator('#view').bounding_box()['width'] * .85, 'weight converter should be full width on a phone in desktop-site mode'
+    mdesk.click('[data-home]'); mdesk.wait_for_selector('.panel-score')
     assert mdesk.locator('.panel-score').bounding_box()['width'] > mdesk.locator('#view').bounding_box()['width'] * .85, 'forecast cards should stack at phone width in desktop-site mode'
     mdesk.goto((root/'dist/admin.html').as_uri()); mdesk.wait_for_selector('.admin-login', timeout=45000)
     assert mdesk.locator('#view').evaluate('(e)=>e.scrollWidth <= e.clientWidth + 1'), 'admin login should not overflow a touch device in desktop-site mode'
