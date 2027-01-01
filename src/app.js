@@ -753,8 +753,34 @@
   async function moderateCommunity(type,id,status){if(!communityUser||communityUser.app_metadata?.role!=='admin')return;const c=communityDb(),table=type==='post'?'community_posts':type==='comment'?'community_comments':'community_reports',r=await c.from(table).update({status,reviewed_at:new Date().toISOString(),reviewed_by:communityUser.id}).eq('id',id);if(r.error){alert(r.error.message);return;}await c.from('community_moderation_log').insert({moderator_id:communityUser.id,target_type:type,target_id:id,action:type==='report'?'dismiss_report':status==='hidden'?'hide':status==='approved'?'approve':'reject'});render();}
   async function createCommunityPost(form){const c=communityDb(),fd=new FormData(form),file=fd.get('photo'),title=String(fd.get('title')||'').trim(),body=String(fd.get('body')||'').trim();if(title.length<4||title.length>120||!body||body.length>4000)throw new Error('Check the title and post text.');let image_path=null;if(file&&file.size){if(file.size>5*1024*1024||!['image/jpeg','image/png','image/webp'].includes(file.type))throw new Error('Choose JPG, PNG or WebP up to 5 MB.');const safeDataUrl=await shrink(file),safeBlob=await (await fetch(safeDataUrl)).blob();image_path=communityUser.id+'/'+crypto.randomUUID()+'.jpg';const u=await c.storage.from('community-media').upload(image_path,safeBlob,{contentType:'image/jpeg',upsert:false});if(u.error)throw u.error;}const r=await c.from('community_posts').insert({author_id:communityUser.id,title,body,category:fd.get('category'),image_path,status:'pending'});if(r.error)throw r.error;render();}
 
+  // Static affiliate catalogue: no database, API, account, or paid integration.
+  // Add your own products here. Only HTTPS merchant and image URLs are accepted.
+  const SHOP_PRODUCTS = [
+    // Example:
+    // { name: 'Example lure', category: 'Lures', brand: 'Brand', description: 'Short description', merchant_name: 'Shopee', price_note: 'Check store price', affiliate_url: 'https://shopee.ph/your-affiliate-link', image_url: 'https://example.com/product.jpg', featured: false }
+  ];
+
   async function shopView() {
-    return '<section class="shop-hero"><div><p class="eyebrow">ZEROANGLER SHOP</p><h1>Shop is paused for the free-only release.</h1><p>We are keeping ZeroAngler non-commercial while using free public data services. No affiliate links or paid shopping integrations are active.</p></div><div class="shop-hero-aside"><span class="shop-status"><i></i> Free-only mode</span><button type="button" class="primary" data-tab="gear">Open my Gear</button></div></section><section class="shop-note"><h2>Use your Gear locker</h2><p class="muted">Save your rods, reels, line ratings and lure weights locally. You can still compare tackle against your rod specifications without leaving ZeroAngler.</p></section>';
+    const products = SHOP_PRODUCTS.filter(p => p && p.name && /^https:\/\//i.test(String(p.affiliate_url || '')));
+    const categories = [...new Set(products.map(p => String(p.category || 'Other')).filter(Boolean))];
+    let h = '<section class="shop-hero"><div><p class="eyebrow">ZEROANGLER SHOP</p><h1>Gear up for your next cast.</h1><p>Fishing picks and tackle links selected by ZeroAngler. Links are added manually—no shopping API or paid integration.</p></div><div class="shop-hero-aside"><span class="shop-status"><i></i> Curated angler gear</span><button type="button" class="primary" data-tab="gear">Build my gear setup</button></div></section>';
+    if (!products.length) {
+      h += '<section class="shop-empty"><div class="shop-empty-icon">⌁</div><p class="eyebrow">THE ZEROANGLER PICKS</p><h2>Your fishing shop is ready.</h2><p class="muted">No products have been added yet. Send the product names and affiliate links you want to feature, and they can be added here. The catalogue is a simple static list—no subscription, database or product API.</p><button type="button" data-tab="gear">Explore your gear setup</button></section>';
+    } else {
+      h += '<section class="shop-catalog"><div class="shop-section-head"><div><p class="eyebrow">THE CATALOG</p><h2>Fishing gear worth a closer look</h2><p class="muted">' + products.length + ' curated ' + (products.length === 1 ? 'pick' : 'picks') + '</p></div></div><div class="shop-filter-row"><label>Category <select id="shopCategory"><option value="">All categories</option>' + categories.map(x => '<option value="' + esc(x) + '">' + esc(x) + '</option>').join('') + '</select></label><label class="shop-search-label">Search <input id="shopSearch" type="search" placeholder="Search products, brands or stores"></label></div><div class="shop-product-grid">';
+      for (const p of products) {
+        const merchant = String(p.merchant_name || 'View store'), category = String(p.category || 'Other'), url = String(p.affiliate_url);
+        const imageUrl = /^https:\/\//i.test(String(p.image_url || '')) ? String(p.image_url) : '';
+        const searchable = [p.name, p.brand, merchant, p.description, category].join(' ').toLowerCase();
+        h += '<article class="shop-product-card" data-category="' + esc(category.toLowerCase()) + '" data-search="' + esc(searchable) + '">' +
+          '<div class="shop-product-image">' + (imageUrl ? '<img src="' + esc(imageUrl) + '" alt="' + esc(p.image_alt || p.name) + '" loading="lazy" referrerpolicy="no-referrer">' : '<div class="shop-product-image-empty">ZEROANGLER</div>') + (p.featured ? '<span class="shop-featured">Featured</span>' : '') + '</div>' +
+          '<div class="shop-product-copy"><small class="shop-product-category">' + esc(category) + '</small><h3>' + esc(p.name) + '</h3>' + (p.brand ? '<p class="shop-product-brand">' + esc(p.brand) + '</p>' : '') + '<p class="shop-product-description">' + esc(p.description || '') + '</p><div class="shop-product-bottom">' + (p.price_note ? '<b class="shop-price">' + esc(p.price_note) + '</b>' : '<b class="shop-price">See store price</b>') + '<span>' + esc(merchant) + '</span></div><a class="shop-product-link" href="' + esc(url) + '" target="_blank" rel="sponsored noopener noreferrer">View at ' + esc(merchant) + ' <span aria-hidden="true">↗</span></a></div></article>';
+      }
+      h += '</div><p id="shopNoResults" class="muted" hidden>No products match that search. Try another keyword or category.</p></section>';
+    }
+    h += '<section class="shop-disclosure"><b>Affiliate disclosure</b><p class="muted">Some links may be affiliate links. ZeroAngler may earn a commission if you make a qualifying purchase, at no additional cost to you. Product details and prices can change; confirm them with the seller before buying.</p></section>';
+    h += '<section class="shop-note"><div><h2>Not sure what fits your setup?</h2><p class="muted">Save your reel type, rod ratings and line details in Gear to make product choices more relevant.</p></div><button type="button" data-tab="gear">Open Gear setup</button></section>';
+    return h;
   }
 
   /* ---------- render ---------- */
