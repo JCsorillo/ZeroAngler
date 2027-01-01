@@ -1,0 +1,8 @@
+project_id = "nvtlofdxzqrhzhvuetlr"
+
+# These endpoints perform their own strict request validation and authentication.
+[functions.zeroangler-admin]
+verify_jwt = false
+
+[functions.zeroangler-fish-identify]
+verify_jwt = false
