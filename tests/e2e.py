@@ -183,6 +183,7 @@ with sync_playwright() as p:
         assert mdesk.locator('#view').evaluate("(e)=>getComputedStyle(e).gridTemplateColumns.trim().split(/\\s+/).length === 1"), tab + ' should use one column on a phone in desktop-site mode'
         assert mdesk.locator('#view').evaluate('(e)=>e.scrollWidth <= e.clientWidth + 1'), tab + ' overflows its phone layout container'
         if tab == 'community':
+            mdesk.wait_for_selector('.community-x-layout', timeout=45000)
             assert mdesk.locator('.community-x-layout').count() == 1
             assert mdesk.locator('.community-x-aside').is_visible()
     mdesk.click('[data-tab=community]')
