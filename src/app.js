@@ -570,7 +570,8 @@
   async function communityAdminView(){
     const c=await ensureCommunityDb(),s=c?await c.auth.getSession():{data:{session:null}};
     communityUser=s.data.session?.user||null;
-    if(!communityUser||communityUser.app_metadata?.role!=='admin')return '<section class="admin-access-denied"><p class="eyebrow">RESTRICTED AREA</p><h2>Admin access required</h2><p class="muted">Sign in with an account that has the server-managed admin role. Community moderation and product management are both protected by database policies.</p></section>';
+    if(!communityUser)return '<section class="admin-access-denied admin-login"><p class="eyebrow">PRIVATE ADMIN PORTAL</p><h1>Administrator sign in</h1><p class="muted">This workspace is restricted to authorized ZeroAngler administrators.</p><form class="community-auth" id="adminLoginForm"><label>Email<input id="communityEmail" type="email" autocomplete="username" required></label><label>Password<input id="communityPassword" type="password" autocomplete="current-password" required></label><button class="primary" type="button" data-auth="signin">Sign in securely</button><p id="communityMsg" class="muted" role="status"></p></form></section>';
+    if(communityUser.app_metadata?.role!=='admin')return '<section class="admin-access-denied"><p class="eyebrow">RESTRICTED AREA</p><h2>Administrator access required</h2><p class="muted">This account is signed in but does not have the server-managed admin role.</p><button type="button" data-community="signout">Sign out</button></section>';
     const [posts,comments,reports,products]=await Promise.all([
       c.from('community_posts').select('id',{count:'exact',head:true}).eq('status','pending'),
       c.from('community_comments').select('id',{count:'exact',head:true}).eq('status','pending'),
@@ -661,7 +662,7 @@
   }
 
   /* ---------- render ---------- */
-  let tab = 'forecast', renderSeq = 0, splashDismissed = false;
+  const isAdminRoute = /(?:^|\/)admin\.html$/i.test(location.pathname);\n  let tab = isAdminRoute ? 'admin' : 'forecast', renderSeq = 0, splashDismissed = false;
   function hideLaunchSplash() {
     if (splashDismissed) return; splashDismissed = true;
     const splash = $('#launchSplash'); if (!splash) return;

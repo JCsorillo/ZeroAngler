@@ -899,3 +899,11 @@ header .brand-row #themeToggle svg{display:block;width:22px;height:22px}
 .admin-timeline-row b{text-transform:capitalize;font-size:.82rem}
 @media(max-width:1100px){.admin-metrics-six{grid-template-columns:repeat(3,minmax(0,1fr))}.admin-community-pulse,.admin-moderation-pulse,.admin-shop-pulse,.admin-recent-products,.admin-recent-community,.admin-activity-card{grid-column:span 6}}
 @media(max-width:760px){.admin-overview-intro{align-items:flex-start;flex-direction:column}.admin-metrics-six{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-overview-grid{grid-template-columns:minmax(0,1fr)}.admin-community-pulse,.admin-moderation-pulse,.admin-shop-pulse,.admin-recent-products,.admin-recent-community,.admin-activity-card{grid-column:1/-1}.admin-stat-pair{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-shop-legend{grid-template-columns:1fr}.admin-overview-card .admin-card-heading{align-items:flex-start;flex-direction:column}}
+
+/* Private admin route sign-in */
+.admin-login{max-width:560px!important;margin:clamp(36px,8vh,90px) auto!important;text-align:left;padding:clamp(24px,5vw,42px)!important;background:var(--raise)!important}
+.admin-login h1{font-size:clamp(1.8rem,4vw,2.5rem);margin:6px 0 10px}
+.admin-login .community-auth{max-width:none;width:100%}
+.admin-login .community-auth label{display:grid;gap:7px;margin:14px 0}
+.admin-login .community-auth input{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit}
+.admin-login .community-auth button{width:100%;margin-top:8px}

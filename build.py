@@ -11,6 +11,12 @@ html = (src/'template.html').read_text()
 for tag, name in [('/*CSS*/','styles.css'),('/*SUNCALC*/','suncalc.js'),('/*CORE*/','core.js'),('/*APP*/','app.js')]:
     html = html.replace(tag, (src/name).read_text())
 (dist/'index.html').write_text(html)
+# The private admin portal is a separate, manually entered route.
+admin_html = html.replace('<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">','<meta name="robots" content="noindex,nofollow,noarchive">')
+admin_html = admin_html.replace('<link rel="canonical" href="https://jcsorillo.github.io/ZeroAngler/">','<link rel="canonical" href="https://jcsorillo.github.io/ZeroAngler/admin.html">')
+admin_html = admin_html.replace('<meta property="og:url" content="https://jcsorillo.github.io/ZeroAngler/">','<meta property="og:url" content="https://jcsorillo.github.io/ZeroAngler/admin.html">')
+admin_html = admin_html.replace('<title>ZeroAngler | Fishing Forecasts, Tide & Weather Planner</title>','<title>ZeroAngler | Administrator Portal</title>')
+(dist/'admin.html').write_text(admin_html)
 shutil.copy(src/'sw.js', dist/'sw.js')
 
 logo_path = root/'assets'/'zeroangler-logo.svg'
