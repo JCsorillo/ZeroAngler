@@ -114,6 +114,8 @@ with sync_playwright() as p:
         assert pg.locator('#gearForm [name="'+field+'"]').input_value() == '', field + ' must start empty; examples are placeholders'
     converter = pg.locator('.weight-converter')
     assert converter.bounding_box()['width'] >= pg.locator('#view').bounding_box()['width'] * .85, 'weight converter must span the Gear grid'
+    assert pg.locator('.gear-tabs button').count() == 6, 'Gear should have six balanced guide sections'
+    pg.click('[data-geartab=baits]'); assert pg.locator('.lure-guide-grid article').count() == 7; assert pg.locator('.bait-alternatives').is_visible(); assert 'hot dog' in pg.locator('.bait-alternatives').inner_text().lower(); assert 'shrimp' in pg.locator('.bait-alternatives').inner_text().lower()
     pg.click('[data-geartab=techniques]'); assert pg.locator('.technique-card').count() >= 10; assert pg.locator('.responsible').is_visible()
     pg.click('[data-geartab=rigs]'); assert pg.locator('.rigs details').count() == 6 and pg.locator('.knots details').count() == 5
     pg.locator('.knots summary').first.click(); assert 'overhand' in pg.locator('.knots details').first.inner_text()
