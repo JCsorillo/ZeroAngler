@@ -19,14 +19,15 @@ The production build creates horizontal, square and circular full-wordmark logo 
 - ZeroAngler is designed to run without paid integrations or subscriptions. The Shop is a static catalogue of manually supplied affiliate links; it does not use a product API or database.
 - Forecast scores are planning aids, never catch probabilities or safety guarantees.
 
-## Current prototype (v1.6.1)
+## Current prototype (v1.7.1)
 
 The supplied prototype includes:
 - Current-location detection, town/city search, map pin and saved spots.
 - Seven-day weather forecast, hourly weather and planning windows.
 - Modeled marine tide curve and user-entered high/low tide observations.
 - Moon phase, sunrise/sunset and calculated solunar periods.
-- A basic spinning jig-head suggestion.
+- Condition-aware lure and live-bait starting suggestions, with saltwater/freshwater and fishing-location context.
+- Interactive Techniques & Rigs Guide covering lure retrieves, topwater, shore and vertical jigging, bottom and float rigs, bait fishing, sabiki, trolling and eging.
 - Local trip journal, photo compression, sample-aware personal fishing intelligence, catch/zero-catch comparisons and JSON backup/restore.
 - Content-shaped skeleton loading for forecast and trip journal views, matched to the responsive dashboard grid.
 - Branded fish-wordmark header and compact mobile controls for smaller screens.
