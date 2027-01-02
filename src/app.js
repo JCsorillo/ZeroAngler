@@ -1,7 +1,7 @@
 /* ZeroAngler UI */
 (function () {
   'use strict';
-  const Z = window.ZA, VERSION = '1.8.2';
+  const Z = window.ZA, VERSION = '1.8.3';
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -286,20 +286,52 @@
       oilNever: 'Keep oil off the casting brakes, the drag washers and the main gears.',
       grease: ['Start with a clean, fully dry reel.', 'Open only what your manual shows. Some reels have a small plate under the handle that gives access to the main gear.', 'Brush a thin coat of grease on the gear teeth. Do not pull the gears out, because they are hard to realign.', 'Turn the handle to spread it, close up without overtightening and wipe off any extra.'],
       greaseNever: 'Keep grease off the spool bearings, casting brakes and drag washers.'
+    },
+    conventional: {
+      name: 'Conventional / overhead reel',
+      clean: ['If the reel has a lever drag, return it to the free-spool position after fishing; do not force the lever past its stops.', 'Brush away salt and sand. Lightly mist the outside with fresh water; never dunk or pressure-spray it.', 'Wipe the frame, spool, handle and level-wind dry, then air-dry in the shade.', 'Check the level-wind, handle and drag control for smooth movement. Have a reel technician inspect rough or slipping parts.'],
+      oil: ['Use only the reel maker’s recommended oil and only at marked service points.', 'If the manual identifies accessible handle-knob or level-wind points, apply a tiny drop there.', 'Wipe away excess and keep oil away from drag surfaces.'],
+      oilNever: 'Do not oil drag washers, brake surfaces or sealed areas. Many conventional reels need model-specific service.',
+      grease: ['Gear grease is mainly for internal gears and specified sliding parts.', 'Do not open the reel unless the maker’s service guide shows the procedure.', 'For a routine home clean, leave internal greasing to a reel technician.'],
+      greaseNever: 'Do not pack grease into the spool, drag or level-wind without model-specific instructions.'
+    },
+    spincast: {
+      name: 'Spincast reel',
+      clean: ['Brush dirt from the nose cone, line opening, handle and reel body.', 'Wipe the outside with a lightly damp cloth; do not soak the reel.', 'Remove the nose cone only if your manual explains how, then clear visible debris without disturbing the line pickup.', 'Dry fully and check that the push button, pickup pin and handle move normally.'],
+      oil: ['Use only the service points shown in the model manual.', 'If the manual identifies an accessible handle or bearing point, use one small drop of reel oil.', 'Wipe off excess before reinstalling the nose cone.'],
+      oilNever: 'Do not spray oil into the nose cone or onto the line. Too much oil can attract grit and affect the pickup mechanism.',
+      grease: ['Internal gears are usually best left to a service technician unless your model has a clear user-service procedure.', 'Do not add grease through the line opening or nose cone.'],
+      greaseNever: 'Keep grease off the line pickup pin, spool and drag surfaces.'
+    },
+    fly: {
+      name: 'Fly fishing reel', lubeMode: false,
+      clean: ['Remove the reel from the rod if practical and wipe away grit with a soft cloth.', 'For a sealed-drag reel, follow its manual; do not open or rinse it unless the maker permits it.', 'For a simple click-and-pawl reel, remove visible dirt gently and dry it completely.', 'Check the spool, handle and drag adjustment. Inspect backing and fly line for cracks, grit or damage.'],
+      careNote: 'Fly reels vary widely: many have sealed drag units that should not be lubricated by the owner. Use only the maker’s service instructions.'
+    },
+    centerpin: {
+      name: 'Centerpin / float reel', lubeMode: false,
+      clean: ['Wipe the frame and spool with a soft, clean cloth after use.', 'If exposed to salt or spray, follow the maker’s rinse instructions; do not flood bearings or the centre hub.', 'Dry carefully and let the reel air-dry before storing.', 'Check that the spool spins freely and listen for grit or scraping.'],
+      careNote: 'Many centerpin reels rely on free-spinning bearings. Do not add oil or grease unless the maker specifies the exact lubricant and location.'
+    },
+    handline: {
+      name: 'Handline / hand spool', lubeMode: false,
+      clean: ['Remove hooks, sinkers and any bait before storage.', 'Wipe the spool and line with fresh water if exposed to salt, then dry fully.', 'Check the line along its length for cuts, rough spots or sun damage. Replace damaged line.', 'Store the spool out of direct sunlight and keep hooks covered.'],
+      careNote: 'A handline has no reel gears or bearings, so it does not need reel oil or grease. Replace worn line and damaged hand spools.'
     }
   };
   const maintenanceHtml = () => {
     const r = MAINT[maintReel];
     if (!r) return '<h3>Why it matters</h3><p>Salt, sand and old lubricant slowly wear a reel out. A few minutes of care keeps it casting and retrieving smoothly.</p><h3>If you maintain it</h3><ul><li>Smoother retrieve and longer casts</li><li>Less corrosion and wear</li><li>Small problems get noticed early</li></ul><p>The trade-off is some time, the cost of oil and grease, and the risk of losing a small part if you open the reel without its diagram.</p><h3>If you skip it</h3><ul><li>Noisy or rusted bearings</li><li>Sticky drag that can cost you a fish</li><li>Seized parts and costlier repairs</li></ul><h3>How often</h3><ul><li><b>Every trip, any use:</b> rinse and dry.</li><li><b>Light use (a few freshwater trips a month):</b> oil about every 5 trips and before storing it for over a month. Full internal service about once a year.</li><li><b>Heavy use or saltwater:</b> oil weekly, or sooner if it feels rough. Full internal service every 3 to 6 months.</li></ul><p class="muted">These intervals are a general guide. Follow your reel manual if it says otherwise, and service the reel right away if it was submerged.</p><p><b>Choose your reel above to see the steps.</b></p>';
-    const oil = `<h4>Oil (thin liquid, for bearings and pivots)</h4>${steps(r.oil)}<p class="warn">${r.oilNever}</p>`;
-    const grease = `<h4>Grease (thick paste, for gears and sliding parts)</h4>${steps(r.grease)}<p class="warn">${r.greaseNever}</p>`;
+    if (r.lubeMode === false) return `<h3>${r.name} care</h3><h4>After every trip</h4>${steps(r.clean)}<p class="guide-tip"><b>Important:</b> ${r.careNote}</p><p class="muted">If movement becomes rough, parts corrode or the reel has been submerged, stop using it and ask a qualified tackle shop or the manufacturer for service advice.</p>`;
+    const oil = `<h4>Oil (thin liquid, for specified bearings and pivots)</h4>${steps(r.oil)}<p class="warn">${r.oilNever}</p>`;
+    const grease = `<h4>Grease (thick paste, for specified gears)</h4>${steps(r.grease)}<p class="warn">${r.greaseNever}</p>`;
     const lube = {
-      none: '<h4>No lubricant yet</h4><p>Cleaning alone is still worth doing. Do not use WD-40, cooking oil or automotive grease. Buy oil and grease made for fishing reels.</p>',
-      oil: oil + '<p class="muted">Oil does not replace grease on the gears. Have them greased when you can.</p>',
-      grease: grease + '<p class="muted">Do not put grease where oil belongs. The bearings can wait for proper reel oil.</p>',
-      both: '<p>Grease first, then oil, and use a separate applicator for each.</p>' + grease + oil
+      none: '<h4>No lubricant yet</h4><p>Cleaning and drying are still worthwhile. Never use cooking oil, automotive grease or a general-purpose spray as a substitute for fishing-reel lubricant.</p>',
+      oil: oil + '<p class="muted">Oil does not replace gear grease. Follow the manual for internal service.</p>',
+      grease: grease + '<p class="muted">Do not put grease where the manual specifies oil.</p>',
+      both: '<p>Use separate clean applicators and follow the reel manual.</p>' + grease + oil
     }[maintLub];
-    return `<h3>${r.name} maintenance</h3><h4>Clean after every trip</h4>${steps(r.clean)}${lube}<p class="muted">Reels differ, so check your model's manual and parts diagram before opening anything. If it grinds, slips or has been submerged, take it to a repair shop.</p>`;
+    return `<h3>${r.name} maintenance</h3><h4>Clean after every trip</h4>${steps(r.clean)}${lube}<p class="muted">Reels differ. Check your exact model’s manual before opening it. If it grinds, slips or has been submerged, take it to a repair shop.</p>`;
   };
   let data = null, dayIx = 0, loadSeq = 0, msg = '', loadingForecast = false;
 
@@ -563,7 +595,7 @@
         {name:'rod',label:'Rod power',options:['UL','L','ML','M','MH','H','XH']},
         {name:'rodLength',label:'Rod length',placeholder:'e.g. 7 ft / 2.1 m'},
         {name:'rodMax',label:'Max rod lure weight (g)',type:'number',placeholder:'e.g. 18'},
-        {name:'lureG',label:'Typical soft-bait weight (g)',type:'number',placeholder:'e.g. 3'},
+        {name:'lureG',label:'Soft-bait weight (g)',type:'number',placeholder:'e.g. 3'},
         {name:'line',label:'Main line',placeholder:'e.g. PE 0.8'},
         {name:'leader',label:'Leader',placeholder:'e.g. 20 lb fluorocarbon'}
       ]},
@@ -672,10 +704,10 @@
     if (gearTab === 'care') return bar + `
       <section class="maintenance-guide">
         <div class="maintenance-intro"><h2>Reel maintenance</h2>
-          <p>Regular gentle cleaning and correct lubrication help reduce corrosion, friction and premature wear. Oil and grease have different jobs; more lubricant does not mean better protection.</p>
+          <p>Choose the type you own. After every trip, remove salt and dirt gently and dry it fully. Only add reel oil or grease where your model's manual says; some reels need very little or none.</p>
         </div>
         <div class="maintenance-controls">
-          <label>Reel to maintain<select id="maintenanceReel">${[['','Choose a reel type'],['spinning','Spinning reel'],['baitcasting','Baitcasting reel']].map(([v,n])=>`<option value="${v}"${v===maintReel?' selected':''}>${n}</option>`).join('')}</select></label>
+          <label>Reel to maintain<select id="maintenanceReel">${[['','Choose a reel type'],['spinning','Spinning reel'],['baitcasting','Baitcasting reel'],['conventional','Conventional / overhead reel'],['spincast','Spincast reel'],['fly','Fly fishing reel'],['centerpin','Centerpin / float reel'],['handline','Handline / hand spool']].map(([v,n])=>`<option value="${v}"${v===maintReel?' selected':''}>${n}</option>`).join('')}</select></label>
           <label>Lubricant you have<select id="maintenanceLubricant">${[['none','Neither yet'],['oil','Oil only'],['grease','Grease only'],['both','Oil + grease']].map(([v,n])=>`<option value="${v}"${v===maintLub?' selected':''}>${n}</option>`).join('')}</select></label>
         </div>
         <div class="maintenance-output" aria-live="polite">${maintenanceHtml()}</div>
@@ -694,6 +726,38 @@
           <label>Search techniques<input id="techniqueSearch" type="search" value="${esc(techniqueSearch)}" placeholder="e.g. popper, bottom rig, squid"></label>
         </div>
         <div class="technique-list">${techniqueHtml || '<p class="muted" id="techniqueEmpty">No techniques match that search. Try another word or category.</p>'}</div>
+        <section class="bait-alternatives" aria-labelledby="baitAlternativesTitle">
+          <h2 id="baitAlternativesTitle">No live bait? You still have options.</h2>
+          <p>“Bait and wait” does not mean you must use a live worm or live fish. You can often fish with dead, cut or prepared bait. Choose something that stays on the hook and is legal for your location.</p>
+          <div class="bait-choice-grid">
+            <article><h3>Saltwater and coastal fishing</h3><ul>
+              <li><b>Small shrimp pieces:</b> fresh or thawed shrimp, peeled if needed. A versatile starting bait for many small coastal fish.</li>
+              <li><b>Squid strips:</b> cut into narrow strips; the tougher texture can stay on a hook well.</li>
+              <li><b>Fish pieces:</b> small strips or cubes of locally bought fish. Keep them fresh and secure them firmly.</li>
+              <li><b>Mussel or clam meat:</b> use only legally sourced shellfish and check local restrictions.</li>
+            </ul></article>
+            <article><h3>Freshwater and simple pantry baits</h3><ul>
+              <li><b>Bread or dough:</b> pinch a small piece around the hook for species that feed on soft food.</li>
+              <li><b>Sweet corn:</b> a few kernels can work for some carp-like and omnivorous fish; check local rules.</li>
+              <li><b>Plain cheese:</b> try a small firm cube where local fish are known to take it.</li>
+              <li><b>Worms or insects:</b> dead or prepared natural bait can be an option when live bait is unavailable, if collection and use are allowed.</li>
+            </ul></article>
+          </div>
+          <h3>Can I use hot dogs or chicken?</h3>
+          <ul>
+            <li><b>Hot dog:</b> yes, anglers sometimes try a small cube or short strip. It is soft, so it may fall off during a hard cast. Use bait elastic or a gentle underhand cast.</li>
+            <li><b>Raw chicken:</b> a small, plain, boneless piece can be tried as bait. Keep it chilled until use, handle it hygienically, and wash your hands and tools afterward.</li>
+            <li><b>Cooked chicken:</b> plain, unseasoned, boneless pieces can also be tried, but they may break apart more easily. Avoid bones, sauces, spices and oily leftovers.</li>
+          </ul>
+          <div class="bait-howto"><h3>Simple cast-and-wait setup</h3><ol>
+            <li>Choose a running-sinker rig for a bottom presentation, or a float rig if you want the bait suspended.</li>
+            <li>Use a hook size that suits the bait and likely fish. Keep the hook point able to catch.</li>
+            <li>Attach a small, firm piece of bait. Use bait elastic for soft foods such as hot dog or cooked chicken.</li>
+            <li>Cast gently to a safe, clear area, place the rod securely, and keep the line slightly controlled so you can notice a bite.</li>
+            <li>Check the bait regularly. Replace it if it has fallen off, softened too much or been picked clean.</li>
+          </ol></div>
+          <p class="muted">Food baits are not universal. Results depend on the fish species, water, season and local rules. Do not use spoiled food, dump leftovers into the water, or use protected / prohibited bait species. Keep raw chicken separate from food and clean hands, hooks and tools after handling it.</p>
+        </section>
         <p class="muted technique-disclaimer">These are general learning guides, not a substitute for local knowledge, manufacturer tackle ratings or official regulations. Adjust hooks, weights and line to the target species and your equipment. Never fish in unsafe weather or restricted areas.</p>
       </section>
       <section class="responsible"><h2>Fish responsibly</h2><ul>
