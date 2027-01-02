@@ -1815,3 +1815,22 @@ html.touch-compact #view.view-gear .gear-field-unit{
 .map-dialog.is-expanded{position:fixed!important;inset:0!important;top:0!important;right:0!important;bottom:0!important;left:0!important;transform:none!important;margin:0!important;box-sizing:border-box!important;width:100vw!important;max-width:none!important;height:100vh!important;height:100dvh!important;max-height:none!important;border:0;border-radius:0;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));}
 .map-dialog.is-expanded #map{border-radius:10px}
 @media(max-width:560px){.intel-heading{flex-direction:column;gap:7px}.intel-context{align-self:flex-start}.map-head-actions{gap:5px}.map-head-actions button{padding:7px 9px;font-size:.84rem}}
+
+
+/* Forecast loading placeholders mirror the first and last live dashboard sections. */
+.sk-note,.sk-emergency{position:relative;overflow:hidden;grid-column:1/-1;min-width:0;border-radius:16px}
+.sk-note{padding:15px 18px;border:1px solid var(--line);background:var(--wash);text-align:center;min-height:104px}
+.sk-note-label{display:block;width:112px;height:10px;margin:0 auto 13px;border-radius:6px;background:color-mix(in srgb,var(--water) 24%,var(--wash))}
+.sk-note-line{display:block;width:min(78%,460px);height:11px;margin:10px auto;border-radius:6px;background:var(--raise)}
+.sk-note-line.short{width:min(48%,280px)}
+.sk-emergency{padding:18px;border:1px solid color-mix(in srgb,#d64c42 35%,var(--line));border-left:5px solid color-mix(in srgb,#c94c42 65%,var(--line));background:color-mix(in srgb,#c94c42 6%,var(--raise));min-height:208px}
+.sk-emergency-label,.sk-emergency-title,.sk-emergency-copy,.sk-emergency-button{border-radius:7px;background:var(--wash)}
+.sk-emergency-label{height:10px;width:190px;margin:2px 0 15px}
+.sk-emergency-title{height:18px;width:min(65%,320px);margin-bottom:13px}
+.sk-emergency-copy{height:11px;width:95%;margin:10px 0}
+.sk-emergency-copy.short{width:62%}
+.sk-emergency-button{height:46px;width:min(100%,240px);border-radius:999px;margin:17px 0 12px}
+.sk-note:after,.sk-emergency:after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);animation:sk-shimmer 1.45s ease-in-out infinite;pointer-events:none}
+#view:has(>.sk-days)>.sk-note,#view:has(>.sk-days)>.sk-emergency{grid-column:1/-1}
+@media(prefers-reduced-motion:reduce){.sk-note:after,.sk-emergency:after{animation:none;transform:none;opacity:.2}}
+@media(max-width:560px){.sk-note{min-height:96px;padding:14px}.sk-emergency{min-height:190px;padding:15px}}
