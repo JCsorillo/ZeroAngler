@@ -1734,3 +1734,15 @@ html.touch-compact #view.view-gear .gear-field-unit{
 .care-card ul,.care-card ol{padding-left:20px;margin:0}
 .care-card li{margin:7px 0;line-height:1.48}
 @media(max-width:640px){.care-form-grid,.care-card-grid{grid-template-columns:minmax(0,1fr);gap:10px}.care-calculator,.care-card{padding:12px}}
+
+/* v1.8.8 — make knot diagrams and their step sequence easier to decode. */
+.diagram-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;padding:8px 4px 2px;color:var(--soft);font-size:.74rem}
+.diagram-legend span{display:inline-flex;align-items:center;gap:6px}
+.diagram-legend i{display:inline-block;width:18px;height:4px;border-radius:4px}
+.diagram-legend .legend-main{background:#1686bd}
+.diagram-legend .legend-leader{background:#d69a27}
+.diagram-legend .legend-tackle{background:#253b4b}
+.knots details[open] ol{display:grid;gap:7px;padding-left:0;list-style:none;counter-reset:knotstep}
+.knots details[open] ol li{counter-increment:knotstep;position:relative;margin:0;padding:9px 10px 9px 42px;border:1px solid var(--line);border-radius:10px;background:var(--raise);min-height:42px}
+.knots details[open] ol li:before{content:counter(knotstep);position:absolute;left:10px;top:8px;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:var(--deep);color:#fff;font-size:.78rem;font-weight:700}
+@media(min-width:1100px){.wrap{max-width:1120px}.wrap>main{min-width:0}}
