@@ -1,7 +1,7 @@
 /* ZeroAngler UI */
 (function () {
   'use strict';
-  const Z = window.ZA, VERSION = '1.9.2';
+  const Z = window.ZA, VERSION = '1.9.3';
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -494,6 +494,15 @@
     const depthNow = depth === 'vdeep' && !tip.place.craft ? 'deep' : depth;
     const far = data.model && md.hasTide ? Z.km(place, data.model) : 0;
     let out = msg ? `<p class="warn" role="status">${esc(msg)}</p>` : '';
+    const encouragements = [
+      'No catch today? You still learned something about the water. The next cast is a fresh chance.',
+      'A quiet session is not a wasted session. Notice the wind, current and structure — that knowledge stays with you.',
+      'Every angler loses a lure sometimes. Learn from the snag, retie carefully and keep fishing safely.',
+      'Small improvements add up. Today, aim for one better cast, one better knot or one new thing learned.',
+      'The fish do not owe us a bite. Respect the water, enjoy the session and celebrate the little wins.'
+    ];
+    const now = new Date(), encouragementIndex = (now.getFullYear() * 366 + now.getMonth() * 31 + now.getDate()) % encouragements.length;
+    out += '<section class="angler-encouragement"><span>ANGLER’S NOTE</span><p>“' + encouragements[encouragementIndex] + '”</p></section>';
     out += `<div class="days">${keys.map((k, i) => { const t = md.hours.find(h => dayKey(h.t) === k).t; return `<button data-day="${i}" aria-pressed="${i === dayIx}">${k === today ? 'Today' : fmt(t, { weekday: 'short' })}<span>${fmt(t, { month: 'short', day: 'numeric' })}</span></button>`; }).join('')}</div>`;
     const warningHours = d.hours.filter(h => h.storm || h.gust >= 40 || (Number.isFinite(h.wave) && h.wave >= 2.5));
     if (warningHours.length) {
@@ -576,15 +585,6 @@
     out += '<section class="panel-map"><h2>Fishing spot map</h2><p class="muted">Explore the selected area, then tap the map to choose a more precise fishing location. Your exact spot stays saved on this device.</p><div class="map-actions"><button class="primary" data-act="map">Open interactive map</button><button data-act="loc">Change area</button></div><div class="map-preview-note"><span>Map centered on ' + esc(place.name) + '</span></div></section>';
     out += `<section class="panel-weather"><h2>Hourly weather</h2><div class="scroll"><table><tr><th>Time</th><th>Sky</th><th>Temp</th><th>Rain</th><th>Wind km/h</th><th>Gust</th><th>Wave</th></tr>${d.hours.filter(h => !isToday || h.t + Z.HOUR > Date.now()).map(h => `<tr><td>${fmt(h.t, { hour: 'numeric' })}</td><td>${sky(h.code)}</td><td>${Math.round(h.temp)}°</td><td>${h.rain ?? '–'}%</td><td>${Math.round(h.wind)} ${compass(h.dir)}</td><td>${Math.round(h.gust)}</td><td>${h.wave == null ? '–' : h.wave.toFixed(1) + ' m'}</td></tr>`).join('')}</table></div></section>`;
     out += `<section class="panel-outlook"><h2>Next days</h2><table>${keys.map((k, i) => { const x = dayData(md, k); return `<tr><th>${i === 0 && k === today ? 'Today' : fmt(x.start, { weekday: 'short', day: 'numeric' })}</th><td>${x.score} ${Z.verdict(x.score)}</td><td>${x.windows[0] ? 'Best ' + clock(x.windows[0].start) : 'No safe window'}</td></tr>`; }).join('')}</table></section>`;
-    const encouragements = [
-      'No catch today? You still learned something about the water. The next cast is a fresh chance.',
-      'A quiet session is not a wasted session. Notice the wind, current and structure — that knowledge stays with you.',
-      'Every angler loses a lure sometimes. Learn from the snag, retie carefully and keep fishing safely.',
-      'Small improvements add up. Today, aim for one better cast, one better knot or one new thing learned.',
-      'The fish do not owe us a bite. Respect the water, enjoy the session and celebrate the little wins.'
-    ];
-    const now = new Date(), encouragementIndex = (now.getFullYear() * 366 + now.getMonth() * 31 + now.getDate()) % encouragements.length;
-    out += '<section class="angler-encouragement"><span>ANGLER’S NOTE</span><p>“' + encouragements[encouragementIndex] + '”</p></section>';
     out += emergencyHelp;
     return out;
   }
