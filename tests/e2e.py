@@ -23,8 +23,16 @@ ordered_sections = [
     'skeletonCard("Hourly weather"', 'skeletonCard("Next days"',
     'class="sk-emergency"'
 ]
-positions = [forecast_skeleton.index(marker) for marker in ordered_sections]
-assert positions == sorted(positions), 'Skeleton must follow the live forecast order from Angler’s Note to emergency help'
+assert 'const note = ' in forecast_skeleton and 'const emergency = ' in forecast_skeleton, 'Note and emergency loading placeholders must both exist'
+return_markup = forecast_skeleton[forecast_skeleton.index('return note +'):]
+return_order = [
+    return_markup.index('return note +'), return_markup.index('class="sk-days"'),
+    return_markup.index('skeletonCard("Fishing outlook"'), return_markup.index('skeletonCard("Tide"'),
+    return_markup.index('skeletonCard("What to tie on"'), return_markup.index('skeletonCard("Activity by hour"'),
+    return_markup.index('skeletonCard("Fishing spot map"'), return_markup.index('skeletonCard("Hourly weather"'),
+    return_markup.index('skeletonCard("Next days"'), return_markup.index('+ emergency')
+]
+assert return_order == sorted(return_order), 'Skeleton must follow the live forecast order from Angler’s Note to emergency help'
 assert forecast_skeleton.count('skeletonCard(') == 7, 'Skeleton must reserve all seven live forecast cards'
 assert 'sk-intelligence' in forecast_skeleton and 'sk-rig-fields' in forecast_skeleton, 'Tide intelligence and setup controls need matching placeholders'
 assert 'sk-weather-table' in forecast_skeleton and 'sk-outlook-table' in forecast_skeleton and 'sk-map-actions' in forecast_skeleton, 'Tables and map actions need matching placeholders'
