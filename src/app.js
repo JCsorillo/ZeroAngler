@@ -1,7 +1,7 @@
 /* ZeroAngler UI */
 (function () {
   'use strict';
-  const Z = window.ZA, VERSION = '1.6.3';
+  const Z = window.ZA, VERSION = '1.7.0';
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -143,6 +143,7 @@
   }
   let depth = store.get('depth', '');
   let waterType = store.get('waterType', 'saltwater');
+  let fishingSpot = store.get('fishingSpot', 'shore');
   const icon = d => `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${d}"/></svg>`;
   const ICON = { down: 'M12 4v12m-5-5 5 5 5-5M5 20h14', up: 'M12 16V4M7 9l5-5 5 5M5 20h14', trash: 'M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13', reply: 'M9 7 4 12l5 5M4 12h10a6 6 0 0 1 6 6', flag: 'M5 21V4h13l-3 4 3 4H5', target: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0-6v4m0 12v4M2 12h4m12 0h4' };
   let maintReel = '', maintLub = 'none';
@@ -302,7 +303,9 @@
     const sunrise = d.sun[0], sunset = d.sun[1];
     const night = !sunrise || !sunset || ref.t < sunrise || ref.t > sunset;
     const lowLight = night || (sunrise && ref.t < sunrise + 60 * 60e3) || (sunset && ref.t > sunset - 60 * 60e3);
-    const tip = Z.lureGuide({ depth, wind: ref.wind, gust: ref.gust, moving: stg === 'rising' || stg === 'falling', rodMax: gearCheckReady ? +gear.rodMax : Infinity, lureG: gearCheckReady ? +gear.lureG : 0, night, lowLight, rain: ref.rain >= 45, wave: ref.wave, waterType, code: ref.code });
+    const tip = Z.lureGuide({ depth, wind: ref.wind, gust: ref.gust, moving: stg === 'rising' || stg === 'falling', rodMax: gearCheckReady ? +gear.rodMax : Infinity, lureG: gearCheckReady ? +gear.lureG : 0, night, lowLight, rain: ref.rain >= 45, wave: ref.wave, waterType, code: ref.code, spot: fishingSpot });
+    const spotKey = Z.spotFor(fishingSpot, waterType);
+    const depthNow = depth === 'vdeep' && !tip.place.craft ? 'deep' : depth;
     const far = data.model && md.hasTide ? Z.km(place, data.model) : 0;
     let out = msg ? `<p class="warn" role="status">${esc(msg)}</p>` : '';
     out += `<div class="days">${keys.map((k, i) => { const t = md.hours.find(h => dayKey(h.t) === k).t; return `<button data-day="${i}" aria-pressed="${i === dayIx}">${k === today ? 'Today' : fmt(t, { weekday: 'short' })}<span>${fmt(t, { month: 'short', day: 'numeric' })}</span></button>`; }).join('')}</div>`;
@@ -327,15 +330,18 @@
     } else out += '<p>No tide data here. This looks inland or the tide service did not answer. Weather and moon times still work.</p>';
     out += `</section><section class="panel-rig"><h2>What to tie on</h2>
       <label>Fishing water<select id="waterType"><option value="saltwater"${waterType === 'saltwater' ? ' selected' : ''}>Saltwater / coast</option><option value="freshwater"${waterType === 'freshwater' ? ' selected' : ''}>Freshwater / river</option></select></label>
-      <label>Water depth where you cast<select id="depth"><option value=""${depth ? '' : ' selected'} disabled>Choose depth</option>${[['shallow', 'Under 2 m'], ['mid', '2 to 5 m'], ['deep', 'Over 5 m']].map(([v, n]) => `<option value="${v}"${v === depth ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
+      <label>Where you fish from<select id="fishingSpot">${Object.entries(Z.FISHING_SPOTS).filter(([, v]) => v.water === waterType).map(([k, v]) => `<option value="${k}"${k === spotKey ? ' selected' : ''}>${v.name}</option>`).join('')}</select></label>
+      <label>Water depth<select id="depth"><option value=""${depthNow ? '' : ' selected'} disabled>Choose depth</option>${[['shallow', 'Under 2 m'], ['mid', '2 to 5 m'], ['deep', tip.place.craft ? '5 to 20 m' : 'Over 5 m'], ...(tip.place.craft ? [['vdeep', 'Over 20 m']] : [])].map(([v, n]) => `<option value="${v}"${v === depthNow ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
       <p class="tip"><b>${esc(tip.title)}</b><br>${esc(tip.rig)}</p>
       <p>${esc(tip.reason)}</p>
-      <p class="muted">For ${isToday ? 'now' : clock(ref.t)}: ${tip.why.join(', ')}, wind ${Math.round(ref.wind)} km/h${ref.rain >= 45 ? ', rain likely' : ''}${Number.isFinite(ref.wave) ? ', waves ' + ref.wave.toFixed(1) + ' m' : ''}.</p>
-      <p class="muted"><b>Other options:</b> ${tip.alternatives.map(esc).join(' · ')}</p>
-      ${tip.jig ? `<p class="muted">If using a paddle-tail soft bait: try a ${tip.jig} g jig head; estimated combined weight with your typical soft bait is ${tip.total} g.</p>` : ''}
-      ${gearCheckReady ? `<p class="muted">Your rod: ${esc(gear.rod || 'Not specified')}, rated up to ${esc(gear.rodMax)} g. ${tip.capped ? 'Suggested jig weight reduced to stay within your rod rating.' : ''}</p>` : '<p class="muted">Add your rod maximum lure weight and typical lure weight in Gear to enable setup compatibility checks.</p>'}
-      ${gearCheckReady && tip.over ? '<p class="warn">The estimated jig and soft bait weight is above your rod rating. Choose a lighter setup or review your rod rating.</p>' : ''}
-      ${tip.rough ? '<p class="warn">Conditions may be unsafe. Avoid exposed rocks, strong currents and breaking waves; check official marine advisories before fishing.</p>' : tip.windy ? '<p class="warn">Strong wind can make casting difficult. Reassess your position and avoid exposed rocks or boats.</p>' : ''}
+      <p class="muted">For ${isToday ? 'now' : clock(ref.t)}: ${tip.why.join(', ')}, wind ${Math.round(ref.wind)} km/h, gusts ${Math.round(ref.gust)} km/h${ref.rain >= 45 ? ', rain likely' : ''}${waterType !== 'freshwater' && Number.isFinite(ref.wave) ? ', waves ' + ref.wave.toFixed(1) + ' m' : ''}.</p>
+      ${tip.rough ? '' : `<p class="muted"><b>Other options:</b> ${tip.alternatives.map(esc).join(' · ')}</p>
+      <h3>Ways to fish here</h3><ul class="spot-methods">${tip.place.methods.map(m => `<li>${esc(m)}</li>`).join('')}</ul>`}
+      <p class="muted">${esc(tip.place.note)}</p>
+      ${tip.jig && !tip.rough && !tip.heavy ? `<p class="muted">If using a paddle-tail soft bait: try a ${tip.jig} g jig head; estimated combined weight with your typical soft bait is ${tip.total} g.</p>` : ''}
+      ${tip.rough || tip.heavy ? '' : gearCheckReady ? `<p class="muted">Your rod: ${esc(gear.rod || 'Not specified')}, rated up to ${esc(gear.rodMax)} g. ${tip.capped ? 'Suggested jig weight reduced to stay within your rod rating.' : ''}</p>` : '<p class="muted">Add your rod maximum lure weight and typical lure weight in Gear to enable setup compatibility checks.</p>'}
+      ${gearCheckReady && tip.over && !tip.rough && !tip.heavy ? '<p class="warn">The estimated jig and soft bait weight is above your rod rating. Choose a lighter setup or review your rod rating.</p>' : ''}
+      ${tip.rough ? '<p class="warn">These limits are a cautious guide. Check official marine advisories, and when in doubt do not go.</p>' : tip.windy ? '<p class="warn">Strong wind can make casting difficult. Reassess your position and avoid exposed rocks or boats.</p>' : ''}
       <details class="live-bait"><summary>Optional live-bait ideas for this water type</summary><ul>${tip.bait.map(b => `<li><b>${esc(b.name)}</b><span>${esc(b.tip)}</span></li>`).join('')}</ul><p class="muted">Use only legal bait species and locally permitted collection methods. Keep bait alive in suitable water and handle hooks carefully.</p></details>
       <p class="muted">These are condition-based starting suggestions, not guaranteed catches. Fish activity, local species and water clarity can change the best choice.</p>
     </section>`;
@@ -1123,6 +1129,7 @@
     const el = e.target;
     if(el.id==='shopSearch'||el.id==='shopCategory')filterShopProducts();
     if (el.id === 'depth') { depth = el.value; store.set('depth', depth); render(); }
+    if (el.id === 'fishingSpot') { fishingSpot = el.value; store.set('fishingSpot', fishingSpot); render(); }
     if (el.id === 'waterType') { waterType = el.value; store.set('waterType', waterType); render(); }
     if (el.id === 'maintenanceReel') { maintReel = el.value; render(); }
     if (el.id === 'maintenanceLubricant') { maintLub = el.value; render(); }

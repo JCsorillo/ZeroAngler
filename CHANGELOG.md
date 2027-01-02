@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.0 — where you fish from
+
+- "What to tie on" now asks where you fish from: beach, island reef flat, rocks, pier, kayak, boat or open sea, plus riverbank, lake or boat for freshwater, each with its own methods and safety note.
+- Safety limits now depend on the spot (stricter for kayaks, boats and rocks) and the warning names what is over the limit. Added an "Over 20 m" depth for boats.
+
 ## 1.6.3 — visual cleanup
 
 - Shop: removed the dot label that crowded the button, developer notes shown to visitors, and duplicate Gear buttons.

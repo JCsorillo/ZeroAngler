@@ -37,6 +37,14 @@ const r = Z.rigTip({ depth: 'deep', wind: 30, gust: 45, moving: true, rodMax: 12
 assert(r.total <= 12 && r.capped && r.windy);
 assert(Z.rigTip({ depth: 'shallow', wind: 0, gust: 0, rodMax: 3, lureG: 5 }).over);
 assert.strictEqual(Z.patterns([{ count: 0, cond: { stage: 'rising', wind: 5, moon: 'Full moon' } }, { count: 2 }]).n, 1);
+{
+  const Z = (typeof ZA !== 'undefined' ? ZA : globalThis.ZA);
+  const base = { depth: 'mid', wind: 22, gust: 28, moving: false, rodMax: Infinity, lureG: 0, wave: 0.4, waterType: 'saltwater' };
+  if (Z.lureGuide({ ...base, spot: 'shore' }).rough) throw new Error('22 km/h must be fine from the beach');
+  if (!Z.lureGuide({ ...base, spot: 'kayak' }).rough) throw new Error('22 km/h must stop a kayak');
+  if (Z.spotFor('kayak', 'freshwater') !== 'river') throw new Error('spot must match water type');
+  if (!Z.lureGuide({ ...base, wind: 5, gust: 8, depth: 'vdeep', spot: 'boat' }).heavy) throw new Error('deep boat guidance missing');
+}
 console.log('core tests passed');
 
 const sessions = [

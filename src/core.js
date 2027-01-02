@@ -134,11 +134,30 @@
   }
   const verdict = s => s >= 70 ? 'Very good' : s >= 55 ? 'Good' : s >= 40 ? 'Fair' : 'Slow';
 
+  /* Where you fish from. Limits are deliberately cautious rules of thumb, not official marine advice. */
+  const FISHING_SPOTS = {
+    shore:    { water: 'saltwater', name: 'Beach or shoreline', limit: { wind: 35, gust: 40, wave: 2.5 }, methods: ['Cast and retrieve along drop-offs and channel edges', 'Bottom fishing with a sinker rig and natural bait', 'Float fishing on calm days'], note: 'Fish the rising tide and keep an eye on the way back.' },
+    island:   { water: 'saltwater', name: 'Island beach or reef flat', limit: { wind: 30, gust: 40, wave: 1.5 }, methods: ['Light casting with small soft plastics or minnows over sandy gaps', 'Topwater popper at dawn and dusk', 'Egi (squid jig) over seagrass and reef edges'], note: 'Wear reef shoes, do not walk on live coral, and plan your return before the tide cuts you off. Check for marine protected areas.' },
+    rocks:    { water: 'saltwater', name: 'Rocks or breakwater', limit: { wind: 25, gust: 35, wave: 1.0 }, methods: ['Cast metal jigs or minnows into white water edges', 'Drop a jig head close to the rocks', 'Bottom rig with a sinker you can afford to snag'], note: 'Wear grippy shoes and never turn your back on the sea.' },
+    pier:     { water: 'saltwater', name: 'Pier, port or wharf', limit: { wind: 35, gust: 45, wave: 2.0 }, methods: ['Drop small jigs or sabiki rigs beside the pilings', 'Bottom fishing with cut bait', 'Cast soft plastics parallel to the wall'], note: 'Check that fishing is allowed and stay clear of boat traffic.' },
+    kayak:    { water: 'saltwater', name: 'Kayak or paddle boat', craft: true, limit: { wind: 20, gust: 30, wave: 0.6 }, methods: ['Slow trolling a minnow along reef and drop-off edges', 'Vertical jigging while you drift', 'Casting toward structure from the water side'], note: 'Wear a life vest, tell someone your return time, carry a phone in a dry bag and watch for offshore wind.' },
+    boat:     { water: 'saltwater', name: 'Boat near shore or island hopping', craft: true, limit: { wind: 28, gust: 40, wave: 1.25 }, methods: ['Trolling minnows or skirted lures between spots', 'Vertical jigging over reefs and structure', 'Handline or bottom rig while anchored or drifting'], note: 'Bring life vests for everyone and check the PAGASA marine forecast and any Coast Guard travel suspension.' },
+    offshore: { water: 'saltwater', name: 'Open sea or deep water', craft: true, limit: { wind: 25, gust: 35, wave: 1.0 }, methods: ['Slow-pitch or vertical jigging with heavier metal jigs', 'Deep handline or bottom rig', 'Trolling for pelagic fish'], note: 'Only go with an experienced boat operator, life vests, spare fuel and a way to call for help. Drop the map pin where you will actually fish, because conditions there can differ from shore.' },
+    river:    { water: 'freshwater', name: 'Riverbank', limit: { wind: 35, gust: 45 }, methods: ['Cast upstream and let the lure swing down', 'Float or bottom fishing in slower pools', 'Small spinner along undercut banks'], note: 'Heavy rain upstream can raise a river fast. Leave if the water turns muddy or rises.' },
+    lake:     { water: 'freshwater', name: 'Lake, pond or reservoir', limit: { wind: 35, gust: 45 }, methods: ['Cast along weed lines and fallen timber', 'Float fishing with worms or insects', 'Slow-rolled spinner or soft plastic'], note: 'Ask permission on private ponds and avoid open banks during lightning.' },
+    freshboat:{ water: 'freshwater', name: 'Boat or kayak on a lake or river', craft: true, limit: { wind: 20, gust: 30 }, methods: ['Drift and cast toward the bank', 'Slow trolling a small minnow', 'Vertical jigging in deeper pools'], note: 'Wear a life vest and stay away from dams, weirs and fast current.' }
+  };
+  const spotFor = (key, water) => FISHING_SPOTS[key] && FISHING_SPOTS[key].water === water ? key : water === 'freshwater' ? 'river' : 'shore';
+
   /* Condition-aware lure guidance: practical starting suggestions, never a catch guarantee. */
-  function lureGuide({ depth, wind, gust, moving, rodMax, lureG, night, lowLight, rain, wave, waterType, code }) {
+  function lureGuide({ depth, wind, gust, moving, rodMax, lureG, night, lowLight, rain, wave, waterType, code, spot }) {
+    const water = waterType === 'freshwater' ? 'freshwater' : 'saltwater';
+    const place = FISHING_SPOTS[spotFor(spot, water)];
+    if (depth === 'vdeep' && !place.craft) depth = 'deep';
+    const heavy = depth === 'vdeep';
     const sizes = [2, 3, 5, 7, 10, 14, 18, 21];
-    let i = depth === 'deep' ? 4 : depth === 'mid' ? 2 : 1;
-    const why = [depth === 'deep' ? 'deeper water' : depth === 'mid' ? 'mid-depth water' : depth === 'shallow' ? 'shallow water' : 'depth not selected'];
+    let i = heavy || depth === 'deep' ? 4 : depth === 'mid' ? 2 : 1;
+    const why = [heavy ? 'water over 20 m' : depth === 'deep' ? 'deeper water' : depth === 'mid' ? 'mid-depth water' : depth === 'shallow' ? 'shallow water' : 'depth not selected'];
     if (wind >= 25) { i += 2; why.push('wind needs a heavier, more castable profile'); }
     else if (wind >= 14) { i += 1; why.push('moderate wind'); }
     if (moving && (depth === 'mid' || depth === 'deep')) { i += 1; why.push('moving tide/current'); }
@@ -146,13 +165,22 @@
     const wanted = sizes[i];
     while (i > 0 && sizes[i] + lureG > rodMax) i--;
     const jig = sizes[i], total = jig + lureG;
-    const rough = gust >= 40 || (Number.isFinite(wave) && wave >= 2.5) || wind >= 35;
+    const over = [];
+    if (wind >= place.limit.wind) over.push('wind ' + Math.round(wind) + ' km/h');
+    if (gust >= place.limit.gust) over.push('gusts ' + Math.round(gust) + ' km/h');
+    if (place.limit.wave && Number.isFinite(wave) && wave >= place.limit.wave) over.push('waves ' + wave.toFixed(1) + ' m');
+    const rough = over.length > 0;
     let title, rig, reason, alternatives;
     if (rough) {
-      title = 'Pause or choose a safer sheltered spot';
-      rig = 'Do not cast from exposed rocks or into unsafe waves.';
-      reason = 'The forecast indicates conditions where footing, waves or casting may be unsafe. Safety takes priority over lure choice.';
-      alternatives = ['Wait for conditions to ease', 'If conditions are safe in a sheltered area, use a compact metal jig or weighted soft bait'];
+      title = place.craft ? 'Stay ashore for now' : 'Wait or move somewhere sheltered';
+      rig = over.join(', ') + (over.length > 1 ? ' are' : ' is') + ' above the cautious limit for ' + place.name.toLowerCase() + '.';
+      reason = 'Wait for conditions to ease before fishing here.';
+      alternatives = [];
+    } else if (heavy) {
+      title = 'Vertical metal jig or bottom rig';
+      rig = 'Drop a metal jig heavy enough to reach bottom (often 60 g or more), or use a handline or bottom rig with natural bait. Match the weight to your rod and line.';
+      reason = 'In deep water the main job is reaching and holding the bottom.';
+      alternatives = ['Slow-pitch jig', 'Sabiki rig for baitfish', 'Trolling lure between spots'];
     } else if (wind >= 25 || depth === 'deep') {
       title = 'Metal jig or weighted soft plastic';
       rig = 'Try a compact metal jig, or a paddle-tail soft plastic on a suitable jig head.';
@@ -180,7 +208,7 @@
     const bait = waterType === 'freshwater'
       ? [{ name: 'Worms', tip: 'Thread lightly through the thicker end; leave a little movement.' }, { name: 'Small baitfish', tip: 'Use a suitable small hook through the upper lip for a moving presentation, where legal.' }, { name: 'Insects or larvae', tip: 'Use a small hook and keep the bait natural.' }]
       : [{ name: 'Market-bought shrimp', tip: 'Hook lightly through the tail section or a firm shell section; avoid repeatedly piercing the soft body.' }, { name: 'Small shore crab', tip: 'Only use legal, non-protected bait. A small hook can pass through a rear swimmer-leg joint; avoid crushing the body.' }, { name: 'Small baitfish', tip: 'A small hook through the upper lip can suit a moving presentation; avoid the eyes and gills.' }];
-    return { title, rig, reason, alternatives, why, jig, total, capped: jig < wanted, over: total > rodMax, windy: wind >= 30 || gust >= 40, rough, bait };
+    return { title, rig, reason, alternatives, why, jig, total, capped: jig < wanted, over: total > rodMax, windy: wind >= 30 || gust >= 40, rough, bait, heavy, place };
   }
 
   /* Backward-compatible alias retained for existing tests and older app callers. */
@@ -206,5 +234,5 @@
     return { n:usable.length, fish, zero:usable.filter(t=>t.count===0).length, withFish, successRate:usable.length?Math.round(100*withFish/usable.length):0, averageFish:usable.length?Math.round(10*fish/usable.length)/10:0, ...groups, comparisons };
   }
 
-  root.ZA = { HOUR, DAY, km, extremes, heightAt, observe, offsetOf, stage, solunar, moonInfo, scoreHours, bestWindows, dayScore, verdict, lureGuide, rigTip, patterns };
+  root.ZA = { HOUR, DAY, km, extremes, heightAt, observe, offsetOf, stage, solunar, moonInfo, scoreHours, bestWindows, dayScore, verdict, lureGuide, rigTip, patterns, FISHING_SPOTS, spotFor };
 })(typeof window !== 'undefined' ? window : globalThis);

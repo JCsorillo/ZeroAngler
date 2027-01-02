@@ -1503,6 +1503,8 @@ footer.site-footer .footer-inner{width:100%!important;max-width:none!important;b
   footer.site-footer .footer-links{justify-content:space-between!important}
 }
 
+.spot-methods{padding-left:20px;margin:0 0 8px}.spot-methods li{margin:8px 0}
+
 /* v1.6.3: flat colour, 8-point spacing, one type scale */
 .view-shop .shop-hero,.community-hero{background:var(--deep)}
 .shop-hero h1{margin-top:0}
