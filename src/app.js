@@ -1,7 +1,7 @@
 /* ZeroAngler UI */
 (function () {
   'use strict';
-  const Z = window.ZA, VERSION = '1.8.1';
+  const Z = window.ZA, VERSION = '1.8.2';
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
