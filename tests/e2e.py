@@ -220,7 +220,17 @@ with sync_playwright() as p:
     phone_desktop.close()
     # A blocked Community SDK must show a retryable error instead of an endless loading state.
     blocked = b.new_context(viewport={'width':390,'height':844}, timezone_id='Asia/Manila')
-    blocked.route('**/cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/dist/umd/supabase.min.js', lambda route: route.abort())
+    def blocked_route(route):
+        url = route.request.url
+        if 'cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/dist/umd/supabase.min.js' in url:
+            route.abort()
+        elif 'open-meteo' in url:
+            route.fulfill(json=fixture(url), headers={'access-control-allow-origin':'*'})
+        elif url.startswith('file:') or 'cdn.jsdelivr.net' in url or 'nvtlofdxzqrhzhvuetlr.supabase.co' in url:
+            route.continue_()
+        else:
+            route.abort()
+    blocked.route('**/*', blocked_route)
     bp = blocked.new_page()
     bp.on('pageerror', lambda e: errors.append(str(e)))
     bp.goto((root/'dist/index.html').as_uri()); bp.wait_for_selector('.score', timeout=45000)
