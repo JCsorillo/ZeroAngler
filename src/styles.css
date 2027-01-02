@@ -1697,3 +1697,25 @@ html.touch-compact #view.view-gear .gear-field-unit{
   .community-compose-expanded .community-compose-actions{align-items:stretch;flex-direction:column}
   .community-compose-expanded .community-compose-actions button{width:100%}
 }
+
+
+/* v1.8.7 — keep gear field names and their units visually grouped. */
+#gearForm .gear-field-title{
+  display:inline-block;
+  max-width:100%;
+  white-space:nowrap;
+}
+#gearForm .gear-field-unit{
+  display:inline;
+  white-space:nowrap;
+  margin-left:.18em;
+}
+@media(max-width:640px){
+  #view.view-gear #gearForm .gear-fields{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:14px;
+  }
+  #view.view-gear #gearForm .gear-fields>label{
+    min-width:0;
+  }
+}
