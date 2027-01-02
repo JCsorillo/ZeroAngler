@@ -228,10 +228,12 @@
       return Object.values(g).map(x => ({ ...x, rate: Math.round(100*x.withFish/x.trips), average: Math.round(10*x.fish/x.trips)/10, evidence: x.trips >= 10 ? 'Larger sample' : x.trips >= 5 ? 'Early pattern' : 'Small sample' })).sort((a,b) => b.rate-a.rate || b.trips-a.trips);
     };
     const windBand = c => c == null ? null : c < 10 ? 'Calm (<10 km/h)' : c < 20 ? 'Light (10–19 km/h)' : c < 30 ? 'Moderate (20–29 km/h)' : 'Strong (30+ km/h)';
-    const groups = { tide:group(t=>t.cond.stage), depth:group(t=>t.cond.depth), wind:group(t=>windBand(t.cond.wind)), moon:group(t=>t.cond.moon), weather:group(t=>t.cond.weather), approach:group(t=>t.approach||t.cond.approach), method:group(t=>t.method||t.cond.method), lure:group(t=>t.lure&&t.lure.trim()), spot:group(t=>t.spot) };
+    const groups = { tide:group(t=>t.cond.stage), depth:group(t=>t.cond.depth), wind:group(t=>windBand(t.cond.wind)), moon:group(t=>t.cond.moon), weather:group(t=>t.cond.weather), approach:group(t=>t.approach||t.cond.approach), method:group(t=>t.method||t.cond.method), clarity:group(t=>t.clarity), lure:group(t=>t.lure&&t.lure.trim()), spot:group(t=>t.spot) };
+    const timed = usable.filter(t => +t.hours > 0), timedHours = timed.reduce((a, t) => a + +t.hours, 0);
+    const timedTrips = timed.length, perHour = timedHours ? Math.round(100 * timed.reduce((a, t) => a + t.count, 0) / timedHours) / 100 : null;
     const comparisons = Object.entries(groups).flatMap(([dimension,rows]) => rows.filter(x=>x.trips>=3&&x.withFish>0&&x.zero>0).map(x=>({dimension,...x}))).sort((a,b)=>b.rate-a.rate||b.trips-a.trips).slice(0,6);
     const fish = usable.reduce((n,t)=>n+t.count,0), withFish = usable.filter(t=>t.count>0).length;
-    return { n:usable.length, fish, zero:usable.filter(t=>t.count===0).length, withFish, successRate:usable.length?Math.round(100*withFish/usable.length):0, averageFish:usable.length?Math.round(10*fish/usable.length)/10:0, ...groups, comparisons };
+    return { timedTrips, perHour, n:usable.length, fish, zero:usable.filter(t=>t.count===0).length, withFish, successRate:usable.length?Math.round(100*withFish/usable.length):0, averageFish:usable.length?Math.round(10*fish/usable.length)/10:0, ...groups, comparisons };
   }
 
   root.ZA = { HOUR, DAY, km, extremes, heightAt, observe, offsetOf, stage, solunar, moonInfo, scoreHours, bestWindows, dayScore, verdict, lureGuide, rigTip, patterns, FISHING_SPOTS, spotFor };

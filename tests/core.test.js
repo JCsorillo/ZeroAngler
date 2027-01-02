@@ -45,6 +45,11 @@ assert.strictEqual(Z.patterns([{ count: 0, cond: { stage: 'rising', wind: 5, moo
   if (Z.spotFor('kayak', 'freshwater') !== 'river') throw new Error('spot must match water type');
   if (!Z.lureGuide({ ...base, wind: 5, gust: 8, depth: 'vdeep', spot: 'boat' }).heavy) throw new Error('deep boat guidance missing');
 }
+{
+  const Z = (typeof ZA !== 'undefined' ? ZA : globalThis.ZA);
+  const p = Z.patterns([{ count: 3, hours: 2, cond: {} }, { count: 0, hours: 4, cond: {} }, { count: 5, cond: {} }]);
+  if (p.perHour !== 0.5 || p.timedTrips !== 2) throw new Error('fish per hour must use timed trips only');
+}
 console.log('core tests passed');
 
 const sessions = [

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.8.0 — learn to fish, and richer trip records
+
+- Fixed the 1.7.1 techniques guide, whose code error stopped the app from loading and blocked publishing.
+- Gear is split into My setup, Techniques, Rigs and knots, and Reel care.
+- Added six rig layouts, five knots and a short responsible-fishing section.
+- "What to tie on" takes water clarity and adds a tide-stage tip.
+- Trips can record hours, size, kept or released, lure colour and clarity, and show fish per hour.
+
 ## 1.7.0 — where you fish from
 
 - "What to tie on" now asks where you fish from: beach, island reef flat, rocks, pier, kayak, boat or open sea, plus riverbank, lake or boat for freshwater, each with its own methods and safety note.

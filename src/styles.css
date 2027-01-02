@@ -1505,6 +1505,21 @@ footer.site-footer .footer-inner{width:100%!important;max-width:none!important;b
 
 .spot-methods{padding-left:20px;margin:0 0 8px}.spot-methods li{margin:8px 0}
 
+.gear-tabs{grid-column:1/-1;display:flex;gap:8px;overflow-x:auto;padding:4px 0}
+.gear-tabs button{flex:1 0 auto}
+@media(max-width:560px){.gear-tabs{display:grid!important;grid-template-columns:1fr 1fr;overflow:visible}}
+.gear-tabs button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.rigs,.knots,.responsible,.techniques-guide{grid-column:1/-1}
+.rigs details,.knots details,.trip-more{border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:8px 0}
+.rigs summary,.knots summary,.trip-more summary{cursor:pointer;padding:12px 0;min-height:44px}
+.rigs summary small,.knots summary small{display:block;color:var(--soft)}
+.rigs details[open],.knots details[open],.trip-more[open]{padding-bottom:12px}
+.knots ol,.responsible ul{padding-left:20px}.knots li,.responsible li{margin:8px 0}
+.rig-line{list-style:none;padding:0;margin:0}
+.rig-line li{position:relative;padding:8px 0 8px 24px}
+.rig-line li:before{content:"";position:absolute;left:4px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--water)}
+.rig-line li:not(:last-child):after{content:"";position:absolute;left:7px;top:23px;bottom:-15px;width:2px;background:var(--line)}
+
 /* v1.6.3: flat colour, 8-point spacing, one type scale */
 .view-shop .shop-hero,.community-hero{background:var(--deep)}
 .shop-hero h1{margin-top:0}
@@ -1543,3 +1558,11 @@ footer.site-footer .footer-inner{width:100%!important;max-width:none!important;b
 .technique-disclaimer{margin-top:13px}
 @media(max-width:700px){.technique-list{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.technique-filters{grid-template-columns:minmax(0,1fr);gap:5px}}
+
+/* v1.8.0: Gear section tabs sit on their own row in every layout */
+#view.view-gear>.gear-tabs{grid-column:1/-1!important;grid-row:1!important;min-width:0}
+#view.view-gear>section:not(:has(#gearForm)):not(.gear-guide):not(.weight-converter){grid-column:1/-1!important}
+#view.view-gear>section:has(#gearForm),#view.view-gear>.gear-guide{grid-row:2!important}
+#view.view-gear>.weight-converter{grid-row:3!important}
+@media(max-width:900px){#view.view-gear>section:has(#gearForm),#view.view-gear>.gear-guide,#view.view-gear>.weight-converter{grid-row:auto!important}}
+html.touch-compact #view.view-gear>section:has(#gearForm),html.touch-compact #view.view-gear>.gear-guide,html.touch-compact #view.view-gear>.weight-converter{grid-row:auto!important}
