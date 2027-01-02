@@ -1606,3 +1606,6 @@ html.touch-compact #view.view-gear>section:has(#gearForm),html.touch-compact #vi
 #gearForm .gear-basics li{margin:7px 0;line-height:1.45;}
 .prepared-bait{margin-top:10px;}
 .prepared-bait p{line-height:1.5;}
+
+/* Keep the specification glossary full-width without sharing the reel-type panel selector. */
+#view.view-gear>.gear-glossary{grid-column:1/-1!important;min-width:0}
