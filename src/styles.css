@@ -1869,3 +1869,9 @@ html.touch-compact #view.view-gear .gear-field-unit{
  .sk-weather-table .sk-table-row{gap:5px}
  .sk-table-row{min-height:31px}
 }
+
+
+/* v1.9.8 — reserve the same optional marine-warning position during loading. */
+.sk-warning{grid-column:1/-1;padding:10px 14px;border-left:4px solid var(--buoy);border-radius:10px;background:color-mix(in srgb,var(--buoy) 8%,var(--raise))}
+.sk-warning i{display:block;height:10px;margin:8px 0;border-radius:6px;background:color-mix(in srgb,var(--buoy) 20%,var(--wash))}
+.sk-warning i:first-child{width:88%}.sk-warning i:last-child{width:62%}
