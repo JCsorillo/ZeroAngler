@@ -1719,3 +1719,18 @@ html.touch-compact #view.view-gear .gear-field-unit{
     min-width:0;
   }
 }
+
+/* v1.8.8 — responsive line, rod and reel care layouts. */
+.care-library{margin:20px 0 0;min-width:0}
+.care-calculator{margin:14px 0;padding:15px;border:1px solid var(--line);border-radius:16px;background:var(--raise);min-width:0}
+.care-calculator>h3{margin:0 0 12px}
+.care-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.care-form-grid label{display:flex;flex-direction:column;gap:6px;min-width:0}
+.care-form-grid input,.care-form-grid select{width:100%;min-width:0}
+.care-calculator .maintenance-output{margin-top:14px;background:var(--wash)}
+.care-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.care-card{min-width:0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--raise)}
+.care-card h3{margin:0 0 8px}
+.care-card ul,.care-card ol{padding-left:20px;margin:0}
+.care-card li{margin:7px 0;line-height:1.48}
+@media(max-width:640px){.care-form-grid,.care-card-grid{grid-template-columns:minmax(0,1fr);gap:10px}.care-calculator,.care-card{padding:12px}}
