@@ -19,7 +19,7 @@ The production build creates horizontal, square and circular full-wordmark logo 
 - ZeroAngler is designed to run without paid integrations or subscriptions. The Shop is a static catalogue of manually supplied affiliate links; it does not use a product API or database.
 - Forecast scores are planning aids, never catch probabilities or safety guarantees.
 
-## Current prototype (v1.8.1)
+## Current prototype (v1.8.3)
 
 The supplied prototype includes:
 - Current-location detection, town/city search, map pin and saved spots.
