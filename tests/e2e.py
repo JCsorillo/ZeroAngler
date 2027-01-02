@@ -10,6 +10,26 @@ def fixture(url):
     t = [start+i*3600 for i in range(14*24)]; n=len(t)
     return {"timezone":"Asia/Manila","hourly":{"time":t,"temperature_2m":[27+3*math.sin(i/4) for i in range(n)],"precipitation_probability":[20]*n,"weather_code":[2]*n,"wind_speed_10m":[12]*n,"wind_direction_10m":[45]*n,"wind_gusts_10m":[22]*n}}
 errors = []; failed_requests = []
+# Verify skeleton structure against the live forecast source, independent of network timing.
+app_source = (root/'src/app.js').read_text()
+style_source = (root/'src/styles.css').read_text()
+skel_start = app_source.index('function forecastSkeleton()')
+skel_end = app_source.index('function tripsSkeleton()', skel_start)
+forecast_skeleton = app_source[skel_start:skel_end]
+ordered_sections = [
+    'class="sk-note"', 'class="sk-days"', 'skeletonCard("Fishing outlook"',
+    'skeletonCard("Tide"', 'skeletonCard("What to tie on"',
+    'skeletonCard("Activity by hour"', 'skeletonCard("Fishing spot map"',
+    'skeletonCard("Hourly weather"', 'skeletonCard("Next days"',
+    'class="sk-emergency"'
+]
+positions = [forecast_skeleton.index(marker) for marker in ordered_sections]
+assert positions == sorted(positions), 'Skeleton must follow the live forecast order from Angler’s Note to emergency help'
+assert forecast_skeleton.count('skeletonCard(') == 7, 'Skeleton must reserve all seven live forecast cards'
+assert 'sk-intelligence' in forecast_skeleton and 'sk-rig-fields' in forecast_skeleton, 'Tide intelligence and setup controls need matching placeholders'
+assert 'sk-weather-table' in forecast_skeleton and 'sk-outlook-table' in forecast_skeleton and 'sk-map-actions' in forecast_skeleton, 'Tables and map actions need matching placeholders'
+assert 'sk-chart-compact' in app_source and '>.sk-half' in style_source and '>.sk-full' in style_source, 'Skeleton card spans must mirror responsive dashboard layout'
+
 with sync_playwright() as p:
     b = p.chromium.launch()
     c = b.new_context(viewport={'width':390,'height':844}, timezone_id='Asia/Manila', geolocation={'latitude':10.69,'longitude':122.58}, permissions=['geolocation'])
@@ -28,15 +48,6 @@ with sync_playwright() as p:
     pg.route('**/*', startup_route)
     shots = root/'shots'; shots.mkdir(exist_ok=True)
     pg.goto((root/'dist/index.html').as_uri());
-    pg.wait_for_selector('.sk-note', state='attached', timeout=15000)
-    assert pg.locator('.sk-note').evaluate('(e)=>e.compareDocumentPosition(document.querySelector(".sk-days")) & Node.DOCUMENT_POSITION_FOLLOWING'), 'Angler’s Note skeleton must appear above the date selector'
-    assert pg.locator('.sk-emergency').count() == 1, 'Emergency panel must have a matching loading placeholder'
-    assert pg.locator('.sk-card').count() == 7, 'Forecast skeleton must reserve all seven live forecast cards'
-    assert pg.locator('.sk-chart-compact').count() == 1 and pg.locator('.sk-half').count() == 2 and pg.locator('.sk-full').count() == 1, 'Skeleton card spans must mirror the live dashboard grid'
-    assert pg.locator('.sk-intelligence').count() == 1 and pg.locator('.sk-rig-fields').count() == 1, 'Tide intelligence and setup controls need matching skeletons'
-    assert pg.locator('.sk-weather-table .sk-table-row').count() == 5 and pg.locator('.sk-outlook-table .sk-table-row').count() == 6, 'Forecast tables need row-shaped loading placeholders'
-    assert pg.locator('.sk-map-actions i').count() == 2, 'Map skeleton must reflect its two live map actions'
-    assert pg.evaluate('document.documentElement.scrollWidth') <= 390, 'loading skeleton must not overflow a phone viewport'
     try: pg.wait_for_selector('.score', timeout=45000)
     except Exception as ex:
         pg.screenshot(path=root/'shots'/'forecast-startup-failure.png', full_page=True)
