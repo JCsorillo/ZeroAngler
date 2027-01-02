@@ -775,7 +775,7 @@
       <details class="gear-basics"><summary>New to reel specifications? Quick guide</summary><ul><li><b>Gear ratio:</b> how much line the reel retrieves for one full handle turn. For example, 5.2:1 means about 5.2 spool turns.</li><li><b>Maximum drag:</b> the reel's stated resistance when line is pulled. It is not a target setting; set drag safely below your line's breaking strength.</li><li><b>Rod power:</b> how much force is needed to bend the rod (UL is very light; H is heavy).</li><li><b>Rod lure rating:</b> the lure-weight range printed on the rod. Stay within it.</li><li><b>Line and leader:</b> the main line is your running line; the leader is the shorter section closest to the hook or lure.</li></ul><p class="muted">You can leave unknown details blank and add them later. Check the labels printed on your gear or its manual rather than guessing.</p></details>
       <div class="gear-fields">${profile.fields.map(fieldHtml).join('')}</div>
       <button class="primary">Save setup</button><p id="gearMsg" class="muted" role="status"></p></form></section>
-      <section class="gear-guide gear-glossary"><h2>Gear specifications, explained</h2>
+      <section class="gear-glossary"><h2>Gear specifications, explained</h2>
         <details><summary><b>What do these numbers and terms mean?</b></summary>
           <ul>
             <li><b>Gear ratio (for example 5.2:1):</b> how many times the rotor or spool turns for one handle turn. A higher ratio generally retrieves line faster, but reel design and spool size also matter.</li>
