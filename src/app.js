@@ -471,12 +471,13 @@
   }
   function tripsSkeleton() { return '<p class="sr-only" role="status">Loading your fishing journal and personal insights.</p>' + skeletonCard("Trip log") + skeletonCard("Patterns from your trips","chart") + skeletonCard("Recent trips"); }
   function forecastView() {
-    if (!data) return loadingForecast ? forecastSkeleton() : `<section><p role="status">${esc(msg)}</p>${msg.startsWith('Could') ? '<button class="primary" data-act="retry">Retry</button>' : ''}</section>`;
+    const emergencyHelp = '<section class="emergency-panel" aria-label="Emergency help"><div><span class="emergency-eyebrow">PHILIPPINES · EMERGENCY HOTLINE</span><h2>Need urgent help on the water?</h2><p>If someone is in immediate danger, call the nationwide emergency hotline. Give your location, nearest landmark and what happened.</p></div><a class="emergency-call" href="tel:911" aria-label="Call Philippine emergency hotline 911">Call 911</a><small>Use 911 for genuine emergencies only. Mobile signal and responder availability may vary. Do not put yourself in danger attempting a rescue.</small></section>';
+    if (!data) return loadingForecast ? forecastSkeleton() : `<section><p role="status">${esc(msg)}</p>${msg.startsWith('Could') ? '<button class="primary" data-act="retry">Retry</button>' : ''}</section>${emergencyHelp}`;
     const md = model(), today = dayKey(Date.now());
     const keys = [...new Set(md.hours.map(h => dayKey(h.t)))].filter(k => {
       const t = md.hours.find(h => dayKey(h.t) === k).t; return k === today || t > Date.now();
     }).slice(0, 7);
-    if (!keys.length) return '<section><p>The saved forecast is out of date. Connect to the internet and tap Retry.</p><button class="primary" data-act="retry">Retry</button></section>';
+    if (!keys.length) return '<section><p>The saved forecast is out of date. Connect to the internet and tap Retry.</p><button class="primary" data-act="retry">Retry</button></section>'+emergencyHelp;
     dayIx = Math.min(dayIx, keys.length - 1);
     const d = dayData(md, keys[dayIx]), off = offset(), moon = Z.moonInfo(d.start + 12 * Z.HOUR);
     const isToday = keys[dayIx] === today;
@@ -493,7 +494,7 @@
     const depthNow = depth === 'vdeep' && !tip.place.craft ? 'deep' : depth;
     const far = data.model && md.hasTide ? Z.km(place, data.model) : 0;
     let out = msg ? `<p class="warn" role="status">${esc(msg)}</p>` : '';
-    out += '<section class="emergency-panel" aria-label="Emergency help"><div><span class="emergency-eyebrow">PHILIPPINES · EMERGENCY HOTLINE</span><h2>Need urgent help on the water?</h2><p>If someone is in immediate danger, call the nationwide emergency hotline. Give your location, nearest landmark and what happened.</p></div><a class="emergency-call" href="tel:911" aria-label="Call Philippine emergency hotline 911">Call 911</a><small>Use 911 for genuine emergencies only. Mobile signal and responder availability may vary. Do not put yourself in danger attempting a rescue.</small></section>';
+    out += emergencyHelp;
     out += `<div class="days">${keys.map((k, i) => { const t = md.hours.find(h => dayKey(h.t) === k).t; return `<button data-day="${i}" aria-pressed="${i === dayIx}">${k === today ? 'Today' : fmt(t, { weekday: 'short' })}<span>${fmt(t, { month: 'short', day: 'numeric' })}</span></button>`; }).join('')}</div>`;
     const warningHours = d.hours.filter(h => h.storm || h.gust >= 40 || (Number.isFinite(h.wave) && h.wave >= 2.5));
     if (warningHours.length) {
