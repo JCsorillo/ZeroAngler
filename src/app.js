@@ -1,7 +1,7 @@
 /* ZeroAngler UI */
 (function () {
   'use strict';
-  const Z = window.ZA, VERSION = '1.9.7';
+  const Z = window.ZA, VERSION = '1.9.8';
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -475,8 +475,9 @@
   }
   function forecastSkeleton() {
     const note = '<section class="sk-note" aria-hidden="true"><span class="sk-note-label">ANGLER’S NOTE</span><i class="sk-note-line"></i><i class="sk-note-line short"></i></section>';
+    const warning = '<div class="sk-warning" aria-hidden="true"><i></i><i></i></div>';
     const emergency = '<section class="sk-emergency" aria-hidden="true"><div class="sk-emergency-label"></div><div class="sk-emergency-title"></div><div class="sk-emergency-copy"></div><div class="sk-emergency-copy short"></div><div class="sk-emergency-button"></div><div class="sk-emergency-copy short"></div></section>';
-    return note + '<p class="sr-only" role="status">Loading Angler’s Note, fishing dates, forecast, tide, fishing windows, weather, map and emergency information.</p><div class="sk-days" aria-hidden="true">' + Array.from({length:6},()=>"<i></i>").join("") + '</div>' + skeletonCard("Fishing outlook","score") + skeletonCard("Tide","chart","",'<div class="sk-intelligence"><div class="sk-intel-heading"></div><i></i><i></i><i></i></div>') + skeletonCard("What to tie on","form") + skeletonCard("Activity by hour","chart","compact") + skeletonCard("Fishing spot map","map","sk-half") + skeletonCard("Hourly weather","weather","sk-half") + skeletonCard("Next days","outlook","sk-full") + emergency;
+    return note + '<p class="sr-only" role="status">Loading Angler’s Note, fishing dates, forecast, tide, fishing windows, weather, map and emergency information.</p><div class="sk-days" aria-hidden="true">' + Array.from({length:6},()=>"<i></i>").join("") + '</div>' + warning + skeletonCard("Fishing outlook","score") + skeletonCard("Tide","chart","",'<div class="sk-intelligence"><div class="sk-intel-heading"></div><i></i><i></i><i></i></div>') + skeletonCard("What to tie on","form") + skeletonCard("Activity by hour","chart","compact") + skeletonCard("Fishing spot map","map","sk-half") + skeletonCard("Hourly weather","weather","sk-half") + skeletonCard("Next days","outlook","sk-full") + emergency;
   }
   function tripsSkeleton() { return '<p class="sr-only" role="status">Loading your fishing journal and personal insights.</p>' + skeletonCard("Trip log") + skeletonCard("Patterns from your trips","chart") + skeletonCard("Recent trips"); }
   function forecastView() {
