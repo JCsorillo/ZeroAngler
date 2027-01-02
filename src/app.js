@@ -703,12 +703,12 @@
     const bar = `<div class="gear-tabs" role="group" aria-label="Gear sections">${tabs.map(([k,n]) => `<button type="button" data-geartab="${k}" aria-pressed="${gearTab===k}">${n}</button>`).join('')}</div>`;
     if (gearTab === 'care') return bar + `
       <section class="maintenance-guide">
-        <div class="maintenance-intro"><h2>Reel maintenance</h2>
+        <div class="maintenance-intro"><h2>Reel and handline care</h2>
           <p>Choose the type you own. After every trip, remove salt and dirt gently and dry it fully. Only add reel oil or grease where your model's manual says; some reels need very little or none.</p>
         </div>
         <div class="maintenance-controls">
           <label>Reel to maintain<select id="maintenanceReel">${[['','Choose a reel type'],['spinning','Spinning reel'],['baitcasting','Baitcasting reel'],['conventional','Conventional / overhead reel'],['spincast','Spincast reel'],['fly','Fly fishing reel'],['centerpin','Centerpin / float reel'],['handline','Handline / hand spool']].map(([v,n])=>`<option value="${v}"${v===maintReel?' selected':''}>${n}</option>`).join('')}</select></label>
-          <label>Lubricant you have<select id="maintenanceLubricant">${[['none','Neither yet'],['oil','Oil only'],['grease','Grease only'],['both','Oil + grease']].map(([v,n])=>`<option value="${v}"${v===maintLub?' selected':''}>${n}</option>`).join('')}</select></label>
+          ${maintReel && MAINT[maintReel]?.lubeMode === false ? '' : `<label>Lubricant you have<select id="maintenanceLubricant">${[['none','Neither yet'],['oil','Oil only'],['grease','Grease only'],['both','Oil + grease']].map(([v,n])=>`<option value="${v}"${v===maintLub?' selected':''}>${n}</option>`).join('')}</select></label>`}
         </div>
         <div class="maintenance-output" aria-live="polite">${maintenanceHtml()}</div>
       </section>
@@ -771,6 +771,18 @@
       <div class="gear-profile-heading"><h3>${profile.title}</h3><p class="muted">${profile.intro}</p></div>
       <div class="gear-fields">${profile.fields.map(fieldHtml).join('')}</div>
       <button class="primary">Save setup</button><p id="gearMsg" class="muted" role="status"></p></form></section>
+      <section class="gear-guide gear-glossary"><h2>Gear specifications, explained</h2>
+        <details><summary><b>What do these numbers and terms mean?</b></summary>
+          <ul>
+            <li><b>Gear ratio (for example 5.2:1):</b> how many times the rotor or spool turns for one handle turn. A higher ratio generally retrieves line faster, but reel design and spool size also matter.</li>
+            <li><b>Maximum drag:</b> the reel maker’s stated upper drag rating, not a setting you should automatically use. Start with a controlled, lighter drag and follow the line and rod maker’s guidance.</li>
+            <li><b>Rod power (UL, L, ML, M, MH, H):</b> how light or stiff the rod is. These letters are broad categories; check the actual lure-weight rating printed on your rod.</li>
+            <li><b>Max rod lure weight:</b> the upper lure-weight limit printed by the rod maker. Do not exceed it when casting.</li>
+            <li><b>Soft-bait weight:</b> the weight of the soft plastic by itself. Add the jig head or other weight to estimate the total casting weight.</li>
+            <li><b>Main line:</b> the line on your reel. <b>Leader:</b> the shorter section between the main line and hook or lure, chosen for abrasion resistance and the fishing situation.</li>
+          </ul>
+        </details>
+      </section>
       <section class="gear-guide"><h2>Reel types</h2><p class="muted">Pick the closest match to your equipment. You can change it any time without losing the other saved specifications.</p><ul class="list"><li><div><b>Spinning</b><div class="muted">Open-face reel mounted below the rod.</div></div></li><li><div><b>Baitcasting</b><div class="muted">Low-profile or round reel mounted above the rod.</div></div></li><li><div><b>Conventional / overhead</b><div class="muted">A stronger overhead reel for boat and trolling setups.</div></div></li><li><div><b>Spincast</b><div class="muted">Closed-face reel with a push-button release.</div></div></li><li><div><b>Fly / centerpin</b><div class="muted">Specialist reels for fly and float presentations.</div></div></li><li><div><b>Handline</b><div class="muted">A hand spool or line held directly, without a rod.</div></div></li></ul></section>
       <section class="weight-converter"><h2>Weight converter</h2><p class="muted">Convert lure, sinker and catch weights between grams and ounces.</p><div class="row"><label>Grams (g)<input id="g" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 28.35"></label><label>Ounces (oz)<input id="oz" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 1"></label></div></section>`;
   };
