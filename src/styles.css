@@ -1843,3 +1843,29 @@ html.touch-compact #view.view-gear .gear-field-unit{
  #view:has(>.sk-days)>.sk-half{grid-column:span 6}
  #view:has(>.sk-days)>.sk-full{grid-column:1/-1}
 }
+
+
+/* v1.9.7 — detailed placeholders for the live tide intelligence, setup controls and data tables. */
+.sk-intelligence{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.sk-intel-heading{width:62%;height:17px;margin:0 0 14px;border-radius:6px;background:var(--wash)}
+.sk-intelligence>i{display:block;height:10px;margin:11px 0;border-radius:6px;background:var(--wash)}
+.sk-intelligence>i:nth-of-type(1){width:96%}.sk-intelligence>i:nth-of-type(2){width:84%}.sk-intelligence>i:nth-of-type(3){width:68%}
+.sk-rig-fields{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:6px 0 15px}
+.sk-rig-fields i{height:9px;width:34%;border-radius:5px;background:var(--wash)}
+.sk-rig-fields b{height:39px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--wash) 45%,var(--raise))}
+.sk-map-actions{display:flex;gap:9px;margin:14px 0}
+.sk-map-actions i{height:38px;flex:1;max-width:190px;border-radius:999px;background:var(--wash)}
+.sk-map-note{height:34px;border:1px solid var(--line);border-radius:9px;background:color-mix(in srgb,var(--wash) 35%,var(--raise))}
+.sk-table{display:grid;gap:0;margin-top:8px;min-width:0}
+.sk-table-row{display:grid;gap:8px;align-items:center;min-height:34px;padding:7px 0;border-top:1px solid var(--line)}
+.sk-table-row i{height:9px;min-width:0;border-radius:5px;background:var(--wash)}
+.sk-weather-table .sk-table-row{grid-template-columns:repeat(7,minmax(0,1fr))}
+.sk-outlook-table .sk-table-row{grid-template-columns:1.1fr .9fr 1.4fr}
+.sk-table-row i:nth-child(2n){opacity:.72}
+@media(min-width:561px) and (max-width:899px){
+ #view:has(>.sk-days)>.sk-half,#view:has(>.sk-days)>.sk-full{grid-column:1/-1}
+}
+@media(max-width:560px){
+ .sk-weather-table .sk-table-row{gap:5px}
+ .sk-table-row{min-height:31px}
+}
