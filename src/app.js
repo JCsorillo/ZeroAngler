@@ -1,7 +1,7 @@
 /* ZeroAngler UI */
 (function () {
   'use strict';
-  const Z = window.ZA, VERSION = '1.8.7';
+  const Z = window.ZA, VERSION = '1.8.8';
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -327,13 +327,42 @@
     const oil = `<h4>Oil (thin liquid, for specified bearings and pivots)</h4>${steps(r.oil)}<p class="warn">${r.oilNever}</p>`;
     const grease = `<h4>Grease (thick paste, for specified gears)</h4>${steps(r.grease)}<p class="warn">${r.greaseNever}</p>`;
     const lube = {
-      none: '<h4>No lubricant yet</h4><p>Cleaning and drying are still worthwhile. Never use cooking oil, automotive grease or a general-purpose spray as a substitute for fishing-reel lubricant.</p>',
+      none: '<h4>No lubricant yet</h4><p>Cleaning and drying are worthwhile. Never use cooking oil, automotive grease, household machine oil or general-purpose spray as a reel lubricant.</p>',
       oil: oil + '<p class="muted">Oil does not replace gear grease. Follow the manual for internal service.</p>',
       grease: grease + '<p class="muted">Do not put grease where the manual specifies oil.</p>',
-      both: '<p>Use separate clean applicators and follow the reel manual.</p>' + grease + oil
+      both: '<p>Use separate clean applicators and follow the reel manual.</p>' + grease + oil,
+      drag: '<h4>Drag-washer grease</h4><p>Only use specialist drag grease if the maker specifies it for your exact washer material. Some drag systems must stay dry. Never substitute ordinary gear grease.</p><p class="warn">If the manual does not describe drag service, leave the drag stack closed and ask a reel technician.</p>',
+      protectant: '<h4>External corrosion protectant</h4><p>Use a fishing-tackle-safe protectant only on exterior surfaces where the product label and reel manual permit. Apply to a cloth first. Keep it off line, drag washers, spool brakes, grips and water.</p><p class="warn">Protectant is not bearing oil or gear grease and does not make a reel waterproof.</p>',
+      maker: '<h4>Manufacturer-specified or sealed system</h4><p>Some reels use sealed bearings, sealed drags, proprietary lubricant or factory-applied lubrication. Use only the exact product and service points in the model manual. If it says no user lubrication, add none.</p>',
+      service: '<h4>Professional service</h4><p>Choose this when the reel grinds, has water inside, the drag sticks, the handle binds or you are unsure how to open it. Ask the technician to identify the correct bearing oil, gear grease and drag treatment for your model.</p>'
     }[maintLub];
     return `<h3>${r.name} maintenance</h3><h4>Clean after every trip</h4>${steps(r.clean)}${lube}<p class="muted">Reels differ. Check your exact model’s manual before opening it. If it grinds, slips or has been submerged, take it to a repair shop.</p>`;
   };
+
+  /* Condition-led line-life estimate: intervals are review prompts, not expiry guarantees. */
+  function lineCareEstimate(type,sessions,water,condition) {
+    const count=Math.max(0,Math.min(31,Number(sessions)||0)), band=count>=6?2:count>=3?1:0;
+    const data={
+      braid:['Braided PE',['12–24','9–18','6–12'],'Inspect for fuzz, separated fibres, flat spots, cuts and abrasion. Colour fade alone does not mean braid is worn out.'],
+      mono:['Nylon / monofilament',['6–12','4–8','3–6'],'UV, heat and memory can age nylon. Watch for brittle or cloudy patches, severe coils, nicks and repeated weak spots.'],
+      fluoro:['Fluorocarbon',['9–18','6–12','4–9'],'Abrasion, sharp kinks and nicks still weaken fluorocarbon. Replace damaged leader material promptly.'],
+      copoly:['Copolymer',['6–12','4–8','3–6'],'Blends vary. Check memory, roughness, flattening, UV exposure and unexplained break-offs.'],
+      fly:['Fly line',null,'Inspect coating for cracks, peeling or exposed core. Use only line-approved cleaners and dressings.'],
+      other:['Other / unknown line',null,'Identify the material and follow its maker before estimating service life.']
+    }[type]||['Other / unknown line',null,'Identify the material and follow its maker before estimating service life.'];
+    const period=data[1]?data[1][band]+' months':'condition-based; no fixed replacement date';
+    let advice=condition==='bad'?'Replace the damaged section or spool before fishing. Deep nicks, cracks, flat spots, widespread fraying or repeated unexplained break-offs are not a calendar issue.':condition==='worn'?'Inspect the full working length now. Cut back to sound line if wear is local and enough line remains; respool if damage is widespread.':'No immediate replacement is indicated by the selected condition. Inspect the first several metres and line contacting guides, rocks or structure before every trip.';
+    if(condition==='good'&&water!=='fresh')advice+=' After saltwater use, rinse gently as the line maker allows and dry before storage.';
+    if(type==='braid'&&condition!=='bad')advice+=' If only the outer casting section is worn, consider reversing braid or removing the damaged length if enough sound line remains.';
+    if(type==='fluoro')advice+=' Replace leader material whenever nicked, abraded, kinked or stressed by a fish or snag.';
+    return '<h3>'+data[0]+'</h3><p><b>Usage:</b> '+(count>=6?'heavy':count>=3?'regular':'light')+' ('+count+' sessions/month).</p><p><b>Review reminder:</b> '+(data[1]?'about '+period:period)+'.</p><p>'+data[2]+'</p><p class="guide-tip"><b>Condition result:</b> '+advice+'</p><p class="muted">Planning reminder only. Condition, storage, UV, heat, abrasion, knots and manufacturer advice take priority over session count.</p>';
+  }
+  function updateLineCareEstimate(){
+    const f=$('#lineCareCalculator'),o=$('#lineCareResult');if(!f||!o)return;
+    o.innerHTML=lineCareEstimate(f.querySelector('[name="lineType"]').value,f.querySelector('[name="sessions"]').value,f.querySelector('[name="water"]').value,f.querySelector('[name="condition"]').value);
+  }
+  const lineRodCareHtml=()=>'<section class="care-library"><h2>Fishing-line care and replacement</h2><p class="muted">Four sessions a month does not automatically mean braid must be replaced every two months. Use this as a review reminder, then judge the actual line.</p><div class="care-calculator" id="lineCareCalculator"><h3>Line-life check</h3><div class="care-form-grid"><label>Line material<select name="lineType"><option value="braid">Braided PE</option><option value="mono">Nylon / monofilament</option><option value="fluoro">Fluorocarbon</option><option value="copoly">Copolymer</option><option value="fly">Fly line</option><option value="other">Other / not sure</option></select></label><label>Fishing sessions per month<input name="sessions" type="number" min="0" max="31" value="4"></label><label>Water exposure<select name="water"><option value="mixed">Mixed fresh and salt</option><option value="salt">Mostly saltwater</option><option value="fresh">Freshwater</option></select></label><label>Current condition<select name="condition"><option value="good">Looks smooth and intact</option><option value="worn">Some fuzz, roughness or abrasion</option><option value="bad">Deep nicks, cracks, flat spots or repeated break-offs</option></select></label></div><div class="maintenance-output" id="lineCareResult" aria-live="polite">'+lineCareEstimate('braid',4,'mixed','good')+'</div></div><div class="care-card-grid"><article class="care-card"><h3>Braid / PE</h3><ul><li>Check separated fibres, fuzz, flat spots, cuts and abrasion near the working end.</li><li>Colour fading alone is not a reliable reason to replace braid.</li><li>Retie after contact with rocks, shells, coral, concrete or hard snags.</li><li>Reverse or replace when the working section is worn or too little sound line remains.</li></ul></article><article class="care-card"><h3>Nylon / mono</h3><ul><li>Check severe coils, cloudy or brittle patches, nicks and weak spots.</li><li>UV, heat and long storage can age nylon even when unused.</li><li>Replace after repeated unexplained break-offs or poor handling.</li></ul></article><article class="care-card"><h3>Fluorocarbon</h3><ul><li>Feel leader material gently for roughness; replace any nicked or kinked section.</li><li>Retie leaders regularly around rocky or abrasive structure.</li><li>Do not keep damaged leader simply because fluorocarbon absorbs less water.</li></ul></article><article class="care-card"><h3>Copolymer and fly line</h3><ul><li>Check the label because blends differ in stretch, memory and UV resistance.</li><li>Inspect guides and knots as well as the spool.</li><li>For fly lines, look for coating cracks, peeling or exposed core.</li></ul></article></div><p class="guide-tip"><b>Replace before fishing:</b> deep cuts, crushed or flat sections, widespread fraying, cracked fly-line coating or repeated break-offs.</p></section><section class="care-library"><h2>Rod care and when to replace parts</h2><p class="muted">Rods have no universal replacement schedule. A well-cared-for rod can last for years; structural condition matters more than age.</p><div class="care-card-grid"><article class="care-card"><h3>After every trip</h3><ol><li>Wipe salt, sand and dirt from blank, guides, reel seat and handle with a soft damp cloth; rinse gently when appropriate.</li><li>Dry fully before storing in a sleeve or case.</li><li>Check guide inserts for chips. Gently pass cotton wool through each ring; snagged fibres can reveal a sharp crack.</li><li>Check reel-seat threads, locking rings, ferrules and handle for looseness.</li></ol></article><article class="care-card"><h3>Warning signs</h3><ul><li><b>Crack, split or exposed fibres in the blank:</b> stop using it and have it assessed.</li><li><b>Chipped or grooved guide insert:</b> replace the guide or tip-top; it can cut line.</li><li><b>Loose guide frame or lifting wrap:</b> repair before fishing if it moves or has sharp edges.</li><li><b>Cracked or distorted ferrule:</b> stop and get it checked; do not force sections together.</li><li><b>Slipping reel seat or separating handle:</b> repair before casting.</li></ul></article><article class="care-card"><h3>Storage and transport</h3><ul><li>Store dry, away from direct sun and hot vehicles.</li><li>Support rods without a tight bend; do not lean heavy tackle on the blank.</li><li>Use a rod sleeve or tube and protect the tip and guides.</li><li>Do not lift fish with a rod unless it is specifically rated for that use.</li></ul></article><article class="care-card"><h3>Repair or replace?</h3><ul><li>A damaged tip-top or guide can often be replaced without replacing the whole rod.</li><li>Minor handle or reel-seat problems may be repairable by a rod builder.</li><li>A cracked blank, crushed section or major structural split usually means retire the rod.</li><li>After a hard impact or unexplained failure, inspect closely before casting again.</li></ul></article></div><p class="guide-tip"><b>Safety rule:</b> Never fish with a visibly cracked blank, sharp broken guide or loose reel seat. A damaged rod can fail suddenly.</p></section>';
+
   let data = null, dayIx = 0, loadSeq = 0, msg = '', loadingForecast = false;
 
   const spotNear = p => spots.find(s => Z.km(s, p) <= 1);
@@ -712,9 +741,10 @@
         </div>
         <div class="maintenance-controls">
           <label>Reel to maintain<select id="maintenanceReel">${[['','Choose a reel type'],['spinning','Spinning reel'],['baitcasting','Baitcasting reel'],['conventional','Conventional / overhead reel'],['spincast','Spincast reel'],['fly','Fly fishing reel'],['centerpin','Centerpin / float reel'],['handline','Handline / hand spool'],['other','Other / not listed']].map(([v,n])=>`<option value="${v}"${v===maintReel?' selected':''}>${n}</option>`).join('')}</select></label>
-          ${maintReel && MAINT[maintReel]?.lubeMode === false ? '' : `<label>Lubricant you have<select id="maintenanceLubricant">${[['none','Neither yet'],['oil','Oil only'],['grease','Grease only'],['both','Oil + grease']].map(([v,n])=>`<option value="${v}"${v===maintLub?' selected':''}>${n}</option>`).join('')}</select></label>`}
+          ${maintReel && MAINT[maintReel]?.lubeMode === false ? '' : `<label>Lubricant you have<select id="maintenanceLubricant">${[['none','Neither yet'],['oil','Reel oil'],['grease','Reel gear grease'],['both','Reel oil + gear grease'],['drag','Drag-washer grease (model-specific)'],['protectant','External corrosion protectant'],['maker','Manufacturer-specified / sealed system'],['service','Professional service / unsure']].map(([v,n])=>`<option value="${v}"${v===maintLub?' selected':''}>${n}</option>`).join('')}</select></label>`}
         </div>
         <div class="maintenance-output" aria-live="polite">${maintenanceHtml()}</div>
+       ${lineRodCareHtml()}
       </section>
       <section class="attractant-guide">
         <h2>Lure scent & attractant gel</h2>
@@ -1376,6 +1406,7 @@
       } catch { say('Could not save. Try a different photo or free up storage.'); btn.disabled = false; }
     }
   });
+  document.addEventListener('input', e => { if (e.target.closest('#lineCareCalculator')) updateLineCareEstimate(); });
   document.addEventListener('change', async e => {
     const el = e.target;
     if(el.id==='shopSearch'||el.id==='shopCategory')filterShopProducts();
