@@ -27,7 +27,7 @@ assert 'const note = ' in forecast_skeleton and 'const emergency = ' in forecast
 return_markup = forecast_skeleton[forecast_skeleton.index('return note +'):]
 return_order = [
     return_markup.index('return note +'), return_markup.index('class="sk-days"'),
-    return_markup.index('skeletonCard("Fishing outlook"'), return_markup.index('skeletonCard("Tide"'),
+    return_markup.index('const warning ='), return_markup.index('skeletonCard("Fishing outlook"'), return_markup.index('skeletonCard("Tide"'),
     return_markup.index('skeletonCard("What to tie on"'), return_markup.index('skeletonCard("Activity by hour"'),
     return_markup.index('skeletonCard("Fishing spot map"'), return_markup.index('skeletonCard("Hourly weather"'),
     return_markup.index('skeletonCard("Next days"'), return_markup.index('+ emergency')
