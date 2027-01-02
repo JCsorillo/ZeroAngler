@@ -1,7 +1,7 @@
 /* ZeroAngler UI */
 (function () {
   'use strict';
-  const Z = window.ZA, VERSION = '1.9.3';
+  const Z = window.ZA, VERSION = '1.9.4';
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -779,7 +779,7 @@
     const techniqueCategory = store.get('techniqueCategory','all');
     const techniqueSearch = store.get('techniqueSearch','');
     const techniqueHtml = techniqueItems.filter(x => techniqueCategory === 'all' || x.category === techniqueCategory).filter(x => !techniqueSearch || (x.name+' '+x.summary+' '+x.setup+' '+x.when).toLowerCase().includes(techniqueSearch.toLowerCase())).map(x => `<details class="technique-card" data-technique-card data-category="${x.category}"><summary><span><b>${x.name}</b><small>${x.summary}</small></span><span class="technique-kind">${({lure:'Lure',jigging:'Jigging',bait:'Natural bait',special:'Specialized'})[x.category]}</span></summary><div class="technique-detail"><p><b>Setup:</b> ${x.setup}</p><p><b>When to try it:</b> ${x.when}</p><h4>How to do it</h4><ol>${x.steps.map(step=>'<li>'+step+'</li>').join('')}</ol><p class="technique-caution"><b>Safety and care:</b> ${x.caution}</p></div></details>`).join('');
-    const tabs = [['setup','My setup'],['reelguide','Reel guide'],['techniques','Techniques'],['rigs','Rigs and knots'],['care','Reel care']];
+    const tabs = [['setup','My setup'],['reelguide','Reel guide'],['techniques','Techniques'],['rigs','Rigs and knots'],['care','Reel care'],['baits','Lures & bait']];
     const bar = `<div class="gear-tabs" role="group" aria-label="Gear sections">${tabs.map(([k,n]) => `<button type="button" data-geartab="${k}" aria-pressed="${gearTab===k}">${n}</button>`).join('')}</div>`;
     if (gearTab === 'reelguide') return bar + `
       <section class="reel-guide">
@@ -860,7 +860,38 @@
           <label>Search techniques<input id="techniqueSearch" type="search" value="${esc(techniqueSearch)}" placeholder="e.g. popper, bottom rig, squid"></label>
         </div>
         <div class="technique-list">${techniqueHtml || '<p class="muted" id="techniqueEmpty">No techniques match that search. Try another word or category.</p>'}</div>
-        <section class="bait-alternatives" aria-labelledby="baitAlternativesTitle">
+        <p class="muted technique-disclaimer">These are general learning guides, not a substitute for local knowledge, manufacturer tackle ratings or official regulations. Adjust hooks, weights and line to the target species and your equipment. Never fish in unsafe weather or restricted areas.</p>
+      </section>
+      <section class="responsible"><h2>Fish responsibly</h2><ul>
+        <li>Release fish that are too small to use or carrying eggs. Wet your hands and use pliers so the release is quick.</li>
+        <li>Take old line, hooks and bait packs home with you.</li>
+        <li>Do not fish inside marine sanctuaries. Whale sharks, manta rays, sea turtles and giant clams are protected.</li>
+        <li>Size limits and closed seasons differ by place. Ask the municipal agriculture or fisheries office, or BFAR, before keeping your catch.</li></ul></section>`;
+    if (gearTab === 'baits') return bar + `
+      <section class="techniques-guide lure-bait-guide">
+        <div class="techniques-heading"><h2>Artificial lures & natural bait</h2><p class="muted">What each option is, where to try it, when it can help and how to fish it. Start simple: choose one lure or bait, learn how it behaves, then change one thing at a time.</p></div>
+        <section class="lure-type-guide" aria-labelledby="lureTypesTitle">
+          <h2 id="lureTypesTitle">Artificial lures: choose by water and fish behaviour</h2>
+          <p>Artificial lures imitate a fish, shrimp, squid or moving food. They work by movement, flash, vibration, sound or silhouette. No lure guarantees a catch; match its size and weight to the target fish, depth, current and your rod rating.</p>
+          <div class="lure-guide-grid">
+            <article><h3>Soft plastics</h3><p><b>What:</b> Flexible rubber-like worms, grubs, paddle tails and shrimp imitations.</p><p><b>Where / when:</b> Around rocks, mangrove edges, drop-offs, channels and structure; useful when fish are feeding close to the bottom or on small prey.</p><p><b>How:</b> Rig on a jig head or suitable weedless hook. Let it sink, then use a slow steady swim or gentle lift-and-drop. Keep contact as it falls.</p></article>
+            <article><h3>Minnow / jerkbait</h3><p><b>What:</b> A hard-bodied fish imitation, often with a diving lip.</p><p><b>Where / when:</b> Along shorelines, points, current edges and around baitfish. Choose a shallow or deeper-running model to match the water.</p><p><b>How:</b> Cast past the area, retrieve steadily, or add two short twitches followed by a pause. Check the lure's diving depth to avoid rocks.</p></article>
+            <article><h3>Popper / pencil (topwater)</h3><p><b>What:</b> Floating surface lures that splash, pop or zigzag.</p><p><b>Where / when:</b> Calm-to-moderate surface conditions, shallow flats and visible baitfish activity. Low light can be worth trying; avoid rough water where you cannot work it safely.</p><p><b>How:</b> Pop with short rod-tip taps and pauses, or walk a pencil side to side with gentle rhythmic twitches. Keep hooks clear of people.</p></article>
+            <article><h3>Metal jig / spoon</h3><p><b>What:</b> Dense metal lures that cast far and flash or flutter.</p><p><b>Where / when:</b> Open shore, deeper water, current lanes and when fish are chasing small baitfish farther away.</p><p><b>How:</b> Cast, count down to the chosen depth, then retrieve steadily or use controlled lift-and-fall. Start lighter in shallow or slow water; use only enough weight to reach the zone.</p></article>
+            <article><h3>Spinner / bladed lure</h3><p><b>What:</b> A rotating or vibrating blade that creates flash and water movement.</p><p><b>Where / when:</b> Search water when visibility is reduced or fish respond to vibration. Check that the hooks and blade are suitable for the target species.</p><p><b>How:</b> Retrieve slowly enough for the blade to work, but fast enough to avoid dragging it into snags. Vary speed and depth.</p></article>
+            <article><h3>Vibration bait / lipless crankbait</h3><p><b>What:</b> A hard lure that vibrates strongly during retrieve or lift.</p><p><b>Where / when:</b> Deeper edges, channels and open water; try when fish are not responding to a subtle presentation.</p><p><b>How:</b> Use a steady retrieve or lift-and-drop. Watch the line on the fall and avoid treble hooks near weeds and rocks.</p></article>
+            <article><h3>Squid jig (egi)</h3><p><b>What:</b> A prawn-shaped lure with a crown of barbless or small hooks for squid.</p><p><b>Where / when:</b> Over suitable sandy or mixed bottom near seagrass, harbour lights or other squid habitat, where fishing is permitted.</p><p><b>How:</b> Let it sink to a safe depth, make a few controlled upward jerks, then pause and let it sink on a slack-but-watched line. Do not swing it toward people.</p></article>
+          </div>
+          <div class="bait-howto"><h3>Quick lure selection</h3><ul>
+            <li><b>Clear, calm water:</b> try a natural colour and a quieter retrieve.</li>
+            <li><b>Muddy water or low light:</b> try a visible silhouette, contrast or vibration, and slow down so fish can find it.</li>
+            <li><b>Fish feeding near the surface:</b> try a popper, pencil or shallow-running minnow.</li>
+            <li><b>Fish holding deeper:</b> try a soft plastic on a jig head, metal jig or vibration lure.</li>
+            <li><b>Strong current or deeper water:</b> use only enough extra weight to maintain control; stay within your rod's lure rating.</li>
+            <li><b>Snaggy rocks or weeds:</b> consider a weedless soft plastic and retrieve slowly through safer lanes.</li>
+          </ul></div>
+        </section>
+                <section class="bait-alternatives" aria-labelledby="baitAlternativesTitle">
           <h2 id="baitAlternativesTitle">No live bait? You still have options.</h2>
           <p>“Bait and wait” means presenting bait and waiting for a fish to take it. The bait does not have to be alive: fresh dead bait, cut bait and some ordinary foods can be tested. There is no single bait that works everywhere, so start with a small piece and choose one suited to the fish and water.</p>
           <div class="bait-choice-grid">
@@ -894,13 +925,9 @@
           </ol></div>
           <p class="muted">Food baits are not universal. Results depend on the fish species, water, season and local rules. Do not use spoiled food, dump leftovers into the water, or use protected / prohibited bait species. Keep raw chicken separate from food and clean hands, hooks and tools after handling it.</p>
         </section>
-        <p class="muted technique-disclaimer">These are general learning guides, not a substitute for local knowledge, manufacturer tackle ratings or official regulations. Adjust hooks, weights and line to the target species and your equipment. Never fish in unsafe weather or restricted areas.</p>
-      </section>
-      <section class="responsible"><h2>Fish responsibly</h2><ul>
-        <li>Release fish that are too small to use or carrying eggs. Wet your hands and use pliers so the release is quick.</li>
-        <li>Take old line, hooks and bait packs home with you.</li>
-        <li>Do not fish inside marine sanctuaries. Whale sharks, manta rays, sea turtles and giant clams are protected.</li>
-        <li>Size limits and closed seasons differ by place. Ask the municipal agriculture or fisheries office, or BFAR, before keeping your catch.</li></ul></section>`;
+
+        <p class="muted technique-disclaimer">No lure or bait guarantees a catch. Species, season, tide, water clarity, local regulations and fish behaviour all matter. Use only legal bait and fishing areas, and never collect protected wildlife or bait from restricted zones.</p>
+      </section>`;
     if (gearTab === 'rigs') return bar + rigsAndKnotsHtml();
     return bar + `<section><h2>Your setup</h2><p class="muted">Choose your reel type first. The specifications below change to match the gear you use. Examples are placeholders only.</p><form id="gearForm">
       <label class="gear-type-select">Reel type<select name="reelType" aria-label="Reel type">${reelTypes.map(([v,n]) => `<option value="${v}"${v === selected ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
