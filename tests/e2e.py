@@ -32,6 +32,7 @@ with sync_playwright() as p:
     assert pg.locator('.sk-note').evaluate('(e)=>e.compareDocumentPosition(document.querySelector(".sk-days")) & Node.DOCUMENT_POSITION_FOLLOWING'), 'Angler’s Note skeleton must appear above the date selector'
     assert pg.locator('.sk-emergency').count() == 1, 'Emergency panel must have a matching loading placeholder'
     assert pg.locator('.sk-card').count() == 7, 'Forecast skeleton must reserve all seven live forecast cards'
+    assert pg.locator('.sk-chart-compact').count() == 1 and pg.locator('.sk-half').count() == 2 and pg.locator('.sk-full').count() == 1, 'Skeleton card spans must mirror the live dashboard grid'
     assert pg.evaluate('document.documentElement.scrollWidth') <= 390, 'loading skeleton must not overflow a phone viewport'
     try: pg.wait_for_selector('.score', timeout=45000)
     except Exception as ex:
