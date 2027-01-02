@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.3 — visual cleanup
+
+- Shop: removed the dot label that crowded the button, developer notes shown to visitors, and duplicate Gear buttons.
+- Removed all-caps labels and decorative chips on public pages, section entrance animations and extra gradients.
+- Replaced text symbols used as icons with drawn icons, and evened out spacing in the lure and maintenance panels.
+
 ## 1.6.2 — reel maintenance corrections and publish fix
 
 - Fixed the browser test that had blocked every publish since 1.6.0, so the location text link, wider footer, lure guidance and Gear guides now go live.
