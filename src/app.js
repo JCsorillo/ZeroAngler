@@ -1,7 +1,7 @@
 /* ZeroAngler UI */
 (function () {
   'use strict';
-  const Z = window.ZA, VERSION = '1.8.3';
+  const Z = window.ZA, VERSION = '1.8.4';
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -317,7 +317,8 @@
       name: 'Handline / hand spool', lubeMode: false,
       clean: ['Remove hooks, sinkers and any bait before storage.', 'Wipe the spool and line with fresh water if exposed to salt, then dry fully.', 'Check the line along its length for cuts, rough spots or sun damage. Replace damaged line.', 'Store the spool out of direct sunlight and keep hooks covered.'],
       careNote: 'A handline has no reel gears or bearings, so it does not need reel oil or grease. Replace worn line and damaged hand spools.'
-    }
+    },
+    other: { name: 'Other / unlisted reel', lubeMode: false, clean: ['Remove visible sand and dirt with a soft brush.', 'Use a damp cloth or gentle fresh-water rinse only if the manufacturer allows it.', 'Wipe dry and inspect the handle, spool, line path and drag for damage or rough movement.'], careNote: 'Find the exact reel model and follow its manual. Do not guess where to apply oil or grease; ask a qualified reel technician if the maintenance method is unclear.' }
   };
   const maintenanceHtml = () => {
     const r = MAINT[maintReel];
@@ -500,6 +501,7 @@
       ${gearCheckReady && tip.over && !tip.rough && !tip.heavy ? '<p class="warn">The estimated jig and soft bait weight is above your rod rating. Choose a lighter setup or review your rod rating.</p>' : ''}
       ${tip.rough ? '<p class="warn">These limits are a cautious guide. Check official marine advisories, and when in doubt do not go.</p>' : tip.windy ? '<p class="warn">Strong wind can make casting difficult. Reassess your position and avoid exposed rocks or boats.</p>' : ''}
       <details class="live-bait"><summary>Optional live-bait ideas for this water type</summary><ul>${tip.bait.map(b => `<li><b>${esc(b.name)}</b><span>${esc(b.tip)}</span></li>`).join('')}</ul><p class="muted">Use only legal bait species and locally permitted collection methods. Keep bait alive in suitable water and handle hooks carefully.</p></details>
+      <details class="live-bait prepared-bait"><summary>Other bait-and-wait options (no live bait needed)</summary><p>Try a small piece on a suitable hook and keep the rig simple. What works depends on the fish species, water and local rules.</p>${waterType === 'freshwater' ? `<ul><li><b>Bread or dough:</b> pinch a firm pea-sized piece around the hook; useful to test where fish feed near the surface or bottom.</li><li><b>Sweet corn:</b> try one or two kernels on a small hook where permitted.</li><li><b>Hot dog:</b> cut a small cube and secure it firmly; it can soften or slide off during a cast.</li><li><b>Chicken:</b> use a small plain piece of raw or cooked chicken, secured well. Avoid seasoned, salted or spoiled meat.</li></ul>` : `<ul><li><b>Squid:</b> cut a narrow strip and hook it through the firmer end so it stays on during the cast.</li><li><b>Shrimp:</b> use a small piece of fresh or thawed market-bought shrimp; hook through a firm section.</li><li><b>Fish strips:</b> use a fresh, legal bait fish piece and secure the skin or firmer flesh to the hook.</li><li><b>Chicken:</b> a small plain piece of raw or cooked chicken can be tested; keep it cold before use and secure it well.</li><li><b>Hot dog:</b> a small cube may work as an experiment, but it is soft and can fall off on a hard cast.</li></ul>`}<p class="muted">Begin with small portions, avoid marinades and strong seasonings, keep raw meat chilled and separate from food, wash hands and tools after handling, and take unused bait and packaging home. Never assume a bait is legal for every location or species.</p></details>
       <p class="muted">These are condition-based starting suggestions, not guaranteed catches. Fish activity, local species and water clarity can change the best choice.</p>
     </section>`;
     out += `<section class="panel-activity"><h2>Activity by hour</h2><div class="bars">${d.allHours.map(h => `<i class="${h.rough ? 'bad' : h.score >= 55 ? 'hi' : ''}${isToday && h.t + Z.HOUR <= Date.now() ? ' past' : ''}" style="height:${h.score}%" title="${clock(h.t)}: ${h.score}"></i>`).join('')}</div><div class="axis"><span>12 am</span><span>6 am</span><span>12 pm</span><span>6 pm</span><span>12 am</span></div>
@@ -594,8 +596,8 @@
         {name:'retrieve',label:'Retrieve hand',options:['Right','Left','Interchangeable']},
         {name:'rod',label:'Rod power',options:['UL','L','ML','M','MH','H','XH']},
         {name:'rodLength',label:'Rod length',placeholder:'e.g. 7 ft / 2.1 m'},
-        {name:'rodMax',label:'Max rod lure weight (g)',type:'number',placeholder:'e.g. 18'},
-        {name:'lureG',label:'Soft-bait weight (g)',type:'number',placeholder:'e.g. 3'},
+        {name:'rodMax',label:'Rod lure rating',help:'The maximum total lure weight printed on your rod, in grams (g).',type:'number',placeholder:'e.g. 18'},
+        {name:'lureG',label:'Soft-bait weight',help:'Typical soft-bait weight in grams (g). Add the jig-head weight too when checking the full casting weight.',type:'number',placeholder:'e.g. 3'},
         {name:'line',label:'Main line',placeholder:'e.g. PE 0.8'},
         {name:'leader',label:'Leader',placeholder:'e.g. 20 lb fluorocarbon'}
       ]},
@@ -675,9 +677,10 @@
     const profile = profiles[selected] || profiles.spinning;
     const fieldHtml = f => {
       const value = esc(gear[f.name] ?? '');
-      if (f.options) return `<label>${f.label}<select name="${f.name}"><option value="">Choose / not set</option>${f.options.map(o => `<option value="${o.trim()}"${gear[f.name] === o.trim() ? ' selected' : ''}>${o.trim()}</option>`).join('')}</select></label>`;
-      if (f.type === 'textarea') return `<label class="gear-notes">${f.label}<textarea name="${f.name}" rows="2" maxlength="300" placeholder="${f.placeholder || ''}">${value}</textarea></label>`;
-      return `<label>${f.label}<input name="${f.name}" type="${f.type || 'text'}"${f.type === 'number' ? ' min="0" step="0.1"' : ' maxlength="60"'} value="${value}" placeholder="${f.placeholder || ''}"></label>`;
+      const help = f.help ? `<small class="gear-field-help">${f.help}</small>` : '';
+      if (f.options) return `<label>${f.label}${help}<select name="${f.name}"><option value="">Choose / not set</option>${f.options.map(o => `<option value="${o.trim()}"${gear[f.name] === o.trim() ? ' selected' : ''}>${o.trim()}</option>`).join('')}</select></label>`;
+      if (f.type === 'textarea') return `<label class="gear-notes">${f.label}${help}<textarea name="${f.name}" rows="2" maxlength="300" placeholder="${f.placeholder || ''}">${value}</textarea></label>`;
+      return `<label>${f.label}${help}<input name="${f.name}" type="${f.type || 'text'}"${f.type === 'number' ? ' min="0" step="0.1"' : ' maxlength="60"'} value="${value}" placeholder="${f.placeholder || ''}"></label>`;
     };
         const techniqueItems = [
       {id:'steady',category:'lure',name:'Steady retrieve',summary:'A consistent retrieve for searching a depth and covering water.',setup:'Minnow, paddle-tail soft plastic, spinner or other swimming lure; match lure weight to rod rating.',when:'Start here when fish are spread out or you are learning how a lure swims.',steps:['Cast beyond or alongside the area you want to cover.','Let the lure reach the intended depth; count it down if needed.','Retrieve smoothly at a speed that keeps the lure working correctly.','Vary speed slightly and note where bites or follows occur.'],caution:'Do not assume faster is better. Keep the lure within its designed swimming range.'},
@@ -707,7 +710,7 @@
           <p>Choose the type you own. After every trip, remove salt and dirt gently and dry it fully. Only add reel oil or grease where your model's manual says; some reels need very little or none.</p>
         </div>
         <div class="maintenance-controls">
-          <label>Reel to maintain<select id="maintenanceReel">${[['','Choose a reel type'],['spinning','Spinning reel'],['baitcasting','Baitcasting reel'],['conventional','Conventional / overhead reel'],['spincast','Spincast reel'],['fly','Fly fishing reel'],['centerpin','Centerpin / float reel'],['handline','Handline / hand spool']].map(([v,n])=>`<option value="${v}"${v===maintReel?' selected':''}>${n}</option>`).join('')}</select></label>
+          <label>Reel to maintain<select id="maintenanceReel">${[['','Choose a reel type'],['spinning','Spinning reel'],['baitcasting','Baitcasting reel'],['conventional','Conventional / overhead reel'],['spincast','Spincast reel'],['fly','Fly fishing reel'],['centerpin','Centerpin / float reel'],['handline','Handline / hand spool'],['other','Other / not listed']].map(([v,n])=>`<option value="${v}"${v===maintReel?' selected':''}>${n}</option>`).join('')}</select></label>
           ${maintReel && MAINT[maintReel]?.lubeMode === false ? '' : `<label>Lubricant you have<select id="maintenanceLubricant">${[['none','Neither yet'],['oil','Oil only'],['grease','Grease only'],['both','Oil + grease']].map(([v,n])=>`<option value="${v}"${v===maintLub?' selected':''}>${n}</option>`).join('')}</select></label>`}
         </div>
         <div class="maintenance-output" aria-live="polite">${maintenanceHtml()}</div>
@@ -769,6 +772,7 @@
     return bar + `<section><h2>Your setup</h2><p class="muted">Choose your reel type first. The specifications below change to match the gear you use. Examples are placeholders only.</p><form id="gearForm">
       <label class="gear-type-select">Reel type<select name="reelType" aria-label="Reel type">${reelTypes.map(([v,n]) => `<option value="${v}"${v === selected ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
       <div class="gear-profile-heading"><h3>${profile.title}</h3><p class="muted">${profile.intro}</p></div>
+      <details class="gear-basics"><summary>New to reel specifications? Quick guide</summary><ul><li><b>Gear ratio:</b> how much line the reel retrieves for one full handle turn. For example, 5.2:1 means about 5.2 spool turns.</li><li><b>Maximum drag:</b> the reel's stated resistance when line is pulled. It is not a target setting; set drag safely below your line's breaking strength.</li><li><b>Rod power:</b> how much force is needed to bend the rod (UL is very light; H is heavy).</li><li><b>Rod lure rating:</b> the lure-weight range printed on the rod. Stay within it.</li><li><b>Line and leader:</b> the main line is your running line; the leader is the shorter section closest to the hook or lure.</li></ul><p class="muted">You can leave unknown details blank and add them later. Check the labels printed on your gear or its manual rather than guessing.</p></details>
       <div class="gear-fields">${profile.fields.map(fieldHtml).join('')}</div>
       <button class="primary">Save setup</button><p id="gearMsg" class="muted" role="status"></p></form></section>
       <section class="gear-guide gear-glossary"><h2>Gear specifications, explained</h2>
