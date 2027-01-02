@@ -16,9 +16,23 @@ with sync_playwright() as p:
     pg = c.new_page()
     pg.on('pageerror', lambda e: errors.append(str(e)))
     pg.on('requestfailed', lambda r: failed_requests.append(r.url + ' :: ' + (r.failure or 'unknown')))
-    pg.route('**/*', lambda r: r.fulfill(json=fixture(r.request.url), headers={'access-control-allow-origin':'*'}) if 'open-meteo' in r.request.url else (r.continue_() if r.request.url.startswith('file:') or 'cdn.jsdelivr.net' in r.request.url or 'nvtlofdxzqrhzhvuetlr.supabase.co' in r.request.url else r.abort()))
+    def startup_route(route):
+        url = route.request.url
+        if 'open-meteo' in url:
+            time.sleep(0.7)
+            route.fulfill(json=fixture(url), headers={'access-control-allow-origin':'*'})
+        elif url.startswith('file:') or 'cdn.jsdelivr.net' in url or 'nvtlofdxzqrhzhvuetlr.supabase.co' in url:
+            route.continue_()
+        else:
+            route.abort()
+    pg.route('**/*', startup_route)
     shots = root/'shots'; shots.mkdir(exist_ok=True)
     pg.goto((root/'dist/index.html').as_uri());
+    pg.wait_for_selector('.sk-note', timeout=5000)
+    assert pg.locator('.sk-note').evaluate('(e)=>e.compareDocumentPosition(document.querySelector(".sk-days")) & Node.DOCUMENT_POSITION_FOLLOWING'), 'Angler’s Note skeleton must appear above the date selector'
+    assert pg.locator('.sk-emergency').count() == 1, 'Emergency panel must have a matching loading placeholder'
+    assert pg.locator('.sk-card').count() == 7, 'Forecast skeleton must reserve all seven live forecast cards'
+    assert pg.evaluate('document.documentElement.scrollWidth') <= 390, 'loading skeleton must not overflow a phone viewport'
     try: pg.wait_for_selector('.score', timeout=45000)
     except Exception as ex:
         pg.screenshot(path=root/'shots'/'forecast-startup-failure.png', full_page=True)
