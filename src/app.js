@@ -1,7 +1,7 @@
 /* ZeroAngler UI */
 (function () {
   'use strict';
-  const Z = window.ZA, VERSION = '1.9.0';
+  const Z = window.ZA, VERSION = '1.9.1';
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -515,6 +515,41 @@
         <div class="row"><button data-obs="high">It was high tide</button><button data-obs="low">It was low tide</button></div>
         ${obs().length ? '<button data-act="undoObs">Remove last observation</button>' : ''}<p id="obsMsg" class="muted" role="status"></p>`;
     } else out += '<p>No tide data here. This looks inland or the tide service did not answer. Weather and moon times still work.</p>';
+
+    const hourLocal = new Date(ref.t).getHours();
+    const dawn = sunrise && Math.abs(ref.t - sunrise) <= 90 * 60e3;
+    const dusk = sunset && Math.abs(ref.t - sunset) <= 90 * 60e3;
+    const midday = hourLocal >= 10 && hourLocal <= 15 && !dawn && !dusk;
+    const lowLightNow = night || dawn || dusk || (ref.code >= 2 && ref.code <= 3);
+    const habitatAdvice = [];
+    if (midday) habitatAdvice.push('Bright overhead sun: start with shade and cover rather than repeatedly casting into open, sunlit shallows. Check rock ledges, overhangs, mangrove edges, pier or dock shadows, deeper drop-offs and the shaded side of structure. Fish may still move out to feed, so watch for bait activity.');
+    else if (dawn || dusk) habitatAdvice.push('Low-light feeding window: search shallow edges, points, reef or weed edges and the mouths of channels. Watch for baitfish dimpling, birds working or surface disturbances before choosing a topwater lure.');
+    else if (night) habitatAdvice.push('After dark: focus on safe, familiar shorelines, lit edges where small bait gathers, current seams and structure. Use a controlled retrieve and a lure fish can locate by silhouette or vibration. Avoid unfamiliar slippery rocks and boat channels.');
+    else habitatAdvice.push('Daylight search: work transitions rather than featureless water — the edge of a weed or reef line, a channel, a drop-off, a point, a current seam or the boundary between clear and discoloured water.');
+    const spotAdvice = {
+      rocks:'Rocky shore: target the edge of white water, pockets between rocks and the downstream/current-sheltered side of a boulder. Keep casts parallel to the edge as well as outward. Do not stand on wet or wave-washed rock.',
+      shore:'Open shore: look for troughs, sandbar cuts, channel edges, darker depth changes and small points. Fan-cast different distances; retrieve parallel to the shoreline to keep the lure in the strike zone longer.',
+      island:'Island or reef flat: work sandy gaps, reef edges and channels where water moves across the flat. Do not cast or walk over live coral, and leave before the tide cuts off your safe return.',
+      pier:'Pier or wharf: try beside pilings, shadow lines, current-facing corners and the drop-off at the end. Check access rules and keep clear of boats, ropes and working areas.',
+      river:'River: look behind rocks, below riffles, in eddies, deep bends and along undercut banks. Fish often hold where they can rest out of the strongest flow and intercept food drifting past. Never enter fast or rising water.',
+      lake:'Lake or pond: search weed edges, fallen timber, points, drop-offs and shaded banks. If a gentle wind pushes toward a safe bank, check that windward edge for drifting food and baitfish.',
+      kayak:'Kayak or paddle boat: look for drop-offs, current seams and reef edges, but only launch in conditions within your craft and skill limits. Wear a properly fitted life vest.',
+      boat:'Boat: check reef edges, drop-offs, current lines and bait marks where available. Drift or troll only when conditions, vessel and operator are suitable; keep life jackets accessible.',
+      offshore:'Open water: fish structure, drop-offs and visible bait schools only with an experienced operator, suitable safety equipment and a safe marine forecast.'
+    };
+    if (spotAdvice[spotKey]) habitatAdvice.push(spotAdvice[spotKey]);
+    if (stg === 'rising') habitatAdvice.push('Tide is rising: check flooded edges, shallow channels, creek or river mouths and points where incoming water carries small prey. Start on the edge of the current, not in the fastest flow.');
+    else if (stg === 'falling') habitatAdvice.push('Tide is falling: inspect drains, creek mouths, channel edges and drop-offs where water leaves a flat. Fish the safe side of the flow and watch for stronger currents as water drains.');
+    else if (stg === 'turning') habitatAdvice.push('Tide is near a turning point: current may ease around the predicted high or low. Fish nearby structure and bait-holding edges, then watch for the next movement rather than assuming the slack period guarantees a bite.');
+    else if (!md.hasTide) habitatAdvice.push('No reliable local tide stage is available for this selected area. Use visible current, water movement and safe shoreline observations instead of guessing the tide.');
+    if (ref.wind >= 10 && ref.wind < 25) habitatAdvice.push('Moderate wind: observe which safe shoreline the wind is pushing toward. A manageable breeze can concentrate drifting food and bait near that edge; try a slightly heavier lure only if it remains inside your rod rating.');
+    if (ref.wind >= 25 || ref.gust >= 40) habitatAdvice.push('Wind is strong or gusty: casting accuracy and line control may suffer. Choose a genuinely sheltered, safe location or postpone. Do not fish exposed rocks or launch a small craft just to reach a spot.');
+    if (ref.rain >= 50 || ref.code >= 51 && ref.code <= 82) habitatAdvice.push('Rain or showers are forecast: cloud cover can reduce light and make fish roam, but rain alone does not mean fish will bite. If water turns muddy, try the clearer edge of the plume and a lure with a visible profile or vibration. Leave immediately for thunder, lightning, flash-flood risk or rapidly rising water.');
+    if (ref.code >= 95) habitatAdvice.push('Thunderstorm signal: stop fishing and move to a substantial safe shelter. Do not remain on an exposed shore, pier, boat or under an isolated tree.');
+    if (Number.isFinite(ref.wave) && ref.wave >= 1.5) habitatAdvice.push('Waves are elevated: avoid wave-washed rocks, reef flats and exposed edges. Follow official marine warnings; the app cannot determine whether a particular ledge is safe.');
+    const actionOrder = tip.rough || ref.code >= 95 ? 'Safety first — do not fish this exposed location in these conditions.' : stg === 'rising' ? 'First move: test the edge of a channel or point as the water rises.' : stg === 'falling' ? 'First move: test a drain, channel edge or drop-off as water falls.' : midday ? 'First move: target a shaded edge or deeper transition, then change depth if you get no response.' : dawn || dusk ? 'First move: search a shallow edge or point and watch for visible bait activity.' : 'First move: fan-cast around the nearest cover, depth change or current seam.';
+    const intelligenceCard = '<section class="panel-intel"><div class="intel-heading"><div><span class="intel-eyebrow">LIVE FISHING INTELLIGENCE</span><h2>Where to look & what to try</h2><p class="muted">Based on '+(isToday?'the current forecast hour':'the selected day’s suggested hour')+' · '+esc(clock(ref.t))+'</p></div><span class="intel-context">'+(stg ? stg[0].toUpperCase()+stg.slice(1)+' tide' : 'Weather & light')+'</span></div><p class="tip"><b>'+esc(actionOrder)+'</b></p><ul class="intel-advice">'+habitatAdvice.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p class="intel-disclaimer">These are habitat and presentation clues, not a prediction that fish are present. Species, season, water temperature, salinity, oxygen, local regulations and actual underwater structure matter. The forecast does not measure fish or current speed.</p></section>';
+    out += intelligenceCard;
     out += `</section><section class="panel-rig"><h2>What to tie on</h2>
       <label>Fishing water<select id="waterType"><option value="saltwater"${waterType === 'saltwater' ? ' selected' : ''}>Saltwater / coast</option><option value="freshwater"${waterType === 'freshwater' ? ' selected' : ''}>Freshwater / river</option></select></label>
       <label>Where you fish from<select id="fishingSpot">${Object.entries(Z.FISHING_SPOTS).filter(([, v]) => v.water === waterType).map(([k, v]) => `<option value="${k}"${k === spotKey ? ' selected' : ''}>${v.name}</option>`).join('')}</select></label>
@@ -1337,6 +1372,7 @@
   });
   async function showMap() {
     $('#map').hidden = false;
+    $('#mapDlg').classList.remove('is-expanded'); const expand=$('#mapExpand'); if(expand){expand.textContent='Full screen';expand.setAttribute('aria-pressed','false');}
     $('#mapDlg').showModal(); $('#mapStatus').textContent='Loading detailed map…';
     try {
       if(!window.L){const base='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/';await addTag('link',{rel:'stylesheet',href:base+'leaflet.min.css'});await addTag('script',{src:base+'leaflet.min.js'});}
@@ -1379,7 +1415,8 @@
     else if (d.act === 'detect') detect();
     else if (d.act === 'map') showMap();
     else if (d.act === 'mapCenter') centerMapOnUser();
-    else if (d.act === 'mapClose') $('#mapDlg').close();
+    else if (d.act === 'mapExpand') { const dlg=$('#mapDlg'), expanded=dlg.classList.toggle('is-expanded'), control=$('#mapExpand'); control.textContent=expanded?'Exit full screen':'Full screen'; control.setAttribute('aria-pressed',String(expanded)); setTimeout(()=>{if(map)map.invalidateSize();},180); }
+    else if (d.act === 'mapClose') { $('#mapDlg').classList.remove('is-expanded'); $('#mapDlg').close(); }
     else if (d.auth === 'signin' || d.auth === 'signup' || d.auth === 'reset') { setCommunityAuthMode(d.auth); communityAuth(d.auth); }
     else if (d.community === 'signout') {await lockAdminWorkspace();if(communityClient)await communityClient.auth.signOut();communityUser=null;communityProfile=null;render();}
     else if (b.hasAttribute('data-admin-lock')) await lockAdminWorkspace();
