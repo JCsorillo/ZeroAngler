@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#073b52">
 <meta name="application-name" content="ZeroAngler">
+
 <meta name="description" content="Plan fishing trips with local weather, modeled tides, moon phases, fishing windows and a private trip journal. Built for anglers in the Philippines.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -13,7 +14,7 @@
 <meta property="og:site_name" content="ZeroAngler">
 <meta property="og:locale" content="en_PH">
 <meta property="og:url" content="https://jcsorillo.github.io/ZeroAngler/">
-<meta property="og:title" content="ZeroAngler | Fishing Forecasts, Tide & Weather Planner">
+<meta property="og:title" content="ZeroAngler — Fish Smarter. Fish On! | Fishing Forecasts, Tide & Weather Planner">
 <meta property="og:description" content="Plan fishing trips with local weather, modeled tides, moon phases, fishing windows and a private trip journal. Built for anglers in the Philippines.">
 <meta property="og:image" content="https://jcsorillo.github.io/ZeroAngler/og-zeroangler.png?v=1.4.4">
 <meta property="og:image:alt" content="ZeroAngler fish-shaped logo on a sea-blue background">
@@ -23,24 +24,22 @@
 <meta name="twitter:title" content="ZeroAngler | Fishing Forecasts, Tide & Weather Planner">
 <meta name="twitter:description" content="Plan fishing trips with local weather, modeled tides, moon phases, fishing windows and a private trip journal. Built for anglers in the Philippines.">
 <meta name="twitter:image" content="https://jcsorillo.github.io/ZeroAngler/og-zeroangler.png?v=1.4.4">
-<title>ZeroAngler | Fishing Forecasts, Tide & Weather Planner</title>
+<title>ZeroAngler — Fish Smarter. Fish On! | Fishing Forecasts, Tide & Weather Planner</title>
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png?v=1.6.0">
+
 <link rel="icon" type="image/png" href="icon-192.png?v=1.4.4">
-<link rel="apple-touch-icon" href="icon-192.png?v=1.4.4">
+
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "WebSite",
   "name": "ZeroAngler",
   "url": "https://jcsorillo.github.io/ZeroAngler/",
   "description": "Plan fishing trips with local weather, modeled tides, moon phases, fishing windows and a private trip journal. Built for anglers in the Philippines.",
-  "applicationCategory": "SportsApplication",
-  "operatingSystem": "Any",
-  "browserRequirements": "Requires a modern browser with JavaScript enabled.",
   "inLanguage": "en-PH",
   "isAccessibleForFree": true,
-  "softwareVersion": "1.5.4",
   "featureList": [
     "Location-aware fishing weather forecasts",
     "Modeled tide estimates and personal tide observations",
@@ -1364,33 +1363,232 @@ html.touch-compact #view.view-grid>section,html.touch-compact #view.view-admin>s
   #view.view-gear>.weight-converter{grid-column:1/-1!important}
   #view.view-gear>.weight-converter .row{max-width:760px}
 }
+
+
+/* Fish scan: progressive disclosure, clear hierarchy and touch-friendly actions. */
+.fish-scan-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,var(--raise),var(--wash));margin:14px 0}
+.fish-scan-copy h3{font-size:1.08rem;margin:2px 0 4px}
+.fish-scan-copy p{margin:0}
+.fish-scan-button{min-height:48px;min-width:132px;white-space:nowrap;box-shadow:0 5px 14px rgba(228,107,54,.18);transition:transform .18s ease,box-shadow .18s ease}
+.fish-scan-button:active{transform:scale(.97)}
+.fish-scan-attach{grid-column:1/-1;display:flex;align-items:center;gap:9px;font-size:.88rem;min-height:40px}
+.fish-scan-attach input{width:20px;height:20px;flex:0 0 20px}
+.fish-scan-privacy{grid-column:1/-1;color:var(--soft);font-size:.78rem;margin-top:-8px}
+.fish-scan-result{grid-column:1/-1;padding:12px;border-radius:14px;background:var(--raise);border:1px solid var(--line);animation:scanReveal .24s ease both}
+.fish-scan-result[hidden]{display:none}
+.fish-scan-result p{font-size:.86rem;margin:5px 0 0;color:var(--soft)}
+.scan-result-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.scan-result-heading span{font-size:.75rem;color:var(--soft)}
+.scan-candidate{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:12px;margin:6px 0;border:1px solid var(--line);border-radius:12px;background:var(--paper);min-height:58px;transition:background .18s ease,border-color .18s ease}
+.scan-candidate span{display:grid;gap:2px}
+.scan-candidate small{color:var(--soft);font-style:italic}
+.scan-candidate strong{color:var(--water);font-variant-numeric:tabular-nums}
+.scan-candidate.selected{border-color:var(--water);background:var(--wash)}
+.scan-disclaimer{border-left:3px solid var(--sun);padding:8px 10px;margin-top:10px!important;background:color-mix(in srgb,var(--sun) 12%,transparent);border-radius:0 8px 8px 0}
+.scan-pulse{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--buoy);margin-right:8px;box-shadow:0 0 0 0 rgba(228,107,54,.45);animation:scanPulse 1.4s infinite}
+@keyframes scanPulse{70%{box-shadow:0 0 0 9px rgba(228,107,54,0)}100%{box-shadow:0 0 0 0 rgba(228,107,54,0)}}
+@keyframes scanReveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:620px){.fish-scan-card{grid-template-columns:1fr}.fish-scan-button{width:100%;min-height:52px}.fish-scan-copy{max-width:42rem}}
+@media(prefers-reduced-motion:reduce){.fish-scan-result,.scan-pulse,.fish-scan-button,.scan-candidate{animation:none!important;transition:none!important}}
+
+/* Fish scan: brief confirmation feedback, with motion disabled for reduced-motion users. */
+.fish-scan-button:focus-visible,.scan-candidate:focus-visible{outline:3px solid var(--water);outline-offset:3px}
+.scan-confirmed{animation:scanConfirm .42s ease-out}
+@keyframes scanConfirm{0%{box-shadow:0 0 0 0 rgba(22,139,154,.28)}55%{box-shadow:0 0 0 7px rgba(22,139,154,.12)}100%{box-shadow:0 0 0 0 rgba(22,139,154,0)}}
+@media(prefers-reduced-motion:reduce){.scan-confirmed{animation:none!important}}
+
+.save-spot-row{align-items:end;gap:10px}.save-spot-row label{flex:1 1 100%;min-width:0}.save-spot-row input{flex:2 1 150px;min-width:0}.save-spot-row button{flex:0 0 auto;white-space:nowrap}.noscript-message{max-width:760px;margin:18px auto;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+
+/* Rounded floating navigation dock — refined soft-corner treatment. */
+nav[aria-label="Main navigation"]{
+  left:50%;
+  right:auto;
+  bottom:max(10px,env(safe-area-inset-bottom));
+  width:min(1440px,calc(100% - 32px));
+  padding:8px 14px calc(8px + env(safe-area-inset-bottom));
+  border:1px solid color-mix(in srgb,var(--line) 82%,transparent);
+  border-radius:28px;
+  background:color-mix(in srgb,var(--raise) 94%,transparent);
+  box-shadow:0 12px 34px rgba(0,30,45,.14),0 2px 8px rgba(0,30,45,.06);
+  transform:translateX(-50%);
+  overflow:visible;
+}
+nav[aria-label="Main navigation"] button{
+  border-radius:18px;
+  transition:background-color .2s ease,box-shadow .2s ease,transform .2s ease,color .2s ease;
+}
+nav[aria-label="Main navigation"] button:not(.home-nav):hover{
+  background:var(--wash);
+}
+nav[aria-label="Main navigation"] .home-nav{
+  border-radius:50%;
+}
+@media(max-width:420px){
+  nav[aria-label="Main navigation"]{
+    width:calc(100% - 20px);
+    bottom:max(7px,env(safe-area-inset-bottom));
+    padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+    border-radius:23px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  nav[aria-label="Main navigation"] button{transition:none}
+}
+
+/* v1.5.6 — prevent transient horizontal page overflow during refresh/skeleton render.
+   Keep intentional inner scrollers (forecast days and table/map panels) usable. */
+html,body{
+  width:100%;
+  max-width:100%;
+  overflow-x:clip;
+  overscroll-behavior-x:none;
+}
+body{min-width:0}
+.wrap,header .wrap,main#view,.site-footer{
+  min-width:0;
+  max-width:100%;
+}
+main#view{
+  width:100%;
+}
+#view>*{
+  min-width:0;
+  max-width:100%;
+}
+#view:has(>.sk-days),
+#view:has(>.days){
+  width:100%;
+  min-width:0;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+#view:has(>.sk-days)>*,
+#view:has(>.days)>*{
+  min-width:0;
+  max-width:100%;
+}
+#view:has(>.sk-days) .sk-card,
+#view:has(>.sk-days) .sk-chart,
+#view:has(>.sk-days) .sk-score,
+#view:has(>.sk-days) .sk-map{
+  min-width:0;
+  max-width:100%;
+}
+img,video,canvas,iframe{
+  max-width:100%;
+}
+svg{
+  max-width:100%;
+}
+@media(max-width:760px){
+  #view:has(>.sk-days),
+  #view:has(>.days){
+    grid-template-columns:minmax(0,1fr);
+  }
+}
+
+
+/* Clear, lightweight location action in the header. */
+header .place .place-change-link{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  flex:0 0 auto;min-height:40px;padding:5px 2px;border:0;border-radius:0;
+  background:transparent;box-shadow:none;backdrop-filter:none;color:inherit;
+  font-size:.9rem;font-weight:650;text-decoration:underline;text-decoration-thickness:1px;
+  text-underline-offset:4px;text-decoration-color:rgba(234,248,251,.72);
+}
+header .place .place-change-link svg{width:17px;height:17px;flex:0 0 17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+header .place .place-change-link:hover{color:var(--sun);transform:none;text-decoration-color:currentColor}
+header .place .place-change-link:focus-visible{outline:2px solid var(--sun);outline-offset:4px;border-radius:4px}
+.panel-rig .tip{padding:13px 14px;border-radius:12px;background:var(--wash);line-height:1.55}
+.panel-rig .tip b{color:var(--water)}
+.live-bait{margin-top:13px;border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.live-bait summary{cursor:pointer;font-weight:650;color:var(--water)}
+.live-bait ul{padding-left:20px;margin:10px 0}
+.live-bait li{margin:9px 0}
+.live-bait li span{display:block;color:var(--soft);font-size:.9rem;margin-top:2px}
+@media(max-width:560px){header .place .place-change-link{padding:5px 1px;font-size:.84rem;gap:5px}}
+
+
+/* Gear maintenance guide */
+.maintenance-guide,.attractant-guide{min-width:0}
+.maintenance-intro .eyebrow{font-size:.75rem;letter-spacing:.12em;font-weight:800;color:var(--water);margin:0 0 5px}
+.maintenance-benefits{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.maintenance-benefits span{padding:6px 10px;border-radius:999px;background:var(--wash);font-size:.82rem;font-weight:650;color:var(--water)}
+.maintenance-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.maintenance-output{padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--wash);min-width:0}
+.maintenance-output h3{margin-top:0}.maintenance-output h4{margin:17px 0 7px}
+.maintenance-output ol,.maintenance-output ul,.attractant-guide ul{padding-left:22px}
+.maintenance-output li,.attractant-guide li{margin:8px 0;line-height:1.5}
+.maintenance-output .warn{padding:11px 13px;border-left:4px solid var(--buoy);background:color-mix(in srgb,var(--buoy) 9%,var(--raise));border-radius:0 10px 10px 0}
+@media(max-width:560px){.maintenance-controls{grid-template-columns:minmax(0,1fr);gap:4px}.maintenance-output{padding:12px}}
+
+
+/* v1.5.7 — make the location action a genuine text link, not a pill/button. */
+header .place button.place-change-link,
+header .place button.place-change-link:hover,
+header .place button.place-change-link:active{
+  appearance:none!important;-webkit-appearance:none!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  gap:7px!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;
+  min-height:0!important;height:auto!important;padding:4px 0!important;margin:0!important;
+  color:inherit!important;background:transparent!important;border:0!important;
+  border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;
+  font:inherit!important;font-size:clamp(.82rem,1.2vw,.98rem)!important;font-weight:650!important;
+  line-height:1.35!important;text-decoration:underline!important;
+  text-decoration-thickness:1px!important;text-underline-offset:4px!important;
+  text-decoration-color:currentColor!important;transform:none!important;
+}
+header .place button.place-change-link svg{
+  display:block!important;width:18px!important;height:18px!important;flex:0 0 18px!important;
+  fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+header .place button.place-change-link:focus-visible{outline:2px solid var(--sun)!important;outline-offset:5px!important;border-radius:3px!important}
+header .place button.place-change-link:hover{color:var(--sun)!important}
+
+/* Footer should use the viewport width on phones and desktop, not a narrow centered wrap. */
+footer.site-footer.wrap{
+  display:block!important;width:100%!important;max-width:none!important;
+  margin-left:0!important;margin-right:0!important;box-sizing:border-box!important;
+  padding-left:clamp(16px,3vw,48px)!important;
+  padding-right:clamp(16px,3vw,48px)!important;
+}
+footer.site-footer .footer-inner{width:100%!important;max-width:none!important;box-sizing:border-box!important}
+@media(max-width:560px){
+  footer.site-footer.wrap{padding-left:16px!important;padding-right:16px!important}
+  footer.site-footer .footer-inner{width:100%!important;gap:12px!important}
+  footer.site-footer .footer-brand,footer.site-footer .footer-links,footer.site-footer .copyright{width:100%!important;max-width:none!important}
+  footer.site-footer .footer-links{justify-content:space-between!important}
+}
 </style>
+<script>if('serviceWorker' in navigator && location.protocol === 'https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{}));}</script>
 </head>
 <body>
 <header><div class="wrap"><div class="brand-row"><h1><img class="brand-logo" src="zeroangler-logo.svg" alt="ZeroAngler"></h1><button id="themeToggle" type="button" aria-label="Change color theme">◐</button></div>
-<div class="place"><div><b id="placeName"></b><small id="placeSub"></small></div><button data-act="loc">Change location</button></div></div></header>
-<div id="launchSplash" class="launch-splash" role="status" aria-label="Loading ZeroAngler"><div class="splash-card"><img src="logo-horizontal.svg" alt="ZeroAngler" class="splash-logo"><p class="splash-tagline">FISH SMARTER. RESPECT THE WATER.</p><div class="splash-wave" aria-hidden="true"><span></span></div><small>Preparing your fishing dashboard…</small></div></div>
+<div class="place"><div><b id="placeName"></b><small id="placeSub"></small></div><button class="place-change-link" type="button" data-act="loc"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.4"/></svg><span>Change location</span></button></div></div></header>
+<div id="launchSplash" class="launch-splash" role="status" aria-label="Loading ZeroAngler"><div class="splash-card"><img src="logo-horizontal.svg" alt="ZeroAngler" class="splash-logo"><p class="splash-tagline">Fish Smarter. Fish On!</p><div class="splash-wave" aria-hidden="true"><span></span></div><small>Preparing your fishing dashboard…</small></div></div>
+<noscript><style>#launchSplash{display:none!important}</style><p class="noscript-message" role="alert">ZeroAngler needs JavaScript to run. Please enable JavaScript and reload this page.</p></noscript>
 <main class="wrap" id="view"><section class="seo-intro"><h2>Fishing forecasts and trip planning for anglers</h2><p>ZeroAngler brings local weather, modeled tide estimates, moon phases and solunar windows together to help anglers plan fishing sessions. Save private fishing spots, record trips, review gear setups and learn from an angler community. Forecast scores are planning guidance, not a promise of a catch or a substitute for official marine safety information.</p></section></main>
-<footer class="site-footer wrap"><div class="footer-inner"><div class="footer-brand"><b>ZeroAngler</b><small>Fish smarter. Respect the water.</small><p>Plan better sessions with local weather, modeled tides, moon phases, fishing windows and a private trip journal — built to help anglers make informed decisions on the water.</p></div><div class="footer-links"><button type="button" data-tab="about">About · Privacy · Safety</button><button type="button" id="footerInstall" class="footer-install-link" data-act="install">Install ZeroAngler</button></div><small class="copyright">© 2027 <a class="creator-credit" href="https://jolanclarksorillo.site/" target="_blank" rel="noopener noreferrer">Jolan Clark Sorillo</a>. All rights reserved.</small></div></footer>
+<footer class="site-footer wrap"><div class="footer-inner"><div class="footer-brand"><b>ZeroAngler</b><small>Fish Smarter. Fish On!</small><p>Plan better sessions with local weather, modeled tides, moon phases, fishing windows and a private trip journal — built to help anglers make informed decisions on the water.</p></div><div class="footer-links"><button type="button" data-tab="about">About · Privacy · Safety</button><button type="button" id="footerInstall" class="footer-install-link" data-act="install">Install ZeroAngler</button></div><small class="copyright">© 2027 <a class="creator-credit" href="https://jolanclarksorillo.site/" target="_blank" rel="noopener noreferrer">Jolan Clark Sorillo</a>. All rights reserved.</small></div></footer>
 <dialog id="locDlg" aria-label="Choose location">
   <div class="row"><button class="primary" data-act="detect">Use my location</button><button data-act="close">Close</button></div>
   <form id="searchForm"><h3>Search a town or city</h3><div class="row"><input name="q" placeholder="Carles" aria-label="Place name"><button>Search</button></div></form>
   <ul class="list" id="results"></ul>
   <h3>Saved spots</h3><ul class="list" id="spots"></ul>
-  <label>Save current location as<input id="spotName" maxlength="60"></label><button data-act="save">Save spot</button>
+  <div class="row save-spot-row"><label for="spotName">Save current location as</label><input id="spotName" maxlength="60" aria-label="Name for this saved fishing spot"><button type="button" data-act="save" aria-label="Save current location to Saved spots">Save spot</button></div>
   <p id="locMsg" class="muted" role="status"></p>
 </dialog>
 <dialog id="mapDlg" class="map-dialog" aria-label="Interactive fishing spot map"><div class="map-dialog-head"><div><b>Explore fishing spots</b><small>Tap anywhere to place a pin.</small></div><button type="button" data-act="mapClose" aria-label="Close map">×</button></div><div class="map-toolbar"><button type="button" data-act="mapCenter">◎ Center on my location</button><span id="mapStatus" class="muted" role="status"></span></div><div id="map"></div><div class="map-dialog-foot"><button id="usePin" class="primary" hidden>Use this pin</button></div></dialog>
+<dialog id="installDlg" class="install-dialog" aria-labelledby="installTitle"><div class="install-dialog-head"><div><p class="eyebrow">YOUR FISHING COMPANION</p><h2 id="installTitle">Install ZeroAngler</h2></div><button type="button" data-act="installClose" aria-label="Close install dialog">×</button></div><p class="muted">Add the ZeroAngler website to your device for a focused, app-like experience. ZeroAngler remains a website; this simply adds a home-screen shortcut and supported browser features.</p><div class="install-actions"><button type="button" class="primary" id="installConfirm" data-act="installConfirm">Install ZeroAngler</button><button type="button" data-act="installClose">Maybe later</button></div><p id="installHelp" class="muted" role="status">Your browser may offer a direct installation prompt.</p></dialog>
 <div id="themeWave" class="theme-wave" aria-hidden="true"></div>
-<dialog id="installDlg" class="install-dialog" aria-labelledby="installTitle"><div class="install-dialog-head"><div><p class="eyebrow">YOUR FISHING COMPANION</p><h2 id="installTitle">Install ZeroAngler</h2></div><button type="button" data-act="installClose" aria-label="Close install dialog">×</button></div><p class="muted">Add ZeroAngler to your device for a focused, standalone app experience. No browser branding is added to the app itself.</p><div class="install-actions"><button type="button" class="primary" id="installConfirm" data-act="installConfirm">Install browser app</button><button type="button" data-act="installClose">Maybe later</button></div><p id="installHelp" class="muted" role="status">Your browser may offer a direct installation prompt.</p></dialog>
+
 <nav aria-label="Main navigation">
-<button type="button" data-tab="shop" aria-label="Shop"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h16l-1.2 12H5.2L4 8.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 9V6a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="nav-label">Shop</span></button>
 <button type="button" data-tab="trips" aria-label="Trips"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m2 0h3m-8 3h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="nav-label">Trips</span></button>
-<button type="button" class="home-nav" data-home aria-label="Home — Forecast" title="Home — Forecast"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <button type="button" data-tab="community" aria-label="Community"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5.2a3.2 3.2 0 0 1 0 6.2m1.3 2.5a6 6 0 0 1 4.2 5.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="nav-label">Community</span></button>
-<button type="button" data-tab="gear" aria-label="Gear"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 18.2 4.8M5.2 17.8l3 3M7.8 15.2l3 3M10.4 12.6l3 3M13 10l3 3M15.6 7.4l3 3M18.2 4.8l1.2-2.1 2.1 1.2-1.2 2.1M18.2 4.8l2.7 1.6M19.3 3.5c1.7-.1 2.7.9 2.6 2.6-.1 1.4-1.2 2.2-2.5 2.1-1.2-.1-1.8.7-1.7 1.8.1 1.2 1.1 1.8 2.1 1.4" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nav-label">Gear</span></button>
+<button type="button" class="home-nav" data-home aria-label="Home — Forecast" title="Home — Forecast"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button type="button" data-tab="gear" aria-label="Gear"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 18.2 4.8M5.2 17.8l3 3M7.8 15.2l3 3M10.4 12.6l3 3M13 10l3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M18.2 4.8 20 3l1 1-1.8 1.8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="nav-label">Gear</span></button>
+<button type="button" data-tab="shop" aria-label="Shop"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h16l-1.2 12H5.2L4 8.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 9V6a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="nav-label">Shop</span></button>
 </nav>
-<noscript><p>ZeroAngler needs JavaScript.</p></noscript>
+
 <script>/*
 Copyright (c) 2014, Vladimir Agafonkin
 All rights reserved.
@@ -1869,18 +2067,58 @@ else window.SunCalc = SunCalc;
   }
   const verdict = s => s >= 70 ? 'Very good' : s >= 55 ? 'Good' : s >= 40 ? 'Fair' : 'Slow';
 
-  /* Spinning jig-head advice. A starting point, not a rule. */
-  function rigTip({ depth, wind, gust, moving, rodMax, lureG }) {
+  /* Condition-aware lure guidance: practical starting suggestions, never a catch guarantee. */
+  function lureGuide({ depth, wind, gust, moving, rodMax, lureG, night, lowLight, rain, wave, waterType, code }) {
     const sizes = [2, 3, 5, 7, 10, 14, 18, 21];
     let i = depth === 'deep' ? 4 : depth === 'mid' ? 2 : 1;
-    const why = [depth === 'deep' ? 'water over 5 m' : depth === 'mid' ? 'water 2 to 5 m' : depth === 'shallow' ? 'water under 2 m' : 'depth not selected (light starting rig)'];
-    if (wind >= 25) { i += 2; why.push('strong wind'); } else if (wind >= 14) { i += 1; why.push('moderate wind'); }
-    if (moving && (depth === 'mid' || depth === 'deep')) { i += 1; why.push('moving tide'); }
+    const why = [depth === 'deep' ? 'deeper water' : depth === 'mid' ? 'mid-depth water' : depth === 'shallow' ? 'shallow water' : 'depth not selected'];
+    if (wind >= 25) { i += 2; why.push('wind needs a heavier, more castable profile'); }
+    else if (wind >= 14) { i += 1; why.push('moderate wind'); }
+    if (moving && (depth === 'mid' || depth === 'deep')) { i += 1; why.push('moving tide/current'); }
     i = Math.min(i, sizes.length - 1);
     const wanted = sizes[i];
     while (i > 0 && sizes[i] + lureG > rodMax) i--;
     const jig = sizes[i], total = jig + lureG;
-    return { jig, total, why, capped: jig < wanted, over: total > rodMax, windy: wind >= 30 || gust >= 40 };
+    const rough = gust >= 40 || (Number.isFinite(wave) && wave >= 2.5) || wind >= 35;
+    let title, rig, reason, alternatives;
+    if (rough) {
+      title = 'Pause or choose a safer sheltered spot';
+      rig = 'Do not cast from exposed rocks or into unsafe waves.';
+      reason = 'The forecast indicates conditions where footing, waves or casting may be unsafe. Safety takes priority over lure choice.';
+      alternatives = ['Wait for conditions to ease', 'If conditions are safe in a sheltered area, use a compact metal jig or weighted soft bait'];
+    } else if (wind >= 25 || depth === 'deep') {
+      title = 'Metal jig or weighted soft plastic';
+      rig = 'Try a compact metal jig, or a paddle-tail soft plastic on a suitable jig head.';
+      reason = 'A compact/heavier profile is easier to cast in wind and reach deeper water.';
+      alternatives = ['Sinking minnow', 'Paddle-tail soft plastic'];
+      why.push(wind >= 25 ? 'windy casting conditions' : 'deeper water');
+    } else if (night || lowLight) {
+      title = 'Minnow or paddle-tail soft plastic';
+      rig = 'Try a slow-retrieved minnow or a paddle-tail soft bait. A floating lure can work near the surface if fish are visibly feeding there.';
+      reason = 'Low light can make a clear silhouette and a steady, controlled retrieve useful. Let fish activity and water depth guide the choice.';
+      alternatives = ['Floating minnow', 'Paddle-tail soft plastic', 'Topwater popper only when surface activity is present'];
+      why.push(night ? 'night conditions' : 'low-light period');
+    } else if (rain) {
+      title = 'Paddle-tail soft plastic or minnow';
+      rig = 'Start with a paddle-tail soft bait or a minnow; adjust colour and retrieve to water clarity.';
+      reason = 'Cloud, rain and changing visibility can affect how fish see a lure. This is a starting option, not a rule.';
+      alternatives = ['Minnow', 'Paddle-tail soft plastic', 'Small spinner where suitable'];
+      why.push('rain or reduced visibility');
+    } else {
+      title = 'Paddle-tail soft plastic or minnow';
+      rig = 'Start with a paddle-tail soft bait on a jig head, or a natural-profile minnow.';
+      reason = 'A versatile search presentation for ordinary daylight conditions; vary retrieve speed and depth.';
+      alternatives = ['Minnow', 'Small metal jig', 'Topwater popper if fish are feeding at the surface'];
+    }
+    const bait = waterType === 'freshwater'
+      ? [{ name: 'Worms', tip: 'Thread lightly through the thicker end; leave a little movement.' }, { name: 'Small baitfish', tip: 'Use a suitable small hook through the upper lip for a moving presentation, where legal.' }, { name: 'Insects or larvae', tip: 'Use a small hook and keep the bait natural.' }]
+      : [{ name: 'Market-bought shrimp', tip: 'Hook lightly through the tail section or a firm shell section; avoid repeatedly piercing the soft body.' }, { name: 'Small shore crab', tip: 'Only use legal, non-protected bait. A small hook can pass through a rear swimmer-leg joint; avoid crushing the body.' }, { name: 'Small baitfish', tip: 'A small hook through the upper lip can suit a moving presentation; avoid the eyes and gills.' }];
+    return { title, rig, reason, alternatives, why, jig, total, capped: jig < wanted, over: total > rodMax, windy: wind >= 30 || gust >= 40, rough, bait };
+  }
+
+  /* Backward-compatible alias retained for existing tests and older app callers. */
+  function rigTip(args) {
+    return lureGuide({ ...args, night: false, lowLight: false, rain: false, wave: NaN, waterType: 'saltwater' });
   }
 
   /* Personal fishing intelligence: descriptive associations, never causal claims. */
@@ -1901,7 +2139,7 @@ else window.SunCalc = SunCalc;
     return { n:usable.length, fish, zero:usable.filter(t=>t.count===0).length, withFish, successRate:usable.length?Math.round(100*withFish/usable.length):0, averageFish:usable.length?Math.round(10*fish/usable.length)/10:0, ...groups, comparisons };
   }
 
-  root.ZA = { HOUR, DAY, km, extremes, heightAt, observe, offsetOf, stage, solunar, moonInfo, scoreHours, bestWindows, dayScore, verdict, rigTip, patterns };
+  root.ZA = { HOUR, DAY, km, extremes, heightAt, observe, offsetOf, stage, solunar, moonInfo, scoreHours, bestWindows, dayScore, verdict, lureGuide, rigTip, patterns };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/dist/umd/supabase.min.js" defer></script>
@@ -1909,7 +2147,7 @@ else window.SunCalc = SunCalc;
 <script>/* ZeroAngler UI */
 (function () {
   'use strict';
-  const Z = window.ZA, VERSION = '1.5.6';
+  const Z = window.ZA, VERSION = '1.6.2';
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -1954,40 +2192,73 @@ else window.SunCalc = SunCalc;
     wave.classList.add('run');
     wave.addEventListener('animationend', () => wave.classList.remove('run'), { once: true });
   }
-  let db = null, memTrips = [];
-  /* ---------- app installation ---------- */
+  /* ---------- optional browser installation ---------- */
   let deferredInstallPrompt = null;
-  window.addEventListener('beforeinstallprompt', event => {
-    event.preventDefault(); deferredInstallPrompt = event;
-  });
-  window.addEventListener('appinstalled', () => {
-    deferredInstallPrompt = null;
-    const link = document.getElementById('footerInstall');
-    if (link) { link.textContent = 'ZeroAngler installed'; link.disabled = true; }
-    const help = document.getElementById('installHelp');
-    if (help) help.textContent = 'ZeroAngler is installed on this device.';
-  });
-  function isInstalled() { return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; }
+  const INSTALL_PROMPT_COOLDOWN = 14 * 24 * 60 * 60 * 1000;
+  function installHelpText() {
+    const ua = navigator.userAgent || '';
+    if (/iphone|ipad|ipod/i.test(ua)) return 'On iPhone or iPad: open this page in Safari, tap Share, then choose Add to Home Screen.';
+    if (/android/i.test(ua)) return 'On Android: use your browser menu and choose Install app or Add to Home screen if the install prompt is unavailable.';
+    return 'On desktop: use your browser menu or address-bar install control and choose Install ZeroAngler.';
+  }
+  function isInstalled() {
+    return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  }
   function openInstallDialog() {
     const dlg = $('#installDlg'), title = $('#installTitle'), help = $('#installHelp'), confirm = $('#installConfirm');
     if (!dlg || !title || !help || !confirm) return;
-    if (isInstalled()) { title.textContent = 'ZeroAngler is already installed'; help.textContent = 'Open ZeroAngler from your home screen or app list.'; confirm.hidden = true; }
-    else { title.textContent = 'Install ZeroAngler'; confirm.hidden = false; help.textContent = deferredInstallPrompt ? 'Your browser supports a direct install prompt on this device.' : 'If the install button is unavailable, use your browser menu to add ZeroAngler to your home screen.'; }
+    if (isInstalled()) {
+      title.textContent = 'ZeroAngler is already installed';
+      help.textContent = 'Open ZeroAngler from your home screen or app list.';
+      confirm.hidden = true;
+    } else {
+      title.textContent = 'Install ZeroAngler';
+      confirm.hidden = false;
+      confirm.textContent = deferredInstallPrompt ? 'Install ZeroAngler' : 'How to install';
+      help.textContent = deferredInstallPrompt ? 'Add the ZeroAngler website to your device for a focused, app-like experience.' : installHelpText();
+    }
     if (!dlg.open) dlg.showModal();
+  }
+  function maybeShowFirstVisitInstall() {
+    if (isInstalled()) return;
+    const last = Number(store.get('installPromptLastShown', 0));
+    if (Date.now() - last < INSTALL_PROMPT_COOLDOWN) return;
+    store.set('installPromptLastShown', Date.now());
+    openInstallDialog();
   }
   async function requestInstall() {
     const help = $('#installHelp');
     if (isInstalled()) { help.textContent = 'ZeroAngler is already installed on this device.'; return; }
-    if (!deferredInstallPrompt) {
-      const ua = navigator.userAgent || '';
-      help.textContent = /iphone|ipad|ipod/i.test(ua) ? 'On iPhone or iPad: open this page in Safari, tap Share, then choose Add to Home Screen.' : /android/i.test(ua) ? 'On Android: open your browser menu and choose Install app or Add to Home screen.' : 'On desktop: open your browser menu or address-bar install control and choose Install ZeroAngler.';
-      return;
-    }
-    const promptEvent = deferredInstallPrompt; deferredInstallPrompt = null;
-    try { await promptEvent.prompt(); const choice = await promptEvent.userChoice; help.textContent = choice?.outcome === 'accepted' ? 'Installation accepted. Follow your browser to finish adding ZeroAngler.' : 'No problem. You can install ZeroAngler later from this footer link.'; }
-    catch { help.textContent = 'Your browser could not open the install prompt. Use the browser menu to add ZeroAngler to your home screen.'; }
+    if (!deferredInstallPrompt) { help.textContent = installHelpText(); return; }
+    const promptEvent = deferredInstallPrompt;
+    deferredInstallPrompt = null;
+    try {
+      await promptEvent.prompt();
+      const choice = await promptEvent.userChoice;
+      help.textContent = choice?.outcome === 'accepted' ? 'Installation accepted. Follow your browser to finish adding ZeroAngler.' : 'No problem. You can install ZeroAngler later from the footer.';
+    } catch { help.textContent = installHelpText(); }
   }
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    if ($('#installDlg')?.open) {
+      const confirm = $('#installConfirm'), help = $('#installHelp');
+      if (confirm) confirm.textContent = 'Install ZeroAngler';
+      if (help) help.textContent = 'Your browser supports a direct ZeroAngler installation prompt.';
+    }
+  });
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    store.set('installPromptLastShown', Date.now());
+    const link = $('#footerInstall');
+    if (link) { link.textContent = 'ZeroAngler installed'; link.disabled = true; }
+    const help = $('#installHelp');
+    if (help) help.textContent = 'ZeroAngler is installed on this device.';
+  });
+  setTimeout(maybeShowFirstVisitInstall, 8500);
 
+  let db = null, memTrips = [];
+  // ZeroAngler is a browser website, not an installable PWA.
   const openDb = () => new Promise(res => {
     try {
       const r = indexedDB.open('zeroangler', 1);
@@ -2017,6 +2288,40 @@ else window.SunCalc = SunCalc;
     store.set('gear', gear);
   }
   let depth = store.get('depth', '');
+  let waterType = store.get('waterType', 'saltwater');
+  let maintReel = '', maintLub = 'none';
+  const steps = a => `<ol>${a.map(x => `<li>${x}</li>`).join('')}</ol>`;
+  const MAINT = {
+    spinning: {
+      name: 'Spinning reel',
+      clean: ['Tighten the drag fully so water stays out of the drag washers.', 'Brush off sand, then mist lightly with fresh water. Do not soak, dunk or pressure-spray the reel.', 'Shake off the water, wipe dry, then back the drag off completely.', 'Air dry in the shade. Check that the bail snaps cleanly, the line roller turns and the handle feels smooth.'],
+      oil: ['Start with a clean, fully dry reel.', 'Handle knob: remove the cap if there is one and put one drop on the bearing.', 'Line roller: one drop where the roller turns, then spin it with your finger.', 'Bail arm: one drop on each of the two pivot points.', 'Turn the handle for a few seconds and wipe off any extra.'],
+      oilNever: 'Keep oil off the main shaft, the drag washers and the inside of the body. Oil on the shaft is a common cause of a slipping anti-reverse.',
+      grease: ['Start with a clean, fully dry reel.', 'Unscrew the drag knob and lift off the spool. Note the order of any small washers.', 'Wipe the spool shaft and apply a very thin film of grease to it with a toothpick or small brush.', 'Main and pinion gears: only if your manual shows how to open the side cover. Photograph each step, then brush a thin coat on the gear teeth.', 'Reassemble, turn the handle to spread the grease and wipe off any extra.'],
+      greaseNever: 'Keep grease off the line roller, ball bearings and drag washers.'
+    },
+    baitcasting: {
+      name: 'Baitcasting reel',
+      clean: ['Tighten the star drag so water stays out of the drag washers.', 'Brush off sand, then mist lightly with fresh water. Do not soak, dunk or pressure-spray the reel.', 'Shake off the water, wipe dry, then back the drag off completely.', 'Air dry in the shade. Check the spool, level-wind and handle for grit or rough movement.'],
+      oil: ['Start with a clean, fully dry reel.', 'Open the side plate the way your manual shows (often a latch or a screw) and take out the spool.', 'Spool bearings: one drop on each. Do not let oil reach the brake parts.', 'Level-wind worm shaft: one small drop in the grooves.', 'Handle knobs: one drop on each knob bearing. Reassemble and wipe off any extra.'],
+      oilNever: 'Keep oil off the casting brakes, the drag washers and the main gears.',
+      grease: ['Start with a clean, fully dry reel.', 'Open only what your manual shows. Some reels have a small plate under the handle that gives access to the main gear.', 'Brush a thin coat of grease on the gear teeth. Do not pull the gears out, because they are hard to realign.', 'Turn the handle to spread it, close up without overtightening and wipe off any extra.'],
+      greaseNever: 'Keep grease off the spool bearings, casting brakes and drag washers.'
+    }
+  };
+  const maintenanceHtml = () => {
+    const r = MAINT[maintReel];
+    if (!r) return '<h3>Why it matters</h3><p>Salt, sand and old lubricant slowly wear a reel out. A few minutes of care keeps it casting and retrieving smoothly.</p><h3>If you maintain it</h3><ul><li>Smoother retrieve and longer casts</li><li>Less corrosion and wear</li><li>Small problems get noticed early</li></ul><p>The trade-off is some time, the cost of oil and grease, and the risk of losing a small part if you open the reel without its diagram.</p><h3>If you skip it</h3><ul><li>Noisy or rusted bearings</li><li>Sticky drag that can cost you a fish</li><li>Seized parts and costlier repairs</li></ul><h3>How often</h3><ul><li><b>Every trip, any use:</b> rinse and dry.</li><li><b>Light use (a few freshwater trips a month):</b> oil about every 5 trips and before storing it for over a month. Full internal service about once a year.</li><li><b>Heavy use or saltwater:</b> oil weekly, or sooner if it feels rough. Full internal service every 3 to 6 months.</li></ul><p class="muted">These intervals are a general guide. Follow your reel manual if it says otherwise, and service the reel right away if it was submerged.</p><p><b>Choose your reel above to see the steps.</b></p>';
+    const oil = `<h4>Oil (thin liquid, for bearings and pivots)</h4>${steps(r.oil)}<p class="warn">${r.oilNever}</p>`;
+    const grease = `<h4>Grease (thick paste, for gears and sliding parts)</h4>${steps(r.grease)}<p class="warn">${r.greaseNever}</p>`;
+    const lube = {
+      none: '<h4>No lubricant yet</h4><p>Cleaning alone is still worth doing. Do not use WD-40, cooking oil or automotive grease. Buy oil and grease made for fishing reels.</p>',
+      oil: oil + '<p class="muted">Oil does not replace grease on the gears. Have them greased when you can.</p>',
+      grease: grease + '<p class="muted">Do not put grease where oil belongs. The bearings can wait for proper reel oil.</p>',
+      both: '<p>Grease first, then oil, and use a separate applicator for each.</p>' + grease + oil
+    }[maintLub];
+    return `<h3>${r.name} maintenance</h3><h4>Clean after every trip</h4>${steps(r.clean)}${lube}<p class="muted">Reels differ, so check your model's manual and parts diagram before opening anything. If it grinds, slips or has been submerged, take it to a repair shop.</p>`;
+  };
   let data = null, dayIx = 0, loadSeq = 0, msg = '', loadingForecast = false;
 
   const spotNear = p => spots.find(s => Z.km(s, p) <= 1);
@@ -2138,7 +2443,10 @@ else window.SunCalc = SunCalc;
                         : d.hours.find(h => h.t === (d.windows[0] || {}).start) || allDayHours[12] || allDayHours[0];
     const stg = md.hasTide ? Z.stage(md.exts, ref.t + Z.HOUR / 2, off) : null;
     const gearCheckReady = Number.isFinite(+gear.rodMax) && +gear.rodMax > 0 && gear.lureG !== '' && Number.isFinite(+gear.lureG) && +gear.lureG >= 0;
-    const tip = Z.rigTip({ depth, wind: ref.wind, gust: ref.gust, moving: stg === 'rising' || stg === 'falling', rodMax: gearCheckReady ? +gear.rodMax : Infinity, lureG: gearCheckReady ? +gear.lureG : 0 });
+    const sunrise = d.sun[0], sunset = d.sun[1];
+    const night = !sunrise || !sunset || ref.t < sunrise || ref.t > sunset;
+    const lowLight = night || (sunrise && ref.t < sunrise + 60 * 60e3) || (sunset && ref.t > sunset - 60 * 60e3);
+    const tip = Z.lureGuide({ depth, wind: ref.wind, gust: ref.gust, moving: stg === 'rising' || stg === 'falling', rodMax: gearCheckReady ? +gear.rodMax : Infinity, lureG: gearCheckReady ? +gear.lureG : 0, night, lowLight, rain: ref.rain >= 45, wave: ref.wave, waterType, code: ref.code });
     const far = data.model && md.hasTide ? Z.km(place, data.model) : 0;
     let out = msg ? `<p class="warn" role="status">${esc(msg)}</p>` : '';
     out += `<div class="days">${keys.map((k, i) => { const t = md.hours.find(h => dayKey(h.t) === k).t; return `<button data-day="${i}" aria-pressed="${i === dayIx}">${k === today ? 'Today' : fmt(t, { weekday: 'short' })}<span>${fmt(t, { month: 'short', day: 'numeric' })}</span></button>`; }).join('')}</div>`;
@@ -2161,11 +2469,20 @@ else window.SunCalc = SunCalc;
         <div class="row"><button data-obs="high">It was high tide</button><button data-obs="low">It was low tide</button></div>
         ${obs().length ? '<button data-act="undoObs">Remove last observation</button>' : ''}<p id="obsMsg" class="muted" role="status"></p>`;
     } else out += '<p>No tide data here. This looks inland or the tide service did not answer. Weather and moon times still work.</p>';
-    out += `</section><section class="panel-rig"><h2>What to tie on</h2><label>Water depth where you cast<select id="depth"><option value=""${depth ? '' : ' selected'} disabled>Choose depth</option>${[['shallow', 'Under 2 m'], ['mid', '2 to 5 m'], ['deep', 'Over 5 m']].map(([v, n]) => `<option value="${v}"${v === depth ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
-      <p class="tip">Start with a <b>${tip.jig} g jig head</b> and a paddle tail (about ${tip.total} g total).</p>
-      <p class="muted">For ${isToday ? 'now' : clock(ref.t)}: ${tip.why.join(', ')}, wind ${Math.round(ref.wind)} km/h.</p>
+    out += `</section><section class="panel-rig"><h2>What to tie on</h2>
+      <label>Fishing water<select id="waterType"><option value="saltwater"${waterType === 'saltwater' ? ' selected' : ''}>Saltwater / coast</option><option value="freshwater"${waterType === 'freshwater' ? ' selected' : ''}>Freshwater / river</option></select></label>
+      <label>Water depth where you cast<select id="depth"><option value=""${depth ? '' : ' selected'} disabled>Choose depth</option>${[['shallow', 'Under 2 m'], ['mid', '2 to 5 m'], ['deep', 'Over 5 m']].map(([v, n]) => `<option value="${v}"${v === depth ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
+      <p class="tip"><b>${esc(tip.title)}</b><br>${esc(tip.rig)}</p>
+      <p>${esc(tip.reason)}</p>
+      <p class="muted">For ${isToday ? 'now' : clock(ref.t)}: ${tip.why.join(', ')}, wind ${Math.round(ref.wind)} km/h${ref.rain >= 45 ? ', rain likely' : ''}${Number.isFinite(ref.wave) ? ', waves ' + ref.wave.toFixed(1) + ' m' : ''}.</p>
+      <p class="muted"><b>Other options:</b> ${tip.alternatives.map(esc).join(' · ')}</p>
+      ${tip.jig ? `<p class="muted">If using a paddle-tail soft bait: try a ${tip.jig} g jig head; estimated combined weight with your typical soft bait is ${tip.total} g.</p>` : ''}
       ${gearCheckReady ? `<p class="muted">Your rod: ${esc(gear.rod || 'Not specified')}, rated up to ${esc(gear.rodMax)} g. ${tip.capped ? 'Suggested jig weight reduced to stay within your rod rating.' : ''}</p>` : '<p class="muted">Add your rod maximum lure weight and typical lure weight in Gear to enable setup compatibility checks.</p>'}
-      ${gearCheckReady && tip.over ? '<p class="warn">Even the lightest suggested jig head with this lure is over your rod rating. Choose a lighter lure or review your rod rating.</p>' : ''}${tip.windy ? '<p class="warn">Very windy. Casting will be hard and rocks or boats may be unsafe.</p>' : ''}</section>`;
+      ${gearCheckReady && tip.over ? '<p class="warn">The estimated jig and soft bait weight is above your rod rating. Choose a lighter setup or review your rod rating.</p>' : ''}
+      ${tip.rough ? '<p class="warn">Conditions may be unsafe. Avoid exposed rocks, strong currents and breaking waves; check official marine advisories before fishing.</p>' : tip.windy ? '<p class="warn">Strong wind can make casting difficult. Reassess your position and avoid exposed rocks or boats.</p>' : ''}
+      <details class="live-bait"><summary>Optional live-bait ideas for this water type</summary><ul>${tip.bait.map(b => `<li><b>${esc(b.name)}</b><span>${esc(b.tip)}</span></li>`).join('')}</ul><p class="muted">Use only legal bait species and locally permitted collection methods. Keep bait alive in suitable water and handle hooks carefully.</p></details>
+      <p class="muted">These are condition-based starting suggestions, not guaranteed catches. Fish activity, local species and water clarity can change the best choice.</p>
+    </section>`;
     out += `<section class="panel-activity"><h2>Activity by hour</h2><div class="bars">${d.allHours.map(h => `<i class="${h.rough ? 'bad' : h.score >= 55 ? 'hi' : ''}${isToday && h.t + Z.HOUR <= Date.now() ? ' past' : ''}" style="height:${h.score}%" title="${clock(h.t)}: ${h.score}"></i>`).join('')}</div><div class="axis"><span>12 am</span><span>6 am</span><span>12 pm</span><span>6 pm</span><span>12 am</span></div>
       <h3>Moon and sun</h3><p>${moon.name}, ${moon.lit}% lit. Sunrise ${d.sun[0] ? clock(d.sun[0]) : 'none'}, sunset ${d.sun[1] ? clock(d.sun[1]) : 'none'}.</p>
       <table>${d.periods.map(p => `<tr><th>${p.kind === 'major' ? 'Major' : 'Minor'}</th><td>${clock(p.start)} to ${clock(p.end)}</td><td>${p.why}</td></tr>`).join('')}</table></section>`;
@@ -2210,17 +2527,31 @@ else window.SunCalc = SunCalc;
     return `<section><h2>Log a trip at ${esc(place.name)}</h2><p class="muted">Zero-catch sessions matter just as much. Record what you tried so your own history can become useful.</p>
       <form id="tripForm"><div class="row"><label>When<input type="datetime-local" name="when" required value="${localInput(Date.now())}"></label><label>Fish caught<input type="number" name="count" min="0" max="999" step="1" placeholder="e.g. 0" required></label></div>
       <div class="row"><label>Fishing method<select name="method" required><option value="" selected disabled>Choose method</option><option value="spinning">Spinning</option><option value="baitcasting">Baitcasting</option><option value="other">Other</option></select></label><label>Approach<select name="approach" required><option value="" selected disabled>Choose approach</option><option value="lure">Lure fishing</option><option value="bait-and-wait">Bait and wait</option><option value="other">Other</option></select></label></div>
-      <div class="row"><label>Species<input name="species" maxlength="60" placeholder="e.g. snapper"></label><label>Lure or bait<input name="lure" maxlength="60" placeholder="Name or type"></label></div>
+      <p class="muted trip-species-note">Not sure of the species? Enter “Unknown” and attach a catch photo. You can update the identification later. Photos stay in your trip journal unless you choose to share them.</p>
+      <div class="row"><label>Species<input name="species" maxlength="60" placeholder="e.g. Unknown, tilapia, or trevally"></label><label>Lure or bait<input name="lure" maxlength="60" placeholder="Name or type"></label></div>
       <label>Notes<textarea name="notes" rows="2" maxlength="500" placeholder="Retrieve, rig, depth, structure, what changed…"></textarea></label><label>Photo (optional)<input type="file" name="photo" accept="image/*"></label>
-      <button class="primary">Save trip</button><p id="tripMsg" class="muted" role="status"></p></form></section>
+      <button class="primary" type="submit">Save trip</button><p id="tripMsg" class="muted" role="status"></p></form></section>
       <section class="intelligence"><h2>Your fishing intelligence</h2>${conditionsNote}${p.n ? '<div class="intel-summary"><div><b>' + p.successRate + '%</b><span>sessions with fish</span></div><div><b>' + p.zero + '</b><span>zero-catch sessions</span></div><div><b>' + p.averageFish + '</b><span>fish per session</span></div></div>' : ''}<p class="muted">These are patterns in your own logged sessions, not proof that a condition or lure caused a catch. Groups with fewer than two trips are hidden; small samples can be misleading.</p>
       ${p.n < 3 ? `<p>Log ${3 - p.n} more trips with saved forecast conditions to build your first comparisons.</p>` : `<div class="insight-grid">${insight('Tide stage', p.tide)}${insight('Water depth', p.depth)}${insight('Wind', p.wind)}${insight('Moon phase', p.moon)}${insight('Weather', p.weather)}${insight('Fishing approach', p.approach)}${insight('Method', p.method)}${insight('Lure or bait', p.lure)}${insight('Saved spot', p.spot)}</div><h3>Worth comparing</h3>${p.comparisons.length ? '<ul class="compare-list">' + p.comparisons.map(x => '<li><b>' + esc(x.dimension) + ' · ' + esc(x.key) + '</b><span>' + x.rate + '% sessions with fish from ' + x.trips + ' trips · ' + esc(x.evidence) + '</span></li>').join('') + '</ul>' : '<p class="muted">Comparisons with both catch and zero-catch sessions appear as your journal grows. Each group needs at least three trips.</p>'}`}</section>
       <section><h2>Trips</h2>${trips.length ? `<ul class="list">${trips.map(t => `<li>${/^data:image\/jpeg;base64,/.test(t.photo || '') ? `<img src="${esc(t.photo)}" alt="Catch photo">` : ''}<div><b>${t.count} fish${t.species ? ', ' + esc(t.species) : ''}</b><div class="muted">${esc(t.spot)}, ${new Date(t.t).toLocaleString('en-PH', { dateStyle: 'medium', timeStyle: 'short' })}</div><div class="muted">${[t.method, t.approach, t.lure, t.cond && t.cond.stage && t.cond.stage + ' tide', !t.cond && 'no conditions saved', t.notes].filter(Boolean).map(esc).join(', ')}</div></div><button data-del="${esc(t.id)}">Delete</button></li>`).join('')}</ul>` : '<p>No trips yet. Save your first one above.</p>'}</section>`;
   }
   const shrink = file => new Promise((res, rej) => {
     const url = URL.createObjectURL(file), img = new Image();
-    img.onload = () => { const k = Math.min(1, 900 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = img.width * k; c.height = img.height * k; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', 0.75)); };
-    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('image')); };
+    const fail = message => { URL.revokeObjectURL(url); rej(new Error(message)); };
+    img.onload = () => {
+      // Reject pathological dimensions before allocating a canvas; this also protects community uploads.
+      if (!img.naturalWidth || !img.naturalHeight || img.naturalWidth > 12000 || img.naturalHeight > 12000 || img.naturalWidth * img.naturalHeight > 40000000) return fail('image dimensions');
+      const k = Math.min(1, 900 / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(img.naturalWidth * k));
+      c.height = Math.max(1, Math.round(img.naturalHeight * k));
+      const context = c.getContext('2d', { alpha: false });
+      if (!context) return fail('image processing');
+      context.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      res(c.toDataURL('image/jpeg', 0.75)); // Canvas re-encoding strips EXIF/GPS metadata.
+    };
+    img.onerror = () => fail('image');
     img.src = url;
   });
 
@@ -2331,11 +2662,28 @@ else window.SunCalc = SunCalc;
       <div class="gear-profile-heading"><h3>${profile.title}</h3><p class="muted">${profile.intro}</p></div>
       <div class="gear-fields">${profile.fields.map(fieldHtml).join('')}</div>
       <button class="primary">Save setup</button><p id="gearMsg" class="muted" role="status"></p></form></section>
+      <section class="maintenance-guide">
+        <div class="maintenance-intro"><p class="eyebrow">CARE FOR YOUR EQUIPMENT</p><h2>Reel maintenance</h2>
+          <p>Regular gentle cleaning and correct lubrication help reduce corrosion, friction and premature wear. Oil and grease have different jobs; more lubricant does not mean better protection.</p>
+          <div class="maintenance-benefits"><span>Helps prevent corrosion</span><span>Reduces wear</span><span>Protects smooth operation</span></div>
+        </div>
+        <div class="maintenance-controls">
+          <label>Reel to maintain<select id="maintenanceReel">${[['','Choose a reel type'],['spinning','Spinning reel'],['baitcasting','Baitcasting reel']].map(([v,n])=>`<option value="${v}"${v===maintReel?' selected':''}>${n}</option>`).join('')}</select></label>
+          <label>Lubricant you have<select id="maintenanceLubricant">${[['none','Neither yet'],['oil','Oil only'],['grease','Grease only'],['both','Oil + grease']].map(([v,n])=>`<option value="${v}"${v===maintLub?' selected':''}>${n}</option>`).join('')}</select></label>
+        </div>
+        <div class="maintenance-output" aria-live="polite">${maintenanceHtml()}</div>
+      </section>
+      <section class="attractant-guide">
+        <h2>Lure scent & attractant gel</h2>
+        <p>Fish can detect chemical cues in water, so a suitable water-dispersing scent may help some species locate or hold onto a lure. However, that does not mean every gel works, or that it will make fish bite.</p>
+        <ul><li><b>What it may do:</b> add a scent/taste cue and possibly encourage a fish to keep the lure in its mouth a little longer.</li><li><b>What the research shows:</b> in a <a href="https://www3.carleton.ca/fecpl/pdfs/Scented%20Bait%20MS.pdf" target="_blank" rel="noopener noreferrer">2001 smallmouth bass study</a>, anglers landed 148 fish on three scented grubs (about 49 each) and 47 on an unscented grub, which is barely any difference. The study measured hooking injury, not catch rate, and used one freshwater species, so it cannot settle the question.</li><li><b>What it cannot promise:</b> a higher catch rate, a specific percentage improvement, or attraction of every species in every condition.</li><li><b>Use carefully:</b> follow the product label, apply a small amount, check that it is compatible with the lure material, and keep it off hooks and line where it could affect handling.</li><li><b>About the pictured Fishing Hunter gel:</b> the advert claims UV scent and repeated use, but the image does not show ingredients, independent test results or a verified catch-rate study. Treat those claims as marketing until substantiated.</li></ul>
+        <p class="muted">If you try it, compare similar sessions with and without gel using the same lure, spot, time window and retrieve. Record casts, bites and landed fish in Trips. That gives you a more honest personal result than an advertised percentage.</p>
+      </section>
       <section class="gear-guide"><h2>Reel types</h2><p class="muted">Pick the closest match to your equipment. You can change it any time without losing the other saved specifications.</p><ul class="list"><li><div><b>Spinning</b><div class="muted">Open-face reel mounted below the rod.</div></div></li><li><div><b>Baitcasting</b><div class="muted">Low-profile or round reel mounted above the rod.</div></div></li><li><div><b>Conventional / overhead</b><div class="muted">A stronger overhead reel for boat and trolling setups.</div></div></li><li><div><b>Spincast</b><div class="muted">Closed-face reel with a push-button release.</div></div></li><li><div><b>Fly / centerpin</b><div class="muted">Specialist reels for fly and float presentations.</div></div></li><li><div><b>Handline</b><div class="muted">A hand spool or line held directly, without a rod.</div></div></li></ul></section>
       <section class="weight-converter"><h2>Weight converter</h2><p class="muted">Convert lure, sinker and catch weights between grams and ounces.</p><div class="row"><label>Grams (g)<input id="g" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 28.35"></label><label>Ounces (oz)<input id="oz" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 1"></label></div></section>`;
   };
   const aboutView = () => `<section><h2>Safety</h2><p>Forecasts, wind, waves and tides are estimates for planning a fishing trip. They are not nautical charts or marine warnings. Follow PAGASA advisories and your LGU and BFAR rules.</p></section>
-    <section><h2>Privacy</h2><p>ZeroAngler does not use advertising trackers. Your saved fishing spots, trip journal, setup and local trip photos are stored in this browser. Community is optional and uses Supabase for account authentication, public angler profiles, posts, comments, moderation reports and uploaded community photos. Community data is sent to and stored by the Supabase project that operates this feature. Your chosen forecast location is sent to Open-Meteo for weather and marine data; place searches are sent to Open-Meteo geocoding. Opening the map loads Leaflet code from cdnjs and map tiles from OpenStreetMap. Google Fonts may also load. These external services can receive your IP address and the requests needed to provide their services. Do not post private fishing coordinates or identifying details in public Community content.</p></section>
+    <section><h2>Privacy</h2><p>ZeroAngler does not use advertising trackers. Your saved fishing spots, trip journal, setup and local trip photos are stored in this browser. Community is optional and uses Supabase for account authentication, public angler profiles, posts, comments, moderation reports and uploaded community photos. Community data is sent to and stored by the Supabase project that operates this feature. AI fish scanning is disabled in this free-only release. Species are entered manually; catch photos remain in the local trip journal unless you explicitly share them through Community. Your chosen forecast location is sent to Open-Meteo for weather and marine data; place searches are sent to Open-Meteo geocoding. Opening the map loads Leaflet code from cdnjs and map tiles from OpenStreetMap. Google Fonts may also load. These external services can receive your IP address and the requests needed to provide their services. Do not post private fishing coordinates or identifying details in public Community content.</p></section>
     <section class="data-management-section"><div class="data-section-heading"><div><p class="eyebrow">YOUR INFORMATION</p><h2>Your data</h2></div><p class="muted">Keep a copy of your fishing records or restore a previous backup.</p></div><div class="data-management-grid"><button class="data-action-card" type="button" data-act="export"><span class="data-action-icon" aria-hidden="true">↓</span><span class="data-action-copy"><strong>Download backup</strong><small>Save your spots, trips and settings as a file.</small></span><span class="data-action-arrow" aria-hidden="true">↗</span></button><label class="data-action-card data-restore-card"><span class="data-action-icon" aria-hidden="true">↑</span><span class="data-action-copy"><strong>Restore from backup</strong><small>Choose a ZeroAngler backup file to restore.</small></span><span class="data-action-arrow" aria-hidden="true">↗</span><input type="file" id="import" accept="application/json"></label><button class="data-action-card data-delete-card" type="button" data-act="reset"><span class="data-action-icon" aria-hidden="true">×</span><span class="data-action-copy"><strong>Delete all my data</strong><small>Permanently clear locally saved fishing data from this browser.</small></span><span class="data-action-arrow" aria-hidden="true">→</span></button></div><p id="dataMsg" class="data-management-status muted" role="status" aria-live="polite"></p></section>
     <section><h2>Credits</h2><p class="muted">Weather and marine data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0), free for non-commercial use. Map © OpenStreetMap contributors. Sun and moon math: SunCalc by Vladimir Agafonkin (BSD-2-Clause).</p><p class="muted">ZeroAngler v${VERSION}. © 2027 <a class="creator-credit" href="https://jolanclarksorillo.site/" target="_blank" rel="noopener noreferrer">Jolan Clark Sorillo</a>. All rights reserved.</p><h3>Community testers</h3><ul class="tester-credits"><li><a href="https://www.instagram.com/chrisdanvillaco/" target="_blank" rel="noopener noreferrer">Dan Christian Villaco</a><span>Testing, feedback and quality assurance</span></li><li><a href="https://johnpaulbantillo.site/" target="_blank" rel="noopener noreferrer">John Paul Ferrer Bantillo</a><span>Testing, feedback and quality assurance</span></li></ul></section>`;
 
@@ -2647,27 +2995,33 @@ else window.SunCalc = SunCalc;
   async function moderateCommunity(type,id,status){if(!communityUser||communityUser.app_metadata?.role!=='admin')return;const c=communityDb(),table=type==='post'?'community_posts':type==='comment'?'community_comments':'community_reports',r=await c.from(table).update({status,reviewed_at:new Date().toISOString(),reviewed_by:communityUser.id}).eq('id',id);if(r.error){alert(r.error.message);return;}await c.from('community_moderation_log').insert({moderator_id:communityUser.id,target_type:type,target_id:id,action:type==='report'?'dismiss_report':status==='hidden'?'hide':status==='approved'?'approve':'reject'});render();}
   async function createCommunityPost(form){const c=communityDb(),fd=new FormData(form),file=fd.get('photo'),title=String(fd.get('title')||'').trim(),body=String(fd.get('body')||'').trim();if(title.length<4||title.length>120||!body||body.length>4000)throw new Error('Check the title and post text.');let image_path=null;if(file&&file.size){if(file.size>5*1024*1024||!['image/jpeg','image/png','image/webp'].includes(file.type))throw new Error('Choose JPG, PNG or WebP up to 5 MB.');const safeDataUrl=await shrink(file),safeBlob=await (await fetch(safeDataUrl)).blob();image_path=communityUser.id+'/'+crypto.randomUUID()+'.jpg';const u=await c.storage.from('community-media').upload(image_path,safeBlob,{contentType:'image/jpeg',upsert:false});if(u.error)throw u.error;}const r=await c.from('community_posts').insert({author_id:communityUser.id,title,body,category:fd.get('category'),image_path,status:'pending'});if(r.error)throw r.error;render();}
 
+  // Static affiliate catalogue: no database, API, account, or paid integration.
+  // Add your own products here. Only HTTPS merchant and image URLs are accepted.
+  const SHOP_PRODUCTS = [
+    // Example:
+    // { name: 'Example lure', category: 'Lures', brand: 'Brand', description: 'Short description', merchant_name: 'Shopee', price_note: 'Check store price', affiliate_url: 'https://shopee.ph/your-affiliate-link', image_url: 'https://example.com/product.jpg', featured: false }
+  ];
+
   async function shopView() {
-    const c=await ensureCommunityDb();
-    const result=c?await c.from('affiliate_products').select('*').eq('status','published').order('is_featured',{ascending:false}).order('sort_order').order('updated_at',{ascending:false}):{data:[],error:{message:'Shop service unavailable.'}};
-    const products=result.data||[];
-    const categories=[...new Set(products.map(x=>x.category).filter(Boolean))];
-    let h='<section class="shop-hero"><div><p class="eyebrow">ZEROANGLER SHOP</p><h1>Gear up for your next cast.</h1><p>Fishing essentials selected to help match your technique, target species and local conditions.</p></div><div class="shop-hero-aside"><span class="shop-status"><i></i> Curated angler gear</span><button type="button" class="primary" data-tab="gear">Build my gear setup</button></div></section>';
-    if(result.error)h+='<section class="shop-note"><h2>Shop temporarily unavailable</h2><p class="muted">'+esc(result.error.message)+'</p></section>';
-    else if(!products.length)h+='<section class="shop-empty"><div class="shop-empty-icon">⌁</div><p class="eyebrow">THE ZEROANGLER PICKS</p><h2>Curated fishing gear is on the way.</h2><p class="muted">We are preparing a useful catalog of rods, reels, lines, lures and fishing essentials. Check back soon.</p><button type="button" data-tab="gear">Explore your gear setup</button></section>';
-    else{
-      h+='<section class="shop-catalog"><div class="shop-section-head"><div><p class="eyebrow">THE CATALOG</p><h2>Fishing gear worth a closer look</h2><p class="muted">'+products.length+' curated '+(products.length===1?'product':'products')+'</p></div></div><div class="shop-filter-row"><label>Category <select id="shopCategory"><option value="">All categories</option>'+categories.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('')+'</select></label><label class="shop-search-label">Search <input id="shopSearch" type="search" placeholder="Search products, brands or stores"></label></div><div class="shop-product-grid">';
-      for(const x of products){
-        const image=productImageUrl(c,x.image_path);
-        const price=x.price_php!==null&&x.price_php!==''?'<b class="shop-price">₱'+Number(x.price_php).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})+'</b>':(x.price_note?'<b class="shop-price">'+esc(x.price_note)+'</b>':'<b class="shop-price">See store price</b>');
-        h+='<article class="shop-product-card" data-category="'+esc(x.category.toLowerCase())+'" data-search="'+esc([x.name,x.brand,x.merchant_name,x.description,x.category].join(' ').toLowerCase())+'">'+
-          '<div class="shop-product-image">'+(image?'<img src="'+esc(image)+'" alt="'+esc(x.image_alt||x.name)+'" loading="lazy">':'<div class="shop-product-image-empty">ZEROANGLER</div>')+(x.is_featured?'<span class="shop-featured">Featured</span>':'')+'</div>'+
-          '<div class="shop-product-copy"><small class="shop-product-category">'+esc(x.category)+'</small><h3>'+esc(x.name)+'</h3>'+(x.brand?'<p class="shop-product-brand">'+esc(x.brand)+'</p>':'')+'<p class="shop-product-description">'+esc(x.description)+'</p><div class="shop-product-bottom">'+price+'<span>'+esc(x.merchant_name)+'</span></div>'+
-          '<a class="shop-product-link" href="'+esc(x.affiliate_url)+'" target="_blank" rel="sponsored noopener noreferrer">'+esc('View at '+x.merchant_name)+' <span aria-hidden="true">↗</span></a></div></article>';
+    const products = SHOP_PRODUCTS.filter(p => p && p.name && /^https:\/\//i.test(String(p.affiliate_url || '')));
+    const categories = [...new Set(products.map(p => String(p.category || 'Other')).filter(Boolean))];
+    let h = '<section class="shop-hero"><div><p class="eyebrow">ZEROANGLER SHOP</p><h1>Gear up for your next cast.</h1><p>Fishing picks and tackle links selected by ZeroAngler. Links are added manually—no shopping API or paid integration.</p></div><div class="shop-hero-aside"><span class="shop-status"><i></i> Curated angler gear</span><button type="button" class="primary" data-tab="gear">Build my gear setup</button></div></section>';
+    if (!products.length) {
+      h += '<section class="shop-empty"><div class="shop-empty-icon">⌁</div><p class="eyebrow">THE ZEROANGLER PICKS</p><h2>Your fishing shop is ready.</h2><p class="muted">No products have been added yet. Send the product names and affiliate links you want to feature, and they can be added here. The catalogue is a simple static list—no subscription, database or product API.</p><button type="button" data-tab="gear">Explore your gear setup</button></section>';
+    } else {
+      h += '<section class="shop-catalog"><div class="shop-section-head"><div><p class="eyebrow">THE CATALOG</p><h2>Fishing gear worth a closer look</h2><p class="muted">' + products.length + ' curated ' + (products.length === 1 ? 'pick' : 'picks') + '</p></div></div><div class="shop-filter-row"><label>Category <select id="shopCategory"><option value="">All categories</option>' + categories.map(x => '<option value="' + esc(x) + '">' + esc(x) + '</option>').join('') + '</select></label><label class="shop-search-label">Search <input id="shopSearch" type="search" placeholder="Search products, brands or stores"></label></div><div class="shop-product-grid">';
+      for (const p of products) {
+        const merchant = String(p.merchant_name || 'View store'), category = String(p.category || 'Other'), url = String(p.affiliate_url);
+        const imageUrl = /^https:\/\//i.test(String(p.image_url || '')) ? String(p.image_url) : '';
+        const searchable = [p.name, p.brand, merchant, p.description, category].join(' ').toLowerCase();
+        h += '<article class="shop-product-card" data-category="' + esc(category.toLowerCase()) + '" data-search="' + esc(searchable) + '">' +
+          '<div class="shop-product-image">' + (imageUrl ? '<img src="' + esc(imageUrl) + '" alt="' + esc(p.image_alt || p.name) + '" loading="lazy" referrerpolicy="no-referrer">' : '<div class="shop-product-image-empty">ZEROANGLER</div>') + (p.featured ? '<span class="shop-featured">Featured</span>' : '') + '</div>' +
+          '<div class="shop-product-copy"><small class="shop-product-category">' + esc(category) + '</small><h3>' + esc(p.name) + '</h3>' + (p.brand ? '<p class="shop-product-brand">' + esc(p.brand) + '</p>' : '') + '<p class="shop-product-description">' + esc(p.description || '') + '</p><div class="shop-product-bottom">' + (p.price_note ? '<b class="shop-price">' + esc(p.price_note) + '</b>' : '<b class="shop-price">See store price</b>') + '<span>' + esc(merchant) + '</span></div><a class="shop-product-link" href="' + esc(url) + '" target="_blank" rel="sponsored noopener noreferrer">View at ' + esc(merchant) + ' <span aria-hidden="true">↗</span></a></div></article>';
       }
-      h+='</div><p id="shopNoResults" class="muted" hidden>No products match that search. Try another keyword or category.</p></section><section class="shop-disclosure"><b>Affiliate disclosure</b><p class="muted">Some links may be affiliate links. ZeroAngler may earn a commission if you make a qualifying purchase, at no additional cost to you. Product details and prices can change; confirm them with the seller before buying.</p></section>';
+      h += '</div><p id="shopNoResults" class="muted" hidden>No products match that search. Try another keyword or category.</p></section>';
     }
-    h+='<section class="shop-note"><div><h2>Not sure what fits your setup?</h2><p class="muted">Save your reel type, rod ratings and line details in Gear to make future product choices more relevant.</p></div><button type="button" data-tab="gear">Open Gear setup</button></section>';
+    h += '<section class="shop-disclosure"><b>Affiliate disclosure</b><p class="muted">Some links may be affiliate links. ZeroAngler may earn a commission if you make a qualifying purchase, at no additional cost to you. Product details and prices can change; confirm them with the seller before buying.</p></section>';
+    h += '<section class="shop-note"><div><h2>Not sure what fits your setup?</h2><p class="muted">Save your reel type, rod ratings and line details in Gear to make product choices more relevant.</p></div><button type="button" data-tab="gear">Open Gear setup</button></section>';
     return h;
   }
 
@@ -2809,15 +3163,15 @@ else window.SunCalc = SunCalc;
     else if (d.act === 'undoObs') { const s = spotNear(place); s.obs.pop(); store.set('spots', spots); render(); }
     else if (d.act === 'retry') load();
 
+    else if (d.act === 'install') openInstallDialog();
+    else if (d.act === 'installClose') { $('#installDlg').close(); store.set('installPromptLastShown', Date.now()); }
+    else if (d.act === 'installConfirm') await requestInstall();
     else if (d.act === 'loc') { drawSpots(); $('#results').innerHTML = ''; $('#locMsg').textContent = ''; $('#map').hidden = true; $('#usePin').hidden = true; dlg().showModal(); }
     else if (d.act === 'close') dlg().close();
     else if (d.act === 'detect') detect();
     else if (d.act === 'map') showMap();
     else if (d.act === 'mapCenter') centerMapOnUser();
     else if (d.act === 'mapClose') $('#mapDlg').close();
-    else if (d.act === 'install') openInstallDialog();
-    else if (d.act === 'installClose') $('#installDlg').close();
-    else if (d.act === 'installConfirm') await requestInstall();
     else if (d.auth === 'signin' || d.auth === 'signup' || d.auth === 'reset') { setCommunityAuthMode(d.auth); communityAuth(d.auth); }
     else if (d.community === 'signout') {await lockAdminWorkspace();if(communityClient)await communityClient.auth.signOut();communityUser=null;communityProfile=null;render();}
     else if (b.hasAttribute('data-admin-lock')) await lockAdminWorkspace();
@@ -2914,6 +3268,9 @@ else window.SunCalc = SunCalc;
     const el = e.target;
     if(el.id==='shopSearch'||el.id==='shopCategory')filterShopProducts();
     if (el.id === 'depth') { depth = el.value; store.set('depth', depth); render(); }
+    if (el.id === 'waterType') { waterType = el.value; store.set('waterType', waterType); render(); }
+    if (el.id === 'maintenanceReel') { maintReel = el.value; render(); }
+    if (el.id === 'maintenanceLubricant') { maintLub = el.value; render(); }
     if (el.name === 'reelType' && el.form?.id === 'gearForm') { gear = { ...gear, ...Object.fromEntries(new FormData(el.form)), reelType: el.value }; render(); }
     if (el.id === 'import' && el.files[0]) {
       try {

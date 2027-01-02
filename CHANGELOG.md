@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.2 — reel maintenance corrections and publish fix
+
+- Fixed the browser test that had blocked every publish since 1.6.0, so the location text link, wider footer, lure guidance and Gear guides now go live.
+- Reel maintenance: separate spinning and baitcasting steps for oil, grease, both or neither; drag is now tightened before rinsing; added benefits, risks and a light versus heavy use schedule.
+- Attractant guide cites one published scent study and its limits.
+
 ## 1.5.7 — Fish Scan safeguards and interaction polish
 
 - Require fresh, per-scan photo consent in the browser and at the Edge Function boundary.

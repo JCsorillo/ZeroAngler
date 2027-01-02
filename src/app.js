@@ -1,7 +1,7 @@
 /* ZeroAngler UI */
 (function () {
   'use strict';
-  const Z = window.ZA, VERSION = '1.6.1';
+  const Z = window.ZA, VERSION = '1.6.2';
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -143,6 +143,39 @@
   }
   let depth = store.get('depth', '');
   let waterType = store.get('waterType', 'saltwater');
+  let maintReel = '', maintLub = 'none';
+  const steps = a => `<ol>${a.map(x => `<li>${x}</li>`).join('')}</ol>`;
+  const MAINT = {
+    spinning: {
+      name: 'Spinning reel',
+      clean: ['Tighten the drag fully so water stays out of the drag washers.', 'Brush off sand, then mist lightly with fresh water. Do not soak, dunk or pressure-spray the reel.', 'Shake off the water, wipe dry, then back the drag off completely.', 'Air dry in the shade. Check that the bail snaps cleanly, the line roller turns and the handle feels smooth.'],
+      oil: ['Start with a clean, fully dry reel.', 'Handle knob: remove the cap if there is one and put one drop on the bearing.', 'Line roller: one drop where the roller turns, then spin it with your finger.', 'Bail arm: one drop on each of the two pivot points.', 'Turn the handle for a few seconds and wipe off any extra.'],
+      oilNever: 'Keep oil off the main shaft, the drag washers and the inside of the body. Oil on the shaft is a common cause of a slipping anti-reverse.',
+      grease: ['Start with a clean, fully dry reel.', 'Unscrew the drag knob and lift off the spool. Note the order of any small washers.', 'Wipe the spool shaft and apply a very thin film of grease to it with a toothpick or small brush.', 'Main and pinion gears: only if your manual shows how to open the side cover. Photograph each step, then brush a thin coat on the gear teeth.', 'Reassemble, turn the handle to spread the grease and wipe off any extra.'],
+      greaseNever: 'Keep grease off the line roller, ball bearings and drag washers.'
+    },
+    baitcasting: {
+      name: 'Baitcasting reel',
+      clean: ['Tighten the star drag so water stays out of the drag washers.', 'Brush off sand, then mist lightly with fresh water. Do not soak, dunk or pressure-spray the reel.', 'Shake off the water, wipe dry, then back the drag off completely.', 'Air dry in the shade. Check the spool, level-wind and handle for grit or rough movement.'],
+      oil: ['Start with a clean, fully dry reel.', 'Open the side plate the way your manual shows (often a latch or a screw) and take out the spool.', 'Spool bearings: one drop on each. Do not let oil reach the brake parts.', 'Level-wind worm shaft: one small drop in the grooves.', 'Handle knobs: one drop on each knob bearing. Reassemble and wipe off any extra.'],
+      oilNever: 'Keep oil off the casting brakes, the drag washers and the main gears.',
+      grease: ['Start with a clean, fully dry reel.', 'Open only what your manual shows. Some reels have a small plate under the handle that gives access to the main gear.', 'Brush a thin coat of grease on the gear teeth. Do not pull the gears out, because they are hard to realign.', 'Turn the handle to spread it, close up without overtightening and wipe off any extra.'],
+      greaseNever: 'Keep grease off the spool bearings, casting brakes and drag washers.'
+    }
+  };
+  const maintenanceHtml = () => {
+    const r = MAINT[maintReel];
+    if (!r) return '<h3>Why it matters</h3><p>Salt, sand and old lubricant slowly wear a reel out. A few minutes of care keeps it casting and retrieving smoothly.</p><h3>If you maintain it</h3><ul><li>Smoother retrieve and longer casts</li><li>Less corrosion and wear</li><li>Small problems get noticed early</li></ul><p>The trade-off is some time, the cost of oil and grease, and the risk of losing a small part if you open the reel without its diagram.</p><h3>If you skip it</h3><ul><li>Noisy or rusted bearings</li><li>Sticky drag that can cost you a fish</li><li>Seized parts and costlier repairs</li></ul><h3>How often</h3><ul><li><b>Every trip, any use:</b> rinse and dry.</li><li><b>Light use (a few freshwater trips a month):</b> oil about every 5 trips and before storing it for over a month. Full internal service about once a year.</li><li><b>Heavy use or saltwater:</b> oil weekly, or sooner if it feels rough. Full internal service every 3 to 6 months.</li></ul><p class="muted">These intervals are a general guide. Follow your reel manual if it says otherwise, and service the reel right away if it was submerged.</p><p><b>Choose your reel above to see the steps.</b></p>';
+    const oil = `<h4>Oil (thin liquid, for bearings and pivots)</h4>${steps(r.oil)}<p class="warn">${r.oilNever}</p>`;
+    const grease = `<h4>Grease (thick paste, for gears and sliding parts)</h4>${steps(r.grease)}<p class="warn">${r.greaseNever}</p>`;
+    const lube = {
+      none: '<h4>No lubricant yet</h4><p>Cleaning alone is still worth doing. Do not use WD-40, cooking oil or automotive grease. Buy oil and grease made for fishing reels.</p>',
+      oil: oil + '<p class="muted">Oil does not replace grease on the gears. Have them greased when you can.</p>',
+      grease: grease + '<p class="muted">Do not put grease where oil belongs. The bearings can wait for proper reel oil.</p>',
+      both: '<p>Grease first, then oil, and use a separate applicator for each.</p>' + grease + oil
+    }[maintLub];
+    return `<h3>${r.name} maintenance</h3><h4>Clean after every trip</h4>${steps(r.clean)}${lube}<p class="muted">Reels differ, so check your model's manual and parts diagram before opening anything. If it grinds, slips or has been submerged, take it to a repair shop.</p>`;
+  };
   let data = null, dayIx = 0, loadSeq = 0, msg = '', loadingForecast = false;
 
   const spotNear = p => spots.find(s => Z.km(s, p) <= 1);
@@ -489,26 +522,15 @@
           <div class="maintenance-benefits"><span>Helps prevent corrosion</span><span>Reduces wear</span><span>Protects smooth operation</span></div>
         </div>
         <div class="maintenance-controls">
-          <label>Reel to maintain<select id="maintenanceReel"><option value=""${!store.get('maintenanceReel','')?' selected':''}>Choose a reel type</option><option value="spinning"${store.get('maintenanceReel','')==='spinning'?' selected':''}>Spinning reel</option><option value="baitcasting"${store.get('maintenanceReel','')==='baitcasting'?' selected':''}>Baitcasting reel</option></select></label>
-          <label>Lubricants you currently have<select id="maintenanceLubricant"><option value="none"${store.get('maintenanceLubricant','none')==='none'?' selected':''}>None yet</option><option value="oil"${store.get('maintenanceLubricant','none')==='oil'?' selected':''}>Oil only (pink liquid)</option><option value="grease"${store.get('maintenanceLubricant','none')==='grease'?' selected':''}>Grease only (blue paste)</option><option value="both"${store.get('maintenanceLubricant','none')==='both'?' selected':''}>Oil + grease</option></select></label>
+          <label>Reel to maintain<select id="maintenanceReel">${[['','Choose a reel type'],['spinning','Spinning reel'],['baitcasting','Baitcasting reel']].map(([v,n])=>`<option value="${v}"${v===maintReel?' selected':''}>${n}</option>`).join('')}</select></label>
+          <label>Lubricant you have<select id="maintenanceLubricant">${[['none','Neither yet'],['oil','Oil only'],['grease','Grease only'],['both','Oil + grease']].map(([v,n])=>`<option value="${v}"${v===maintLub?' selected':''}>${n}</option>`).join('')}</select></label>
         </div>
-        <div class="maintenance-output" aria-live="polite">
-          ${(() => {
-            const kind=store.get('maintenanceReel',''),lub=store.get('maintenanceLubricant','none');
-            if(!kind) return '<h3>Why maintenance matters</h3><p>Fishing reels work around water, salt, sand and fine grit. Salt residue can encourage corrosion; grit can act like an abrasive; old or misplaced lubricant can make a reel feel rough or sluggish.</p><h3>Benefits and trade-offs</h3><ul><li><b>With sensible care:</b> cleaner moving parts, less avoidable corrosion and wear, and earlier detection of damage.</li><li><b>If neglected:</b> rough retrieval, noisy or corroded bearings, sticky drag, seized parts and expensive repairs become more likely.</li><li><b>If over-lubricated:</b> oil can migrate into drag or braking parts, while excess grease can slow mechanisms and collect dirt.</li></ul><p class="muted">Choose your reel and the products you have above to see a beginner-friendly routine. The instructions stay conservative until the exact reel model and its service manual are known.</p>';
-            const isSpin=kind==='spinning';
-            const oil='<h3>Oil only — what you can safely do</h3><ol><li>Clean and dry the outside first. Use a soft cloth and gentle fresh-water rinse after saltwater use; do not submerge or pressure-spray the reel.</li><li>Use only if the label confirms it is fishing-reel oil and the reel maker allows it.</li><li>For a spinning reel, a tiny drop may be appropriate on an accessible, non-sealed line-roller bearing and handle-knob bearing, but only where the model manual identifies an oil point.</li><li>For a baitcaster, a tiny drop may be appropriate on accessible spool-support bearings identified by the manual. Keep oil away from brake surfaces unless the manufacturer specifically instructs otherwise.</li><li>Wipe away excess. Do not pour oil into the body, down the main shaft, onto drag washers, or onto gear teeth.</li></ol><p class="warn">Oil alone does not replace the grease specified for internal drive gears. Do not open the reel just to guess where oil belongs.</p>';
-            const grease='<h3>Grease only — what you can safely do</h3><ol><li>Clean and dry the outside of the reel after use.</li><li>Use grease only if it is specifically formulated for fishing reels and compatible with the reel materials and seals.</li><li>Internal main and pinion gears generally require access inside the gear case. Applying grease correctly usually means removing the side plate and old contaminated grease according to the exact service manual.</li><li>If you are new to reel servicing, do not dismantle the reel yet. Keep the grease for a model-specific service or ask a reel technician to apply it.</li></ol><p class="warn">Do not smear grease on spool bearings, line rollers, drag washers, casting-brake surfaces or the outside of the reel as a substitute for the correct lubricant.</p>';
-            const both='<h3>Oil + grease — complete lubrication roles</h3><ul><li><b>Oil:</b> only the small bearings or pivots the model manual marks for oil (commonly accessible handle-knob bearings, spinning line-roller bearings, or baitcaster spool bearings).</li><li><b>Grease:</b> a very thin film on specified internal gear teeth and sliding contact points, applied only after the reel is opened and cleaned according to its service manual.</li></ul><p>Do not mix the two products or use oil to thin grease. Keep both away from drag washers and braking surfaces unless the reel manufacturer explicitly specifies otherwise. If you have not opened a reel before, start with external cleaning and have the internal service demonstrated before attempting it.</p>';
-            const safety='<h3>Important before using the pictured kit</h3><p>The SEASIR package is labelled liquid lubricant and solid grease, but the photo does not establish its viscosity, ingredients, material compatibility or the exact application points for your reel. Check the full label and your reel manual before applying either product. Do not assume a generic kit is approved for sealed, magnetic-brake or manufacturer-specific systems.</p>';
-            return '<h3>'+(isSpin?'Spinning reel routine':'Baitcasting reel routine')+'</h3><p class="muted">'+(isSpin?'The rotor, bail, line roller and spool area are exposed to salt spray and grit.':'The spool, level-wind, braking system and internal gear train need careful, model-specific attention.')+'</p><h4>After every fishing session</h4><ol><li>Loosen the drag slightly for storage (do not force it).</li><li>Wipe off salt, sand and grime. After saltwater use, gently rinse the exterior with low-pressure fresh water only if the manufacturer permits it; never dunk the reel.</li><li>Dry with a soft cloth and leave it to air-dry in shade with good ventilation. Store dry.</li><li>Check line, bail/level-wind movement, handle, spool and drag for grit, corrosion or unusual noise.</li></ol>'+(lub==='oil'?oil:lub==='grease'?grease:lub==='both'?both:'<h3>No lubricant selected</h3><p>That is fine. You can still perform the after-trip cleaning routine above. Do not substitute household oil, WD-40 or automotive grease. Buy a reel-specific lubricant only after checking your reel manual.</p>')+safety+'<h4>When to schedule deeper service</h4><p>Light use: inspect regularly and follow the maker’s service interval. Frequent or heavy use, repeated saltwater trips, sand exposure or rough retrieval calls for more frequent inspection and potentially professional service. A seasonal or annual internal check is a useful planning reminder, not a universal rule. If the reel is submerged, feels gritty, grinds, slips or has a sticky drag, stop using it and seek model-specific service rather than continuing to crank it.</p>';
-          })()}
-        </div>
+        <div class="maintenance-output" aria-live="polite">${maintenanceHtml()}</div>
       </section>
       <section class="attractant-guide">
         <h2>Lure scent & attractant gel</h2>
         <p>Fish can detect chemical cues in water, so a suitable water-dispersing scent may help some species locate or hold onto a lure. However, that does not mean every gel works, or that it will make fish bite.</p>
-        <ul><li><b>What it may do:</b> add a scent/taste cue and possibly encourage a fish to keep the lure in its mouth a little longer.</li><li><b>What it cannot promise:</b> a higher catch rate, a specific percentage improvement, or attraction of every species in every condition.</li><li><b>Use carefully:</b> follow the product label, apply a small amount, check that it is compatible with the lure material, and keep it off hooks and line where it could affect handling.</li><li><b>About the pictured Fishing Hunter gel:</b> the advert claims UV scent and repeated use, but the image does not show ingredients, independent test results or a verified catch-rate study. Treat those claims as marketing until substantiated.</li></ul>
+        <ul><li><b>What it may do:</b> add a scent/taste cue and possibly encourage a fish to keep the lure in its mouth a little longer.</li><li><b>What the research shows:</b> in a <a href="https://www3.carleton.ca/fecpl/pdfs/Scented%20Bait%20MS.pdf" target="_blank" rel="noopener noreferrer">2001 smallmouth bass study</a>, anglers landed 148 fish on three scented grubs (about 49 each) and 47 on an unscented grub, which is barely any difference. The study measured hooking injury, not catch rate, and used one freshwater species, so it cannot settle the question.</li><li><b>What it cannot promise:</b> a higher catch rate, a specific percentage improvement, or attraction of every species in every condition.</li><li><b>Use carefully:</b> follow the product label, apply a small amount, check that it is compatible with the lure material, and keep it off hooks and line where it could affect handling.</li><li><b>About the pictured Fishing Hunter gel:</b> the advert claims UV scent and repeated use, but the image does not show ingredients, independent test results or a verified catch-rate study. Treat those claims as marketing until substantiated.</li></ul>
         <p class="muted">If you try it, compare similar sessions with and without gel using the same lure, spot, time window and retrieve. Record casts, bites and landed fish in Trips. That gives you a more honest personal result than an advertised percentage.</p>
       </section>
       <section class="gear-guide"><h2>Reel types</h2><p class="muted">Pick the closest match to your equipment. You can change it any time without losing the other saved specifications.</p><ul class="list"><li><div><b>Spinning</b><div class="muted">Open-face reel mounted below the rod.</div></div></li><li><div><b>Baitcasting</b><div class="muted">Low-profile or round reel mounted above the rod.</div></div></li><li><div><b>Conventional / overhead</b><div class="muted">A stronger overhead reel for boat and trolling setups.</div></div></li><li><div><b>Spincast</b><div class="muted">Closed-face reel with a push-button release.</div></div></li><li><div><b>Fly / centerpin</b><div class="muted">Specialist reels for fly and float presentations.</div></div></li><li><div><b>Handline</b><div class="muted">A hand spool or line held directly, without a rod.</div></div></li></ul></section>
@@ -1101,7 +1123,8 @@
     if(el.id==='shopSearch'||el.id==='shopCategory')filterShopProducts();
     if (el.id === 'depth') { depth = el.value; store.set('depth', depth); render(); }
     if (el.id === 'waterType') { waterType = el.value; store.set('waterType', waterType); render(); }
-    if (el.id === 'maintenanceReel' || el.id === 'maintenanceLubricant') { store.set(el.id, el.value); render(); }
+    if (el.id === 'maintenanceReel') { maintReel = el.value; render(); }
+    if (el.id === 'maintenanceLubricant') { maintLub = el.value; render(); }
     if (el.name === 'reelType' && el.form?.id === 'gearForm') { gear = { ...gear, ...Object.fromEntries(new FormData(el.form)), reelType: el.value }; render(); }
     if (el.id === 'import' && el.files[0]) {
       try {

@@ -109,6 +109,14 @@ with sync_playwright() as p:
         assert pg.locator('#gearForm [name="'+field+'"]').input_value() == '', field + ' must start empty; examples are placeholders'
     converter = pg.locator('.weight-converter')
     assert converter.bounding_box()['width'] >= pg.locator('#view').bounding_box()['width'] * .85, 'weight converter must span the Gear grid'
+    assert 'If you skip it' in pg.locator('.maintenance-output').inner_text()
+    for reel in ('spinning', 'baitcasting'):
+        pg.select_option('#maintenanceReel', reel)
+        for lub, oil, grease in (('none', False, False), ('oil', True, False), ('grease', False, True), ('both', True, True)):
+            pg.select_option('#maintenanceLubricant', lub)
+            text = pg.locator('.maintenance-output').inner_text()
+            assert 'Tighten' in text
+            assert ('Oil (thin liquid' in text) == oil and ('Grease (thick paste' in text) == grease, reel + ' ' + lub
     pg.select_option('#gearForm [name=reelType]', 'baitcasting')
     pg.wait_for_selector('#gearForm [name=reelProfile]')
     assert pg.locator('#gearForm [name=rod]').is_visible()
@@ -228,7 +236,7 @@ with sync_playwright() as p:
     sp.on('pageerror', lambda e: errors.append(str(e)))
     sp.goto((root/'dist/index.html').as_uri()); sp.wait_for_selector('.score', timeout=45000)
     assert int(sp.locator('.panel-score .num').inner_text()) <= 25, '4 m waves must cap daily score at 25'
-    assert 'Significant waves: up to 4.0 m' in sp.locator('.warn').inner_text()
+    assert 'Significant waves: up to 4.0 m' in sp.locator('.warn', has_text='Significant waves').inner_text()
     severe.close()
     b.close()
     print('errors:', errors); assert not errors
