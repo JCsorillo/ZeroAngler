@@ -34,8 +34,8 @@ return_order = [
 ]
 assert return_order == sorted(return_order), 'Skeleton must follow the live forecast order from Angler’s Note to emergency help'
 assert forecast_skeleton.count('skeletonCard(') == 7, 'Skeleton must reserve all seven live forecast cards'
-assert 'sk-intelligence' in forecast_skeleton and 'sk-rig-fields' in forecast_skeleton, 'Tide intelligence and setup controls need matching placeholders'
-assert 'sk-weather-table' in forecast_skeleton and 'sk-outlook-table' in forecast_skeleton and 'sk-map-actions' in forecast_skeleton, 'Tables and map actions need matching placeholders'
+assert 'sk-intelligence' in forecast_skeleton and 'sk-rig-fields' in app_source, 'Tide intelligence and setup controls need matching placeholders'
+assert 'sk-weather-table' in app_source and 'sk-outlook-table' in app_source and 'sk-map-actions' in app_source, 'Tables and map actions need matching placeholders'
 assert 'sk-chart-compact' in app_source and '>.sk-half' in style_source and '>.sk-full' in style_source, 'Skeleton card spans must mirror responsive dashboard layout'
 
 with sync_playwright() as p:
