@@ -735,7 +735,7 @@
     const techniqueHtml = techniqueItems.filter(x => techniqueCategory === 'all' || x.category === techniqueCategory).filter(x => !techniqueSearch || (x.name+' '+x.summary+' '+x.setup+' '+x.when).toLowerCase().includes(techniqueSearch.toLowerCase())).map(x => `<details class="technique-card" data-technique-card data-category="${x.category}"><summary><span><b>${x.name}</b><small>${x.summary}</small></span><span class="technique-kind">${({lure:'Lure',jigging:'Jigging',bait:'Natural bait',special:'Specialized'})[x.category]}</span></summary><div class="technique-detail"><p><b>Setup:</b> ${x.setup}</p><p><b>When to try it:</b> ${x.when}</p><h4>How to do it</h4><ol>${x.steps.map(step=>'<li>'+step+'</li>').join('')}</ol><p class="technique-caution"><b>Safety and care:</b> ${x.caution}</p></div></details>`).join('');
     const tabs = [['setup','My setup'],['reelguide','Reel guide'],['techniques','Techniques'],['rigs','Rigs and knots'],['care','Reel care']];
     const bar = `<div class="gear-tabs" role="group" aria-label="Gear sections">${tabs.map(([k,n]) => `<button type="button" data-geartab="${k}" aria-pressed="${gearTab===k}">${n}</button>`).join('')}</div>`;
-    if (gearTab === 'reelguide') return bar + \`
+    if (gearTab === 'reelguide') return bar + `
       <section class="reel-guide">
         <div class="reel-guide-intro"><h2>Reel setup, controls & fishing skills</h2><p class="muted">A practical beginner guide to what each adjustment does, how to set it before casting, how to avoid tangles and what to do when a fish is hooked. Reel layouts vary: always check your model’s manual and labels.</p></div>
         <div class="reel-guide-callout"><b>Remember these three jobs:</b><span><strong>Drag</strong> controls how hard a fish must pull before line slips.</span><span><strong>Spool tension</strong> controls free-spool resistance on many baitcasters.</span><span><strong>Casting brake</strong> slows the baitcaster spool during a cast to reduce overruns.</span></div>
@@ -771,7 +771,7 @@
           <ul><li><b>Spincast:</b> the push button releases line for casting. Many have a separate drag dial; use that drag to control a fish, not the button.</li><li><b>Conventional / overhead:</b> may have star drag or lever drag, free-spool control and sometimes cast control. Lever-drag strike settings are model-specific; never force a lever past its stops.</li><li><b>Fly reel:</b> drag may be click-and-pawl or sealed disc. Fly casting uses line weight and rod loading, not baitcaster spool-release technique. Follow the reel and fly-line maker’s setup guide.</li><li><b>Centerpin:</b> the spool is designed to run freely for float presentations. Avoid adding resistance or lubricant without model-specific advice; control line with your fingers and the reel design.</li></ul>
         </div></details>
         <div class="reel-guide-safety"><b>Match the whole setup:</b> target fish, line strength, leader, knot, hook, rod power and lure weight must work together. There is no universal drag or brake setting for every species. Check local rules and conditions before fishing.</div>
-      </section>\`
+      </section>`
     if (gearTab === 'care') return bar + `
       <section class="maintenance-guide">
         <div class="maintenance-intro"><h2>Reel and handline care</h2>
