@@ -1505,9 +1505,14 @@ footer.site-footer .footer-inner{width:100%!important;max-width:none!important;b
 
 .spot-methods{padding-left:20px;margin:0 0 8px}.spot-methods li{margin:8px 0}
 
-.gear-tabs{grid-column:1/-1;display:flex;gap:8px;overflow-x:auto;padding:4px 0}
-.gear-tabs button{flex:1 0 auto}
-@media(max-width:560px){.gear-tabs{display:grid!important;grid-template-columns:1fr 1fr;overflow:visible}}
+.gear-tabs{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:4px 0}
+.gear-tabs button{width:100%;min-width:0;min-height:64px;white-space:normal;line-height:1.25;padding:12px 10px}
+.lure-bait-guide{grid-column:1/-1;min-width:0}
+.lure-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lure-guide-grid article{min-width:0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--raise)}
+.lure-guide-grid h3{margin:0 0 8px}
+.lure-guide-grid p{margin:7px 0;line-height:1.5}
+@media(max-width:560px){.lure-guide-grid{grid-template-columns:minmax(0,1fr)}.gear-tabs button{min-height:54px}}
 .gear-tabs button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
 .rigs,.knots,.responsible,.techniques-guide{grid-column:1/-1}
 .rigs details,.knots details,.trip-more{border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:8px 0}
