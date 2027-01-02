@@ -1834,3 +1834,12 @@ html.touch-compact #view.view-gear .gear-field-unit{
 #view:has(>.sk-days)>.sk-note,#view:has(>.sk-days)>.sk-emergency{grid-column:1/-1}
 @media(prefers-reduced-motion:reduce){.sk-note:after,.sk-emergency:after{animation:none;transform:none;opacity:.2}}
 @media(max-width:560px){.sk-note{min-height:96px;padding:14px}.sk-emergency{min-height:190px;padding:15px}}
+
+
+/* Match the live dashboard's tablet and desktop bento spans exactly. */
+@media(min-width:561px) and (max-width:899px){#view:has(>.sk-days)>.sk-chart-compact{grid-column:auto}}
+@media(min-width:900px){
+ #view:has(>.sk-days)>.sk-chart-compact{grid-column:span 8}
+ #view:has(>.sk-days)>.sk-half{grid-column:span 6}
+ #view:has(>.sk-days)>.sk-full{grid-column:1/-1}
+}
