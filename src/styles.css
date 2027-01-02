@@ -1583,3 +1583,15 @@ html.touch-compact #view.view-gear>section:has(#gearForm),html.touch-compact #vi
 .guide-photo img{display:block;width:100%;height:auto;max-height:240px;object-fit:contain;border-radius:8px;background:#fff}
 .guide-photo figcaption{margin-top:7px;font-size:.75rem;line-height:1.45;color:var(--muted)}
 .guide-photo a{color:var(--water);text-decoration:underline}
+
+/* v1.8.3 — beginner-first bait choices and clearer reel care layouts. */
+.bait-alternatives{grid-column:1/-1;margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--raise)}
+.bait-alternatives>p{margin:8px 0 12px}
+.bait-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.bait-choice-grid article{min-width:0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--wash)}
+.bait-choice-grid h3,.bait-alternatives h3{margin:8px 0}
+.bait-choice-grid ul,.bait-alternatives>ul,.bait-howto ol{padding-left:22px}
+.bait-choice-grid li,.bait-alternatives>ul li,.bait-howto li{margin:8px 0;line-height:1.5}
+.bait-howto{margin-top:12px;padding:12px;border-left:3px solid var(--water);border-radius:0 12px 12px 0;background:var(--wash)}
+.bait-alternatives .muted{font-size:.9rem}
+@media(max-width:560px){.bait-choice-grid{grid-template-columns:minmax(0,1fr)}.bait-alternatives{padding:12px}}
