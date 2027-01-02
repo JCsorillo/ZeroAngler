@@ -1609,3 +1609,19 @@ html.touch-compact #view.view-gear>section:has(#gearForm),html.touch-compact #vi
 
 /* Keep the specification glossary full-width without sharing the reel-type panel selector. */
 #view.view-gear>.gear-glossary{grid-column:1/-1!important;min-width:0}
+
+
+/* v1.8.5 — keep measurement units together and make gear labels scan cleanly. */
+#gearForm .gear-field-unit{
+  display:inline-block;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+  margin-left:2px;
+}
+#gearForm .gear-fields>label{
+  min-width:0;
+  line-height:1.4;
+}
+#gearForm .gear-fields .gear-field-help{
+  max-width:46ch;
+}
