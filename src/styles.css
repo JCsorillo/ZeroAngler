@@ -1518,3 +1518,28 @@ footer.site-footer .footer-inner{width:100%!important;max-width:none!important;b
 .maintenance-output p{margin:8px 0}
 .maintenance-output ol,.maintenance-output ul{margin:8px 0}
 .ui-icon{display:inline-block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
+
+
+/* Interactive techniques and rigs learning guide */
+.techniques-guide{min-width:0}
+.techniques-heading .eyebrow{margin:0 0 5px;color:var(--water);font-size:.74rem;font-weight:800;letter-spacing:.12em}
+.technique-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.technique-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+.technique-card{min-width:0;border:1px solid var(--line);border-radius:14px;background:var(--raise);overflow:hidden}
+.technique-card[hidden]{display:none!important}
+.technique-card summary{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:13px;cursor:pointer;list-style:none}
+.technique-card summary::-webkit-details-marker{display:none}
+.technique-card summary:after{content:'+';flex:0 0 auto;color:var(--water);font-size:1.2rem;font-weight:700}
+.technique-card[open] summary:after{content:'−'}
+.technique-card summary span:first-child{min-width:0;display:grid;gap:4px}
+.technique-card summary small{font-size:.84rem;line-height:1.4;color:var(--muted)}
+.technique-kind{align-self:flex-start;white-space:nowrap;border-radius:999px;padding:4px 8px;background:var(--wash);color:var(--water);font-size:.72rem;font-weight:700}
+.technique-detail{padding:0 14px 14px;line-height:1.55;font-size:.92rem}
+.technique-detail h4{margin:12px 0 5px}
+.technique-detail ol{padding-left:21px;margin:6px 0}
+.technique-detail li{margin:6px 0}
+.technique-detail p{margin:9px 0}
+.technique-caution{padding:10px 12px;border-left:3px solid var(--sun);background:var(--wash);border-radius:0 9px 9px 0}
+.technique-disclaimer{margin-top:13px}
+@media(max-width:700px){.technique-list{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.technique-filters{grid-template-columns:minmax(0,1fr);gap:5px}}
