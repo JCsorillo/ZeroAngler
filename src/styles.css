@@ -1595,3 +1595,14 @@ html.touch-compact #view.view-gear>section:has(#gearForm),html.touch-compact #vi
 .bait-howto{margin-top:12px;padding:12px;border-left:3px solid var(--water);border-radius:0 12px 12px 0;background:var(--wash)}
 .bait-alternatives .muted{font-size:.9rem}
 @media(max-width:560px){.bait-choice-grid{grid-template-columns:minmax(0,1fr)}.bait-alternatives{padding:12px}}
+
+
+/* v1.8.4 — clearer gear form labels and beginner help. */
+#gearForm .gear-fields>label{gap:6px;}
+#gearForm .gear-field-help{display:block;color:var(--muted);font-size:.78rem;font-weight:400;line-height:1.4;}
+#gearForm .gear-basics{margin:12px 0 16px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--wash);}
+#gearForm .gear-basics summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-weight:650;color:var(--water);}
+#gearForm .gear-basics ul{padding-left:20px;margin:9px 0;}
+#gearForm .gear-basics li{margin:7px 0;line-height:1.45;}
+.prepared-bait{margin-top:10px;}
+.prepared-bait p{line-height:1.5;}
