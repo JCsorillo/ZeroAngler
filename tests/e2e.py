@@ -21,7 +21,7 @@ ordered_sections = [
     'skeletonCard("Tide"', 'skeletonCard("What to tie on"',
     'skeletonCard("Activity by hour"', 'skeletonCard("Fishing spot map"',
     'skeletonCard("Hourly weather"', 'skeletonCard("Next days"',
-    'class="sk-emergency"'
+    ' + emergency;' 
 ]
 assert 'const note = ' in forecast_skeleton and 'const emergency = ' in forecast_skeleton, 'Note and emergency loading placeholders must both exist'
 return_markup = forecast_skeleton[forecast_skeleton.index('return note +'):]
