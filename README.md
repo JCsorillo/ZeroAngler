@@ -124,3 +124,11 @@ To enable the admin console: create and confirm your account in Community, then 
 ## Free-only operating mode
 
 ZeroAngler is intentionally limited to free tiers and non-commercial operation. The Supabase organization is on the Free plan, the development branch was not created, GitHub Pages uses the default free `github.io` URL, AI fish scanning is disabled, and the affiliate Shop is a manually maintained static catalogue. See [the zero-cost operating policy](docs/PRODUCTION_HARDENING.md#zero-cost-operating-policy).
+
+## v1.8.3 improvements
+
+- Shorter, cleaner soft-bait weight label on the mobile gear form.
+- Beginner glossary for gear specifications, line, leader and rod ratings.
+- Expanded bait-and-wait guidance with prepared and pantry bait alternatives, plus handling and local-rule cautions.
+- Reel and handline care guidance for spinning, baitcasting, conventional, spincast, fly, centerpin and handline setups.
+- Updated service-worker cache to refresh installed copies of the app.
