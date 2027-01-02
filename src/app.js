@@ -1,7 +1,7 @@
 /* ZeroAngler UI */
 (function () {
   'use strict';
-  const Z = window.ZA, VERSION = '1.8.6';
+  const Z = window.ZA, VERSION = '1.8.7';
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -677,7 +677,7 @@
     const profile = profiles[selected] || profiles.spinning;
     const fieldHtml = f => {
       const value = esc(gear[f.name] ?? '');
-      const fieldLabel = `${f.label}${f.unit ? ` <span class="gear-field-unit">${f.unit}</span>` : ''}`;
+      const fieldLabel = `<span class="gear-field-title">${f.label}${f.unit ? ` <span class="gear-field-unit">${f.unit}</span>` : ''}</span>`;
       const help = f.help ? `<small class="gear-field-help">${f.help}</small>` : '';
       if (f.options) return `<label>${fieldLabel}${help}<select name="${f.name}"><option value="">Choose / not set</option>${f.options.map(o => `<option value="${o.trim()}"${gear[f.name] === o.trim() ? ' selected' : ''}>${o.trim()}</option>`).join('')}</select></label>`;
       if (f.type === 'textarea') return `<label class="gear-notes">${fieldLabel}${help}<textarea name="${f.name}" rows="2" maxlength="300" placeholder="${f.placeholder || ''}">${value}</textarea></label>`;
