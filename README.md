@@ -132,3 +132,4 @@ ZeroAngler is intentionally limited to free tiers and non-commercial operation. 
 - Expanded bait-and-wait guidance with prepared and pantry bait alternatives, plus handling and local-rule cautions.
 - Reel and handline care guidance for spinning, baitcasting, conventional, spincast, fly, centerpin and handline setups.
 - Updated service-worker cache to refresh installed copies of the app.
+
