@@ -1773,3 +1773,24 @@ html.touch-compact #view.view-gear .gear-field-unit{
 .community-compose-expanded[hidden]{display:none!important}
 .community-compose-expanded{padding:16px;border-top:1px solid var(--line)}
 @media(max-width:560px){.community-compose-trigger{min-height:62px;padding:10px 12px;gap:9px}.community-compose-action{padding:9px 10px;font-size:.82rem}.community-compose-prompt{padding:10px 12px}.reel-guide-card>summary{padding:13px}.reel-guide-body{padding:0 13px 14px}}
+
+/* v1.9.0 — clearer community composer, emergency access and daily angler note. */
+.community-compose-trigger{width:100%;min-width:0}
+.community-compose-prompt{display:block;flex:1 1 auto;width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:13px 18px;text-align:left}
+.emergency-panel{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 18px;padding:16px 18px;border:1px solid color-mix(in srgb,#d64c42 40%,var(--line));border-left:5px solid #c94c42;border-radius:16px;background:color-mix(in srgb,#c94c42 7%,var(--raise))}
+.emergency-panel h2{margin:3px 0 5px;font-size:1.12rem}
+.emergency-panel p{margin:0;line-height:1.45}
+.emergency-panel small{grid-column:1/-1;color:var(--soft);line-height:1.4}
+.emergency-eyebrow{font-size:.7rem;letter-spacing:.08em;font-weight:800;color:#b64b43}
+.emergency-call{display:inline-flex;align-items:center;justify-content:center;min-width:106px;min-height:48px;padding:10px 16px;border-radius:999px;background:#b83e37;color:#fff!important;text-decoration:none;font-weight:800;white-space:nowrap;box-shadow:0 3px 10px #b83e3726}
+.emergency-call:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.angler-encouragement{grid-column:1/-1;padding:15px 18px;border:1px solid var(--line);border-radius:15px;background:var(--wash);text-align:center}
+.angler-encouragement>span{font-size:.7rem;font-weight:800;letter-spacing:.1em;color:var(--water)}
+.angler-encouragement p{margin:6px auto 0;max-width:56ch;line-height:1.55;color:var(--soft)}
+@media(max-width:560px){
+ .community-compose-trigger{gap:10px;padding:12px 14px}
+ .community-compose-prompt{padding:14px 16px;white-space:normal;line-height:1.3;min-height:50px;display:flex;align-items:center}
+ .emergency-panel{grid-template-columns:minmax(0,1fr);gap:10px;padding:14px}
+ .emergency-call{width:100%}
+ .emergency-panel small{grid-column:auto}
+}
