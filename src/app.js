@@ -164,7 +164,109 @@
     ['Non-slip loop knot', 'Lets a lure or jig head swing freely.', ['Tie a loose overhand knot, leaving a tail of about 15 cm.', 'Pass the tail through the eye, then back through the overhand knot.', 'Wrap the tail around the main line 4 or 5 times (3 for heavy line).', 'Pass the tail back through the overhand knot.', 'Wet, tighten slowly and trim.']],
     ['Dropper loop', 'Makes the side loops on a dropper rig.', ['Form a loop in the line where you want the hook.', 'Twist one side of the loop around the other 5 or 6 times.', 'Open a gap in the middle of the twists and push the loop through it.', 'Hold the loop, wet the knot and pull both ends of the line.']]
   ];
-  const rigsAndKnotsHtml = () => `<section class="rigs"><h2>Rig layouts</h2><p class="muted">Read from your reel at the top to the fish at the bottom. Lengths are starting points.</p>${RIGS.map(([n, why, parts]) => `<details><summary><b>${n}</b><small>${why}</small></summary><ol class="rig-line">${parts.map(x => `<li>${x}</li>`).join('')}</ol></details>`).join('')}</section>
+
+  /* Original, inline SVG teaching diagrams. They are schematic, not to scale. */
+  const GUIDE_DIAGRAMS = {
+    overview: \`<svg viewBox="0 0 720 190" role="img" aria-label="Complete spinning setup: reel, main line, braid to leader knot, leader, terminal knot and lure">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M24 92H190" stroke="#1786bd" stroke-width="5"/><path d="M190 92H355" stroke="#d69a27" stroke-width="5"/><path d="M355 92H540" stroke="#d69a27" stroke-width="5"/>
+        <path d="M540 92q20 0 22 18l-7 28q-2 9 8 9h23q11 0 9-10l-5-28q-2-13 12-17" stroke="#172b3b" stroke-width="5"/>
+        <path d="M25 92v-28q0-20 18-20h42q18 0 18 20v28" stroke="#1786bd" stroke-width="5"/><path d="M45 92v28q0 16 18 16h24q18 0 18-16" stroke="#1786bd" stroke-width="5"/>
+        <path d="M185 82q-13 10 0 20q13 10 0 20q-13 10 0 20" stroke="#f3bd52" stroke-width="3"/>
+        <path d="M535 82q-13 10 0 20q13 10 0 20q-13 10 0 20" stroke="#f3bd52" stroke-width="3"/>
+      </g>
+      <g fill="currentColor" font-size="15" font-weight="650" text-anchor="middle"><text x="67" y="27">Reel + main line</text><text x="270" y="27">Braid-to-leader knot</text><text x="450" y="27">Leader</text><text x="590" y="27">Lure</text></g>
+      <g fill="#1786bd"><circle cx="190" cy="92" r="6"/><circle cx="540" cy="92" r="6"/></g>
+      <g fill="currentColor" font-size="12" text-anchor="middle"><text x="190" y="174">Double uni / FG</text><text x="540" y="174">Palomar / loop knot</text><text x="360" y="151" opacity=".72">Line path →</text></g>
+    </svg>\`,
+    'rig-jig': \`<svg viewBox="0 0 360 220" role="img" aria-label="Jig head rig diagram">
+      <path d="M180 12V95" stroke="#1686bd" stroke-width="4" stroke-linecap="round"/><path d="M180 95V143" stroke="#d69a27" stroke-width="4"/>
+      <path d="M180 93q-20 0-20 16q0 13 20 13q20 0 20-13q0-16-20-16" fill="none" stroke="#d69a27" stroke-width="3"/>
+      <path d="M180 120q0 17 14 17q13 0 13-12q0-11-10-11" fill="none" stroke="#1e3444" stroke-width="4"/>
+      <path d="M180 137q-2 17 10 24q-5 19 8 30q10-12 5-24q13-9 4-23" fill="#78b7a5" stroke="#247f79" stroke-width="3"/>
+      <g fill="currentColor" font-size="12"><text x="195" y="34">Main line</text><text x="195" y="105">Leader</text><text x="225" y="151">Jig head</text><text x="225" y="188">Soft plastic</text></g>
+      <path d="M188 28h22M188 104h22M202 147h16M203 180h17" stroke="currentColor" opacity=".55"/>
+    </svg>\`,
+    'rig-running': \`<svg viewBox="0 0 360 230" role="img" aria-label="Running sinker bait rig diagram">
+      <path d="M180 10V73" stroke="#1686bd" stroke-width="4"/><path d="M180 73V142" stroke="#d69a27" stroke-width="4"/><path d="M180 158V193" stroke="#d69a27" stroke-width="4"/>
+      <path d="M168 72q12-12 24 0l-3 24q-9 9-18 0z" fill="#9ca9b2" stroke="#596b78" stroke-width="2"/>
+      <circle cx="180" cy="107" r="5" fill="#f0c65b" stroke="#8a6b22" stroke-width="2"/>
+      <path d="M180 142q-10-8-10 0q0 8 10 8q10 0 10-8" fill="none" stroke="#243847" stroke-width="3"/>
+      <path d="M180 193q0 12 13 12q11 0 11-11q0-10-10-10" fill="none" stroke="#243847" stroke-width="4"/>
+      <g fill="currentColor" font-size="12"><text x="205" y="34">Main line</text><text x="205" y="83">Sliding sinker</text><text x="205" y="111">Bead</text><text x="205" y="148">Swivel</text><text x="205" y="183">Leader + hook</text></g>
+      <g stroke="currentColor" opacity=".5"><path d="M184 30h18M193 83h9M186 110h16M190 145h12M200 181h8"/></g>
+    </svg>\`,
+    'rig-dropper': \`<svg viewBox="0 0 360 230" role="img" aria-label="Paternoster dropper rig with two hook branches and bottom sinker">
+      <path d="M180 10V190" stroke="#1686bd" stroke-width="4"/>
+      <path d="M180 72H110q-17 0-17 17v8q0 14 14 14h8q12 0 12-12" fill="none" stroke="#d69a27" stroke-width="3"/>
+      <path d="M180 126H250q17 0 17 17v8q0 14-14 14h-8q-12 0-12-12" fill="none" stroke="#d69a27" stroke-width="3"/>
+      <path d="M127 99q0 14 12 14q11 0 11-11q0-10-9-10" fill="none" stroke="#243847" stroke-width="3"/>
+      <path d="M233 153q0 14 12 14q11 0 11-11q0-10-9-10" fill="none" stroke="#243847" stroke-width="3"/>
+      <path d="M168 190q12-9 24 0l-3 23h-18z" fill="#9ca9b2" stroke="#596b78" stroke-width="2"/>
+      <g fill="currentColor" font-size="12"><text x="195" y="29">Main line</text><text x="16" y="75">Dropper branch</text><text x="16" y="91">+ hook</text><text x="278" y="129">Second</text><text x="278" y="145">hook</text><text x="205" y="211">Sinker</text></g>
+    </svg>\`,
+    'rig-float': \`<svg viewBox="0 0 360 230" role="img" aria-label="Float fishing rig with stopper, float, shot, swivel, leader and hook">
+      <path d="M180 8V64" stroke="#1686bd" stroke-width="4"/><path d="M180 95V180" stroke="#d69a27" stroke-width="4"/>
+      <path d="M165 64h30M168 70h24" stroke="#243847" stroke-width="4" stroke-linecap="round"/>
+      <path d="M180 76q-20 0-20 15q0 16 20 24q20-8 20-24q0-15-20-15" fill="#e87537" stroke="#9d4d27" stroke-width="2"/>
+      <circle cx="180" cy="128" r="5" fill="#9ca9b2" stroke="#596b78" stroke-width="2"/>
+      <path d="M180 180q-10-8-10 0q0 8 10 8q10 0 10-8" fill="none" stroke="#243847" stroke-width="3"/>
+      <path d="M180 188q0 14 12 14q11 0 11-11q0-10-9-10" fill="none" stroke="#243847" stroke-width="3"/>
+      <g fill="currentColor" font-size="12"><text x="207" y="34">Main line</text><text x="207" y="66">Stopper</text><text x="207" y="96">Float</text><text x="207" y="130">Split shot</text><text x="207" y="176">Swivel + leader</text><text x="207" y="205">Hook + bait</text></g>
+    </svg>\`,
+    'rig-dropshot': \`<svg viewBox="0 0 360 230" role="img" aria-label="Drop shot rig with hook above a bottom sinker">
+      <path d="M180 10V78" stroke="#1686bd" stroke-width="4"/><path d="M180 78V192" stroke="#d69a27" stroke-width="4"/>
+      <path d="M180 78q-17-17-28 0q-8 14 8 21q12 5 20-5" fill="none" stroke="#243847" stroke-width="4"/>
+      <path d="M180 82q20 0 25 12q-10 10-25 4" fill="#78b7a5" stroke="#247f79" stroke-width="3"/>
+      <path d="M180 192q-12-12 0-20q12 8 0 20l0 17" fill="#9ca9b2" stroke="#596b78" stroke-width="2"/>
+      <g fill="currentColor" font-size="12"><text x="207" y="32">Main line</text><text x="207" y="80">Hook tied on line</text><text x="207" y="105">Soft bait</text><text x="207" y="167">Long tag end</text><text x="207" y="208">Drop-shot weight</text></g>
+    </svg>\`,
+    'knot-palomar': \`<svg viewBox="0 0 720 180" role="img" aria-label="Palomar knot sequence: double line through eye, loose overhand knot, pass hook through loop, wet and tighten">
+      <g fill="none" stroke="#1686bd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M24 52H135q30 0 30 28v44q0 24-30 24H24M24 52q18 18 0 36"/>
+        <path d="M205 52H290q30 0 30 28v44q0 24-30 24H205M205 52q40 18 0 36"/>
+        <path d="M385 52H470q30 0 30 28v44q0 24-30 24H385M385 52q40 18 0 36"/>
+        <path d="M565 52H690"/>
+      </g>
+      <g fill="none" stroke="#253b4b" stroke-width="3"><circle cx="165" cy="105" r="10"/><path d="M320 95q20-18 30 0v26q-10 15-30 0z"/><path d="M500 95q20-18 30 0v26q-10 15-30 0z"/><path d="M690 52v62q0 20-18 20h-14"/></g>
+      <g fill="currentColor" font-size="14" text-anchor="middle"><text x="90" y="20">1 · Double line through eye</text><text x="270" y="20">2 · Loose overhand knot</text><text x="450" y="20">3 · Pass hook through loop</text><text x="630" y="20">4 · Wet and tighten</text></g>
+      <g fill="currentColor" font-size="12" text-anchor="middle"><text x="90" y="170">Keep the loop long</text><text x="270" y="170">Do not cinch yet</text><text x="450" y="170">Pass the whole hook</text><text x="630" y="170">Pull evenly</text></g>
+    </svg>\`,
+    'knot-clinch': \`<svg viewBox="0 0 720 180" role="img" aria-label="Improved clinch knot sequence: pass through eye, wrap five turns, pass through loops, wet and tighten">
+      <g fill="none" stroke="#1686bd" stroke-width="4" stroke-linecap="round"><path d="M22 90H150"/><path d="M200 90H330"/><path d="M380 90H510"/><path d="M560 90H690"/></g>
+      <g fill="none" stroke="#d69a27" stroke-width="4"><path d="M95 90q-35-52 0-52q35 0 0 52"/><path d="M230 90q-18-55 0-55q18 0 0 55q18-55 36-55q18 0 0 55q18-55 36-55q18 0 0 55"/><path d="M405 90q-20-45 0-45q20 0 0 45q20-45 40-45q20 0 0 45"/><path d="M585 90q20-38 40-38q20 0 0 38"/></g>
+      <g fill="none" stroke="#253b4b" stroke-width="3"><circle cx="150" cy="90" r="9"/><circle cx="330" cy="90" r="9"/><circle cx="510" cy="90" r="9"/><path d="M690 90v42q0 12-12 12"/></g>
+      <g fill="currentColor" font-size="14" text-anchor="middle"><text x="90" y="20">1 · Pass line through eye</text><text x="270" y="20">2 · Wrap 5–6 turns</text><text x="450" y="20">3 · Through both loops</text><text x="630" y="20">4 · Wet and snug down</text></g>
+      <g fill="currentColor" font-size="12" text-anchor="middle"><text x="90" y="170">Leave a tag end</text><text x="270" y="170">Neat, side-by-side wraps</text><text x="450" y="170">Follow the step text</text><text x="630" y="170">Trim after testing</text></g>
+    </svg>\`,
+    'knot-doubleuni': \`<svg viewBox="0 0 720 180" role="img" aria-label="Double uni knot sequence: overlap lines, form first uni, form second uni, pull main lines to join">
+      <g fill="none" stroke="#1686bd" stroke-width="4" stroke-linecap="round"><path d="M20 62H170M20 112H170"/><path d="M200 62H350M200 112H350"/><path d="M380 62H530M380 112H530"/><path d="M560 62H700M560 112H700"/></g>
+      <g fill="none" stroke="#d69a27" stroke-width="4"><path d="M115 62q-45 0-45 25q0 25 45 25q-18-25 0-50"/><path d="M295 112q45 0 45-25q0-25-45-25q18 25 0 50"/><path d="M475 62q-45 0-45 25q0 25 45 25q-18-25 0-50"/><path d="M655 112q45 0 45-25q0-25-45-25q18 25 0 50"/></g>
+      <g fill="none" stroke="#253b4b" stroke-width="3"><path d="M95 62v50m180-50v50m180-50v50m180-50v50"/></g>
+      <g fill="currentColor" font-size="14" text-anchor="middle"><text x="90" y="20">1 · Overlap both lines</text><text x="270" y="20">2 · Tie first uni knot</text><text x="450" y="20">3 · Tie second uni knot</text><text x="630" y="20">4 · Pull main lines</text></g>
+      <g fill="currentColor" font-size="12" text-anchor="middle"><text x="90" y="160">Tag ends face away</text><text x="270" y="160">4–6 wraps (thin line)</text><text x="450" y="160">Wrap other line too</text><text x="630" y="160">Knots slide together</text></g>
+    </svg>\`,
+    'knot-loop': \`<svg viewBox="0 0 720 180" role="img" aria-label="Non-slip loop knot sequence: tie loose overhand, pass tag through lure eye and knot, wrap, return through loop and tighten">
+      <g fill="none" stroke="#1686bd" stroke-width="4" stroke-linecap="round"><path d="M20 92H160q40 0 40-35q0-25-30-25q-30 0-30 25v35"/><path d="M200 92H340q40 0 40-35q0-25-30-25q-30 0-30 25v35"/><path d="M380 92H520q40 0 40-35q0-25-30-25q-30 0-30 25v35"/><path d="M560 92H700"/></g>
+      <g fill="none" stroke="#d69a27" stroke-width="4"><path d="M80 92q20-50 40 0"/><path d="M255 92q-20-45 0-45q20 0 0 45"/><path d="M435 92q-20-45 0-45q20 0 0 45q20-45 40-45"/><path d="M615 92q-20-45 0-45q20 0 0 45"/></g>
+      <g fill="none" stroke="#253b4b" stroke-width="3"><circle cx="160" cy="92" r="8"/><circle cx="340" cy="92" r="8"/><circle cx="520" cy="92" r="8"/><path d="M700 92q-15 30-35 30"/></g>
+      <g fill="currentColor" font-size="14" text-anchor="middle"><text x="90" y="20">1 · Loose overhand knot</text><text x="270" y="20">2 · Pass through lure eye</text><text x="450" y="20">3 · Wrap 4–5 times</text><text x="630" y="20">4 · Return and tighten</text></g>
+      <g fill="currentColor" font-size="12" text-anchor="middle"><text x="90" y="160">Leave a long tag</text><text x="270" y="160">Then back through knot</text><text x="450" y="160">Keep wraps tidy</text><text x="630" y="160">Leave a small loop</text></g>
+    </svg>\`,
+    'knot-dropper': \`<svg viewBox="0 0 720 180" role="img" aria-label="Dropper loop sequence: form loop, twist the sides, pass the loop through the middle, pull tight">
+      <g fill="none" stroke="#1686bd" stroke-width="4" stroke-linecap="round"><path d="M20 92H160q40-95 80 0q-40 95-80 0"/><path d="M200 92H340q40-95 80 0q-40 95-80 0"/><path d="M380 92H520q40-95 80 0q-40 95-80 0"/><path d="M560 92H700"/></g>
+      <g fill="none" stroke="#d69a27" stroke-width="4"><path d="M90 92q-35-40 0-40q35 0 0 40"/><path d="M270 92q-25-40 0-40q25 0 0 40q25-40 50 0"/><path d="M450 92q-25-40 0-40q25 0 0 40q25-40 50 0"/><path d="M630 92q-25-40 0-40q25 0 0 40"/></g>
+      <g fill="currentColor" font-size="14" text-anchor="middle"><text x="90" y="20">1 · Form a loop</text><text x="270" y="20">2 · Twist 5–6 times</text><text x="450" y="20">3 · Pass loop through</text><text x="630" y="20">4 · Pull both sides</text></g>
+      <g fill="currentColor" font-size="12" text-anchor="middle"><text x="90" y="160">Choose branch length</text><text x="270" y="160">Keep twists even</text><text x="450" y="160">Find the centre opening</text><text x="630" y="160">Wet and test carefully</text></g>
+    </svg>\`
+  };
+  const guideDiagram = key => \`<figure class="guide-diagram">\${GUIDE_DIAGRAMS[key] || ''}<figcaption>Illustrative line path · not to scale</figcaption></figure>\`;
+
+  const rigsAndKnotsHtml = () => `<section class="rigs"><h2>Rig layouts</h2><p class="muted">Start with the complete connection, then open a rig to see its parts and how they fit together.</p>
+      <div class="rig-overview">${guideDiagram('overview')}<p><b>Remember:</b> reel → main line → leader connection → leader → terminal knot → lure or bait.</p></div>
+      ${RIGS.map(([n, why, parts],i) => `<details><summary><b>${n}</b><small>${why}</small></summary>${guideDiagram(['rig-jig','rig-jig','rig-running','rig-dropper','rig-float','rig-dropshot'][i])}<ol class="rig-line">${parts.map(x => `<li>${x}</li>`).join('')}</ol><p class="guide-tip"><b>Beginner check:</b> Before casting, make sure the sinker can move where the design requires it, the hook point is clear, and every connection is pulled tight.</p></details>`).join('')}</section>
+    <section class="knots"><h2>Fishing knots</h2><p class="muted">Practise with thick cord first. Wet knots that need lubrication, tighten slowly and pull-test before fishing.</p>${KNOTS.map(([n, why, steps_],i) => `<details><summary><b>${n}</b><small>${why}</small></summary>${guideDiagram(['knot-pal omar','knot-clinch','knot-doubleuni','knot-loop','knot-dropper'][i].replace('pal omar','palomar'))}${steps(steps_)}<p class="guide-tip"><b>Check:</b> Look for crossed wraps, loose coils or a damaged tag end. Retie if anything looks uneven or slips under a firm pull.</p></details>`).join('')}</section>`;
+<h2>Rig layouts</h2><p class="muted">Read from your reel at the top to the fish at the bottom. Lengths are starting points.</p>${RIGS.map(([n, why, parts]) => `<details><summary><b>${n}</b><small>${why}</small></summary><ol class="rig-line">${parts.map(x => `<li>${x}</li>`).join('')}</ol></details>`).join('')}</section>
     <section class="knots"><h2>Knots</h2><p class="muted">Practise at home with thick cord first. Pull-test every knot before you cast.</p>${KNOTS.map(([n, why, steps_]) => `<details><summary><b>${n}</b><small>${why}</small></summary>${steps(steps_)}</details>`).join('')}</section>`;
   const icon = d => `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${d}"/></svg>`;
   const ICON = { down: 'M12 4v12m-5-5 5 5 5-5M5 20h14', up: 'M12 16V4M7 9l5-5 5 5M5 20h14', trash: 'M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13', reply: 'M9 7 4 12l5 5M4 12h10a6 6 0 0 1 6 6', flag: 'M5 21V4h13l-3 4 3 4H5', target: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0-6v4m0 12v4M2 12h4m12 0h4' };
