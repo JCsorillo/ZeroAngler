@@ -1,7 +1,7 @@
 /* ZeroAngler UI */
 (function () {
   'use strict';
-  const Z = window.ZA, VERSION = '1.9.1';
+  const Z = window.ZA, VERSION = '1.9.2';
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -494,7 +494,6 @@
     const depthNow = depth === 'vdeep' && !tip.place.craft ? 'deep' : depth;
     const far = data.model && md.hasTide ? Z.km(place, data.model) : 0;
     let out = msg ? `<p class="warn" role="status">${esc(msg)}</p>` : '';
-    out += emergencyHelp;
     out += `<div class="days">${keys.map((k, i) => { const t = md.hours.find(h => dayKey(h.t) === k).t; return `<button data-day="${i}" aria-pressed="${i === dayIx}">${k === today ? 'Today' : fmt(t, { weekday: 'short' })}<span>${fmt(t, { month: 'short', day: 'numeric' })}</span></button>`; }).join('')}</div>`;
     const warningHours = d.hours.filter(h => h.storm || h.gust >= 40 || (Number.isFinite(h.wave) && h.wave >= 2.5));
     if (warningHours.length) {
@@ -586,6 +585,7 @@
     ];
     const now = new Date(), encouragementIndex = (now.getFullYear() * 366 + now.getMonth() * 31 + now.getDate()) % encouragements.length;
     out += '<section class="angler-encouragement"><span>ANGLER’S NOTE</span><p>“' + encouragements[encouragementIndex] + '”</p></section>';
+    out += emergencyHelp;
     return out;
   }
   function localInput(t) { const d = new Date(t - new Date(t).getTimezoneOffset() * 60e3); return d.toISOString().slice(0, 16); }
