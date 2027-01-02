@@ -1578,3 +1578,8 @@ html.touch-compact #view.view-gear>section:has(#gearForm),html.touch-compact #vi
 .rigs details[open] .guide-diagram,.knots details[open] .guide-diagram{animation:guideDiagramIn .18s ease-out}
 @keyframes guideDiagramIn{from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:560px){.guide-diagram{padding:6px}.guide-diagram svg{max-height:210px}.rig-overview{padding:9px}}
+
+.guide-photo{margin:12px 0;padding:9px;border:1px solid var(--line);border-radius:14px;background:var(--raise)}
+.guide-photo img{display:block;width:100%;height:auto;max-height:240px;object-fit:contain;border-radius:8px;background:#fff}
+.guide-photo figcaption{margin-top:7px;font-size:.75rem;line-height:1.45;color:var(--muted)}
+.guide-photo a{color:var(--water);text-decoration:underline}
